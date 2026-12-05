@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="700x250" name="As-of chip" subtitle="Fresh · business date differs · stale · refreshing, light and dark" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>As-of chip · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, AsOfChip } = Kasturi;
+
+function Samples() {
+  const [st, setSt] = React.useState('stale');
+  return (<div className="k-col" style={{ gap: 10, alignItems: 'flex-start' }}>
+    <AsOfChip asOf={K.ASOF} />
+    <AsOfChip asOf={K.ASOF} businessDate={K.BUSINESS_DATE_PREV} />
+    <AsOfChip asOf={st === 'fresh' ? K.ASOF : K.ASOF_STALE} businessDate={st === 'fresh' ? undefined : K.BUSINESS_DATE_PREV} state={st} onRefresh={() => { setSt('refreshing'); setTimeout(() => setSt('fresh'), 1600); }} />
+    <AsOfChip asOf={K.ASOF_STALE} businessDate={K.BUSINESS_DATE_PREV} state="stale" refreshDisabledReason="Refresh runs after end-of-day closes" />
+    <AsOfChip asOf={K.ASOF_STALE} state="refreshing" />
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

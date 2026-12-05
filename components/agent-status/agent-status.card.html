@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="900x520" name="Agent status" subtitle="Agent-state guideline: idle · working · needs input · done · paused. Word + shape, third person" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Agent status · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, AgentStatus } = Kasturi;
+const noop = () => {};
+function Samples() {
+  return (<div className="k-col" style={{ gap: 8 }}>
+    <AgentStatus agent="Collections agent" state="idle" task="watching 2,110 accounts in 1–30 days past due" />
+    <AgentStatus agent="Reconciliation agent" state="working" task="matching direct debit returns to instalments" progress={{ done: 9, total: 14, unit: 'allocations' }} actions={[{ label: 'Pause', onClick: noop }]} />
+    <AgentStatus agent="Collections agent" state="needs-input" task="cannot tell whether return code R03 on LN-0042-104017 is client- or bank-side" actions={[{ label: 'Answer', onClick: noop }]} />
+    <AgentStatus agent="Collections agent" state="done" task="reviewed 612 accounts in 61–90 days past due" changes={['Proposed Ksh 4,250.00 late-payment interest waiver on LN-0042-104017, awaiting approval', 'Flagged 3 accounts for field visit']} confidence={{ level: 'medium', basis: '3 prior on-time instalments; return code R03 is bank-side' }} sources={['DD-RET-2610050112', 'EVT-9E77C2']} actions={[{ label: 'Review', onClick: noop }]} />
+    <AgentStatus agent="Reconciliation agent" state="paused" task="matching direct debit returns to instalments" progress={{ done: 9, total: 14 }} pausedBy="Grace Wambui at 11:48 EAT" actions={[{ label: 'Resume', onClick: noop }]} />
+  </div>);
+}
+function App() {
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <div className="k-panel"><Samples /></div>
+    <div className="k-row k-meta" style={{ gap: '4px 20px' }}><span className="k-do">Do</span><span>“Collections agent proposed …”, state as word + shape, sources as record IDs</span><span className="k-dont">Don't</span><span>“I've reconciled…”, avatars, sparkles, glow, purple, confidence as a colour bar</span></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

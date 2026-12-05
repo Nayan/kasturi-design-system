@@ -1,0 +1,365 @@
+/* Styles for Kasturi's components (src/components). Plain CSS on Astryx tokens, so no compiler is needed to use them.
+ * Classes starting `astryx-` are Astryx's documented theming hooks; everything else here is Kasturi's own markup. */
+
+/* ── Button ── */
+/* Disabled is a neutral recipe, never a faded accent. Astryx fades whatever the variant was; the theme map has no hook for a state. */
+.astryx-button[aria-disabled="true"]:not([aria-busy="true"]){opacity:1;background:var(--color-background-muted);color:var(--color-text-disabled);border:1px solid var(--color-border)}
+.kasturi-button-with-reason{display:inline-flex;flex-direction:column;align-items:flex-end;gap:var(--spacing-1);min-width:0}
+.kasturi-button-with-reason[data-full-width]{display:flex;align-items:stretch}
+.kasturi-button-reason{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary);text-align:end;max-width:320px}
+
+/* ── Section ── */
+.kasturi-section{display:flex;flex-direction:column;min-width:0}
+.kasturi-section-header{min-height:48px;box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:6px var(--spacing-3);padding:var(--spacing-2) var(--spacing-4);border-bottom:1px solid var(--color-border)}
+.kasturi-section-heading{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.kasturi-section-title{display:flex;align-items:center;gap:var(--spacing-2);font-variant-numeric:tabular-nums}
+.kasturi-section-title>.astryx-icon{color:var(--color-icon-secondary)}
+.kasturi-section-title :is(h1,h2,h3,h4,h5,h6),.kasturi-page-title :is(h1,h2,h3,h4,h5,h6){margin:0}
+.kasturi-section-actions{display:flex;align-items:center;gap:6px}
+.kasturi-section-body{display:flex;flex-direction:column;gap:var(--spacing-3);min-width:0}
+.kasturi-section-body[data-tone="agent"]{background:var(--kasturi-color-agent-muted)}
+.kasturi-section-footer{padding:10px var(--spacing-4);border-top:1px solid var(--color-border);font-size:var(--text-supporting-size);color:var(--color-text-secondary)}
+
+/* ── AppShell ── */
+/* The shell fills its container (a page sets html and body to 100% height), and the status bar runs under everything. */
+.kasturi-shell{height:100%;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--color-background-body);color:var(--color-text-primary)}
+.kasturi-shell>.astryx-app-shell{flex:1;min-height:0;height:auto}
+.kasturi-shell-nav{display:flex;height:100%;min-height:0}
+.kasturi-overline{font-size:var(--kasturi-text-overline-size);line-height:var(--kasturi-text-overline-leading);font-weight:var(--kasturi-text-overline-weight);letter-spacing:var(--kasturi-text-overline-tracking);text-transform:uppercase;color:var(--color-text-secondary)}
+
+/* Rail of portals: Kasturi's own, Astryx has no icon rail beside a sidebar. */
+.kasturi-rail{width:56px;flex-shrink:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-1);padding:var(--spacing-3) 0 10px;background:var(--color-background-surface);border-inline-end:1px solid var(--color-border)}
+.kasturi-rail-mark{width:32px;height:32px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-inner);background:var(--color-background-inverted);color:var(--color-background-surface);font-weight:700;font-size:12px;letter-spacing:.02em}
+.kasturi-rail-item{position:relative;display:flex}
+.kasturi-rail-item[data-current]::before{content:"";position:absolute;inset-inline-start:-8px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--color-accent)}
+.kasturi-rail-item[data-current]>button{background:var(--color-accent-muted);color:var(--color-text-accent)}
+.kasturi-rail-item:not([data-current])>button,.kasturi-rail>button{color:var(--color-icon-secondary)}
+.kasturi-rail-gap{flex:1}
+.kasturi-rail-count{position:absolute;top:2px;inset-inline-end:0;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--color-background-inverted);color:var(--color-background-surface);font-size:12px;font-weight:600;line-height:16px;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+
+/* Sidebar footer: branch and signed-in user. */
+.kasturi-shell-who{display:flex;flex-direction:column;gap:2px}
+.kasturi-shell-user{display:flex;align-items:center;gap:var(--spacing-2);min-height:44px;padding:var(--spacing-1) var(--spacing-2)}
+.kasturi-shell-user-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.kasturi-shell [data-kasturi-id]{font-family:var(--font-family-code);font-size:12px;color:var(--color-text-secondary)}
+
+/* The page is the body colour and sections are surfaces on it, inside the gutter (readme: body one step darker than surfaces).
+ * Astryx alone paints the page as a surface and lets a Section bleed into the gutter, so the bleed is switched off for the page body. */
+.kasturi-page{background:var(--color-background-body)}
+.kasturi-page-body{--container-padding-inline-start:0px;--container-padding-inline-end:0px;--container-padding-block-start:0px;--container-padding-block-end:0px}
+
+/* Page header: inside main, not a bar. */
+.kasturi-page-header{display:flex;flex-direction:column;gap:10px}
+.kasturi-page-crumbs{display:flex;align-items:center;gap:var(--spacing-2);min-height:20px}
+.kasturi-page-title-row{display:flex;align-items:flex-start;gap:var(--spacing-4)}
+.kasturi-page-title-block{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--spacing-1)}
+.kasturi-page-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kasturi-shell .kasturi-id-chip{font-size:13px;padding:1px 6px;border:1px solid var(--color-border);border-radius:var(--radius-inner);background:var(--color-background-surface);white-space:nowrap}
+.kasturi-page-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--spacing-2);row-gap:2px;font-size:var(--text-supporting-size);color:var(--color-text-secondary)}
+.kasturi-page-meta>span{unicode-bidi:isolate}
+.kasturi-page-meta>span+span::before{content:"·";margin-inline-end:var(--spacing-2)}
+.kasturi-page-actions{display:flex;align-items:flex-start;gap:var(--spacing-2);flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;max-width:55%}
+.kasturi-page-body{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0;padding-block:var(--spacing-5) var(--spacing-4)}
+
+/* Right panel. Docked from 1240px, an overlay over the page below that (readme: "Docked at ≥1240px, an overlay below"). */
+.kasturi-shell>.astryx-app-shell{position:relative}
+.kasturi-shell [data-kasturi-overlay]{position:absolute;inset-block:0;inset-inline-end:0;z-index:var(--kasturi-z-overlay);background:var(--color-background-surface);box-shadow:var(--shadow-high)}
+.kasturi-panel-header{height:64px;flex-shrink:0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-2);padding-inline:var(--spacing-4) var(--spacing-2);border-bottom:1px solid var(--color-border)}
+.kasturi-panel-body{display:flex;flex-direction:column;gap:22px;padding:var(--spacing-4)}
+.kasturi-panel-agent{display:flex;flex-direction:column;gap:var(--spacing-2)}
+
+/* Status bar: Kasturi's own, one line under everything. */
+.kasturi-status-bar{height:28px;flex-shrink:0;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding-inline:var(--spacing-3) 6px;background:var(--color-background-surface);border-top:1px solid var(--color-border);font-size:12px;color:var(--color-text-secondary);white-space:nowrap;overflow:hidden}
+.kasturi-status-bar strong{font-weight:500;color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kasturi-status-bar b{font-weight:400;color:var(--color-text-primary);font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.kasturi-status-start{flex:1;min-width:0;display:flex;align-items:center;gap:var(--spacing-3);overflow:hidden}
+.kasturi-status-start>span{flex-shrink:0}
+.kasturi-status-keys{display:inline-flex;align-items:center;gap:var(--spacing-1)}
+/* A key is an identifier: it stays left-to-right, or a right-to-left page shows the [ key as ]. */
+.kasturi-shell .astryx-kbd{direction:ltr;unicode-bidi:isolate}
+.kasturi-status-end{flex-shrink:0;display:flex;align-items:center;gap:14px}
+.kasturi-status-env,.kasturi-status-agent{display:inline-flex;align-items:center;gap:5px}
+.kasturi-status-env>i,.kasturi-status-agent>i{width:6px;height:6px;border-radius:50%;background:var(--color-success)}
+.kasturi-status-env[data-warn]{height:18px;padding:0 6px;border-radius:var(--radius-inner);background:var(--color-warning-muted);color:var(--color-text-primary);font-weight:600}
+.kasturi-status-env[data-warn]>i{background:var(--color-warning)}
+.kasturi-status-agent>i{width:7px;height:7px;background:var(--color-icon-secondary)}
+.kasturi-status-agent[data-state="working"]>i{background:var(--color-accent)}
+.kasturi-status-agent[data-state="needs-input"]>i{background:var(--color-warning)}
+.kasturi-status-agent[data-state="done"]>i{background:var(--color-success)}
+.kasturi-status-bar .astryx-button{height:22px;font-size:12px}
+
+/* ── Money ── */
+.kasturi-money{position:relative;font-family:var(--font-family-body);font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;color:inherit}
+.kasturi-money[data-muted]{color:var(--color-text-secondary)}
+.kasturi-money[data-variant="inline"]{font-weight:var(--font-weight-medium)}
+.kasturi-money[data-variant="column"]{display:block;text-align:end;font-size:var(--kasturi-text-figure-size);line-height:var(--kasturi-text-figure-leading);font-weight:var(--kasturi-text-figure-weight)}
+.kasturi-money[data-variant="kpi"]{display:inline-block;font-size:var(--kasturi-text-kpi-size);line-height:var(--kasturi-text-kpi-leading);font-weight:var(--kasturi-text-kpi-weight);letter-spacing:-0.005em}
+/* The change chip. Tint supports the sign, never replaces it. */
+.kasturi-money[data-variant="delta"]{display:inline-flex;align-items:center;gap:var(--spacing-1);height:var(--kasturi-chip-height);padding:0 var(--spacing-2);border-radius:var(--radius-inner);font-size:var(--text-supporting-size);line-height:1;font-weight:var(--font-weight-medium);background:var(--color-neutral);color:var(--color-text-primary)}
+.kasturi-money[data-tone="positive"]{background:var(--color-success-muted)}
+.kasturi-money[data-tone="negative"]{background:var(--color-error-muted)}
+.kasturi-money[data-empty]{color:var(--color-text-secondary);font-weight:var(--font-weight-normal)}
+.kasturi-money[aria-busy]{display:inline-flex;align-items:center;justify-content:flex-end}
+.kasturi-money[aria-busy][data-variant="column"]{display:flex}
+.kasturi-money[aria-busy][data-variant="kpi"]{min-height:2rem}
+.kasturi-money-text[data-struck]{text-decoration:line-through;text-decoration-thickness:1px}
+.kasturi-money-scale{font-weight:var(--font-weight-medium)}
+.kasturi-money[data-variant="kpi"] .kasturi-money-scale{font-size:.64em;color:var(--color-text-secondary)}
+.kasturi-money-suffix{margin-inline-start:.25em;font-weight:var(--font-weight-normal);color:var(--color-text-secondary)}
+
+/* ── AsOfChip ── */
+.kasturi-as-of{display:inline-flex;align-items:center;flex-wrap:wrap;gap:var(--spacing-1);min-height:var(--kasturi-chip-height);max-width:100%;box-sizing:border-box;padding:2px var(--spacing-2);border-radius:var(--radius-inner);background:var(--color-neutral);color:var(--color-text-primary);font-size:var(--text-supporting-size);line-height:1.25;font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums}
+.kasturi-as-of>.astryx-icon{color:var(--color-icon-secondary)}
+.kasturi-as-of[data-state="stale"]{background:var(--color-warning-muted)}
+.kasturi-as-of[data-state="stale"]>.astryx-icon{color:var(--color-text-primary)}
+.kasturi-as-of[data-state="refreshing"]{color:var(--color-text-secondary)}
+.kasturi-as-of[data-state="refreshing"]>.astryx-icon{animation:kasturi-spin var(--duration-slow-max) linear infinite}
+.kasturi-as-of-sep{color:var(--color-text-secondary)}
+@keyframes kasturi-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.kasturi-as-of>.astryx-icon{animation:none}}
+
+/* ── CitedFigure ── */
+/* Kasturi's own dotted rule, not Astryx's dashed text underline: a figure is often an inline-block, which a text underline skips. */
+.kasturi-cited{display:inline-block;cursor:help;border-bottom:1px dotted var(--kasturi-color-cite-underline);padding-bottom:1px}
+.kasturi-cited-card{display:flex;flex-direction:column;gap:var(--spacing-2);width:300px;max-width:100%;font-size:var(--text-supporting-size);font-weight:var(--font-weight-normal);text-align:start;white-space:normal;letter-spacing:0}
+.kasturi-cited-id{font-family:var(--kasturi-text-id-family);font-size:var(--font-size-sm);white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.kasturi-cited-inline{display:inline-flex;flex-direction:column;gap:2px}
+.kasturi-cited-facts{display:flex;flex-wrap:wrap;column-gap:var(--spacing-2);color:var(--color-text-secondary);font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading)}
+
+/* ── KpiTile ── */
+.kasturi-kpi{display:flex;flex-direction:column;gap:var(--spacing-2);min-width:0;container-type:inline-size;color:var(--color-text-primary)}
+.kasturi-kpi[data-variant="flush"]{padding:var(--spacing-4);background:var(--color-background-surface);box-shadow:1px 0 0 var(--color-border),0 1px 0 var(--color-border)}
+.kasturi-kpi[data-variant="flush"]>.kasturi-kpi-label{min-height:calc(2 * var(--kasturi-text-overline-size) * var(--kasturi-text-overline-leading))}
+.kasturi-kpi-figure{min-height:2rem;display:flex;align-items:flex-end}
+/* The headline shrinks between 20px and the kpi size, so a full figure never clips in a narrow strip column. */
+.kasturi-kpi .kasturi-money[data-variant="kpi"],.kasturi-kpi-number{font-size:clamp(1.25rem,12.5cqw,var(--kasturi-text-kpi-size))}
+.kasturi-kpi-number{line-height:var(--kasturi-text-kpi-leading);font-weight:var(--kasturi-text-kpi-weight);font-variant-numeric:tabular-nums}
+.kasturi-kpi-number[data-empty]{color:var(--color-text-secondary)}
+.kasturi-kpi-unit{font-size:.64em;margin-inline-start:.2em;color:var(--color-text-secondary);font-weight:var(--font-weight-medium)}
+.kasturi-kpi-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-2)}
+.kasturi-kpi-foot{margin-top:auto;padding-top:var(--spacing-1)}
+.kasturi-kpi-meta{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+
+/* ── MoneyInput ── */
+.kasturi-money-input{display:flex;flex-direction:column;gap:var(--spacing-1-5);min-width:0}
+/* Digits are typed left to right in every script, and sit at the end of the field like a figure in a column. */
+.kasturi-money-input input{direction:ltr;unicode-bidi:plaintext;text-align:right;font-size:var(--kasturi-text-figure-size);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums}
+.kasturi-money-input input:dir(rtl){text-align:left}
+/* Symbol and code are flex items, so the space between them is a gap. */
+.kasturi-money-input .astryx-input-group-text{gap:var(--spacing-1-5)}
+.kasturi-money-input-symbol{color:var(--color-text-primary);font-size:var(--kasturi-text-figure-size)}
+.kasturi-money-input-note{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+
+/* ── Shared text helpers ── */
+.kasturi-meta{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+.kasturi-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+
+/* ── StatusChip: tint + mark + dark text. Never a solid fill, never colour alone. ── */
+.kasturi-chip{--kasturi-chip-bg:var(--color-neutral);--kasturi-chip-mark:var(--color-icon-secondary);display:inline-flex;align-items:center;gap:var(--spacing-1-5);height:var(--kasturi-chip-height);padding:0 var(--spacing-2);border-radius:var(--radius-inner);background:var(--kasturi-chip-bg);color:var(--color-text-primary);font-size:var(--text-supporting-size);line-height:1;font-weight:var(--font-weight-medium);white-space:nowrap;max-width:100%;vertical-align:middle}
+.kasturi-chip[data-size="sm"]{height:20px}
+.kasturi-chip[aria-disabled="true"]{opacity:.5}
+.kasturi-chip-label{overflow:hidden;text-overflow:ellipsis}
+.kasturi-chip-dot{width:6px;height:6px;border-radius:50%;background:var(--kasturi-chip-mark);flex-shrink:0}
+.kasturi-chip-glyph{width:8px;text-align:center;font-weight:var(--font-weight-bold);font-size:13px;line-height:1;color:var(--kasturi-chip-mark);margin-top:-1px}
+.kasturi-chip[data-tone="success"]{--kasturi-chip-bg:var(--color-success-muted);--kasturi-chip-mark:var(--color-success)}
+.kasturi-chip[data-tone="warning"]{--kasturi-chip-bg:var(--color-warning-muted);--kasturi-chip-mark:var(--color-warning)}
+.kasturi-chip[data-tone="error"]{--kasturi-chip-bg:var(--color-error-muted);--kasturi-chip-mark:var(--color-error)}
+.kasturi-chip[data-tone="info"]{--kasturi-chip-bg:var(--color-background-blue);--kasturi-chip-mark:var(--color-icon-blue)}
+.kasturi-chip[data-tone="credit"]{--kasturi-chip-bg:var(--kasturi-color-credit-muted);--kasturi-chip-mark:var(--kasturi-color-credit)}
+.kasturi-chip[data-tone="debit"]{--kasturi-chip-bg:var(--kasturi-color-debit-muted);--kasturi-chip-mark:var(--kasturi-color-debit)}
+/* Ageing shapes in an 8px field: dot, half, full, ring, square. */
+.kasturi-age-mark{display:inline-block;width:8px;height:8px;flex-shrink:0;box-sizing:border-box;border-radius:50%}
+.kasturi-age-mark[data-shape="dot"]{background:var(--kasturi-age);transform:scale(.5)}
+.kasturi-age-mark[data-shape="half"]{border:1.5px solid var(--kasturi-age);background:linear-gradient(90deg,var(--kasturi-age) 50%,transparent 50%)}
+.kasturi-age-mark[data-shape="full"]{background:var(--kasturi-age)}
+.kasturi-age-mark[data-shape="ring"]{border:2.5px solid var(--kasturi-age)}
+.kasturi-age-mark[data-shape="square"]{border-radius:1px;background:var(--kasturi-age)}
+
+/* ── AgeingIndicator ── */
+.kasturi-ageing{margin:0;display:flex;flex-direction:column;gap:var(--spacing-3);min-width:0;color:var(--color-text-primary)}
+.kasturi-ageing-caption{display:flex;justify-content:space-between;gap:var(--spacing-3);align-items:baseline}
+.kasturi-ageing-title{font-weight:var(--font-weight-semibold);font-size:var(--text-label-size,0.875rem)}
+.kasturi-ageing-bar{display:flex;gap:2px;height:10px;border-radius:var(--radius-inner);overflow:hidden;background:var(--color-track,var(--color-background-muted))}
+.kasturi-ageing-bar > span{min-width:3px}
+.kasturi-ageing-legend{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:var(--spacing-4);row-gap:var(--spacing-1-5);font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading)}
+.kasturi-ageing-legend > [role="row"]{display:contents}
+.kasturi-ageing-legend [role="columnheader"]{font-weight:var(--font-weight-medium)}
+.kasturi-ageing-bucket{display:flex;align-items:center;gap:var(--spacing-2);min-width:0}
+.kasturi-ageing-amount{font-weight:var(--font-weight-medium)}
+.kasturi-ageing-share{min-width:5ch}
+.kasturi-ageing-inline{display:inline-flex;align-items:center;gap:var(--spacing-1-5);font-size:var(--text-supporting-size);line-height:1;font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;color:var(--color-text-primary);white-space:nowrap}
+
+/* ── AuditTrailRow: time · rail · event ── */
+.kasturi-audit{list-style:none;display:grid;grid-template-columns:9.5rem 16px minmax(0,1fr);column-gap:var(--spacing-3);color:var(--color-text-primary);font-size:var(--text-body-size,0.875rem);line-height:1.45}
+.kasturi-audit-time{font-variant-numeric:tabular-nums;padding-top:var(--spacing-3);white-space:nowrap;text-align:end}
+.kasturi-audit-rail{position:relative;display:flex;justify-content:center}
+.kasturi-audit-line{position:absolute;top:0;bottom:0;width:1px;background:var(--color-border)}
+.kasturi-audit[data-first] .kasturi-audit-line{top:calc(var(--spacing-3) + 8px)}
+.kasturi-audit[data-last] .kasturi-audit-line{bottom:calc(100% - var(--spacing-3) - 8px)}
+/* The marker's shape says who acted: ring = person, filled = system, square = agent. */
+.kasturi-audit-marker{position:relative;margin-top:calc(var(--spacing-3) + 4px);width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--color-border-emphasized);background:var(--color-background-surface)}
+.kasturi-audit-marker[data-kind="agent"]{border-radius:2px}
+.kasturi-audit-marker[data-kind="system"]{background:var(--color-border-emphasized)}
+.kasturi-audit-body{display:flex;flex-direction:column;gap:var(--spacing-1-5);padding:var(--spacing-3) 0;min-width:0;border-bottom:1px solid var(--color-border)}
+.kasturi-audit[data-last] .kasturi-audit-body{border-bottom:0}
+.kasturi-audit-line-1{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--spacing-1-5);row-gap:var(--spacing-1)}
+.kasturi-audit-tag{display:inline-flex;align-items:center;height:20px;padding:0 var(--spacing-1-5);border-radius:var(--radius-inner);background:var(--color-neutral);font-size:var(--kasturi-text-overline-size);font-weight:var(--kasturi-text-overline-weight);letter-spacing:var(--kasturi-text-overline-tracking);text-transform:uppercase}
+.kasturi-audit-tag[data-kind="agent"]{background:var(--kasturi-color-agent-muted)}
+.kasturi-audit-actor{font-weight:var(--font-weight-semibold)}
+.kasturi-audit-target{font-family:var(--kasturi-text-id-family);font-size:var(--font-size-sm,0.8125rem);padding:0 4px;border-radius:var(--radius-inner);background:var(--color-background-muted)}
+.kasturi-audit-status{margin-inline-start:auto}
+.kasturi-audit-changes{margin:0;display:grid;grid-template-columns:max-content max-content auto max-content;align-items:baseline;column-gap:var(--spacing-2);row-gap:2px;font-size:var(--text-supporting-size)}
+.kasturi-audit-changes dt{color:var(--color-text-secondary);padding-inline-end:var(--spacing-2)}
+.kasturi-audit-changes dd{margin:0}
+.kasturi-audit-from{color:var(--color-text-secondary);text-decoration:line-through;text-decoration-thickness:1px;text-align:end}
+.kasturi-audit-arrow{color:var(--color-text-secondary);display:inline-block}
+.kasturi-audit-value{font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums}
+.kasturi-audit-reason{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading)}
+.kasturi-audit-foot{display:flex;flex-wrap:wrap;gap:var(--spacing-2)}
+.kasturi-audit-event{font-family:var(--kasturi-text-id-family);font-size:var(--font-size-sm,0.8125rem)}
+
+/* ── AgentStatus: the one agent surface, a neutral tint. State is a word and a shape. ── */
+.kasturi-agent{display:flex;flex-direction:column;gap:var(--spacing-1-5);padding:var(--spacing-2) var(--spacing-3);border-radius:var(--radius-element);background:var(--kasturi-color-agent-muted);color:var(--color-text-primary);font-size:var(--kasturi-text-figure-size);line-height:1.45;min-width:0}
+.kasturi-agent[data-state="needs-input"]{box-shadow:inset 0 0 0 1px var(--color-border-emphasized)}
+.kasturi-agent-head{display:flex;align-items:center;gap:var(--spacing-2);min-width:0;flex-wrap:wrap}
+.kasturi-agent-who{display:inline-flex;align-items:center;gap:var(--spacing-2);min-width:0}
+.kasturi-agent-name{font-weight:var(--font-weight-semibold)}
+.kasturi-agent-lead{font-weight:var(--font-weight-medium)}
+.kasturi-agent-actions{margin-inline-start:auto;display:flex;gap:var(--spacing-3)}
+.kasturi-agent-task{flex-basis:100%;min-width:0}
+.kasturi-agent-mark{flex-shrink:0;box-sizing:border-box}
+.kasturi-agent-mark[data-state="idle"]{width:9px;height:9px;border-radius:2px;border:1.5px solid var(--color-icon-secondary);margin:0 1.5px}
+.kasturi-agent-mark[data-state="paused"]{width:8px;height:11px;margin:0 2px;border-inline:3px solid var(--color-icon-secondary)}
+.kasturi-agent-changes{margin:0;padding-inline-start:var(--spacing-5);list-style:disc;display:flex;flex-direction:column;gap:2px}
+.kasturi-agent-basis{display:flex;flex-wrap:wrap;column-gap:var(--spacing-2)}
+.kasturi-agent-confidence{color:var(--color-text-primary);font-weight:var(--font-weight-medium)}
+.kasturi-agent-source{font-family:var(--kasturi-text-id-family);color:var(--color-text-primary)}
+
+/* ── LedgerTable: Astryx Table, with the canon's densities, sticky header and row states ── */
+.kasturi-ledger{background:var(--color-background-surface);color:var(--color-text-primary)}
+.kasturi-ledger-totals{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--spacing-3) var(--spacing-8);padding:var(--kasturi-band-padding) var(--kasturi-cell-padding-inline);border-bottom:1px solid var(--color-border)}
+.kasturi-ledger-total{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kasturi-ledger-total .kasturi-money{font-size:var(--text-large-size);line-height:var(--text-large-leading);font-weight:var(--font-weight-semibold)}
+.kasturi-ledger-totals-end{margin-inline-start:auto;display:flex;flex-direction:column;align-items:flex-end;gap:var(--spacing-1)}
+/* Astryx's scroll region carries the height limit, so the header sticks inside it. */
+.kasturi-ledger .astryx-table-scroll-wrapper{max-height:var(--kasturi-ledger-max-height,none);overflow-y:auto}
+.kasturi-ledger :is(th,td){height:var(--kasturi-row-height);padding-block:0;padding-inline:var(--kasturi-cell-padding-inline);white-space:nowrap}
+.kasturi-ledger th{position:sticky;top:0;z-index:1;background:var(--color-background-surface);border-bottom:1px solid var(--color-border-emphasized)}
+.kasturi-ledger[data-print] th{position:static}
+.kasturi-ledger [data-numeric]{text-align:end;font-variant-numeric:tabular-nums}
+.kasturi-ledger [data-type="date"]{font-variant-numeric:tabular-nums}
+.kasturi-ledger :is(th,td)[data-type="check"]{width:16px;padding-inline-end:0}
+.kasturi-ledger :is(th,td)[data-type="state"]{width:16px;padding-inline-end:0}
+.kasturi-ledger td[data-type="message"]{height:auto;padding:var(--spacing-6) var(--kasturi-cell-padding-inline);white-space:normal}
+.kasturi-ledger td[data-numeric] .astryx-skeleton{margin-inline-start:auto}
+.kasturi-ledger tbody{outline:none}
+.kasturi-ledger tr[data-selected]{background:var(--color-accent-muted)}
+.kasturi-ledger tr[data-active]{outline:2px solid var(--color-accent);outline-offset:-2px}
+/* The header is sticky: a row scrolled to the top edge must stop below it. */
+.kasturi-ledger tbody tr{scroll-margin-top:var(--kasturi-row-height)}
+.kasturi-ledger tr[data-open]{cursor:pointer}
+.kasturi-ledger-state{display:inline-flex}
+.kasturi-ledger-text{display:flex;flex-direction:column;line-height:1.3}
+.kasturi-ledger-text[data-muted]{color:var(--color-text-secondary)}
+.kasturi-ledger-text > span{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.kasturi-ledger-id{display:inline-flex;align-items:center;gap:var(--spacing-1);white-space:nowrap}
+.kasturi-ledger-id [data-kasturi-id]{font-family:var(--kasturi-text-id-family);font-size:var(--kasturi-text-id-size);font-weight:var(--kasturi-text-id-weight);line-height:var(--kasturi-text-id-leading)}
+.kasturi-ledger-error{display:flex;align-items:flex-start;gap:var(--spacing-3)}
+.kasturi-ledger-error > div{display:flex;flex-direction:column;gap:var(--spacing-1);align-items:flex-start}
+
+/* ── Footing: a figure as the sum of its parts (AccountBalance, TillSummary) ── */
+.kasturi-footing{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.kasturi-footing-row{display:contents}
+.kasturi-footing-row > *{padding-block:7px;border-top:1px solid var(--color-border);display:flex;align-items:baseline}
+.kasturi-footing-row[data-total] > *{border-top-color:var(--color-border-emphasized);font-weight:var(--font-weight-semibold)}
+.kasturi-footing-row[data-total] .kasturi-money{font-weight:var(--font-weight-semibold);font-size:var(--text-body-size)}
+.kasturi-footing-label{gap:var(--spacing-2);min-width:0}
+.kasturi-footing-op{width:12px;flex-shrink:0;text-align:center;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.kasturi-footing-text{display:flex;flex-direction:column;min-width:0}
+.kasturi-footing-value{justify-content:flex-end;padding-inline-start:var(--spacing-4)}
+/* A figure inside a quiet sentence stays at full strength. */
+.kasturi-inline-figure :is(.kasturi-money,b){color:var(--color-text-primary);font-weight:var(--font-weight-medium)}
+.kasturi-inline-figure .kasturi-money{font-weight:inherit}
+
+/* ── Strip: figures side by side under their labels (DepositTerm, PostingRun) ── */
+.kasturi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--kasturi-strip-min,140px),1fr));border-block:1px solid var(--color-border)}
+.kasturi-strip > div{padding:var(--spacing-3) 14px;display:flex;flex-direction:column;gap:3px;min-width:0;border-inline-start:1px solid var(--color-border)}
+.kasturi-strip > div:first-child{padding-inline-start:0;border-inline-start:0}
+.kasturi-strip-figure{font-size:var(--text-large-size);line-height:var(--text-large-leading);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums}
+.kasturi-strip-figure strong, .kasturi-strip-figure strong .kasturi-money{font-weight:var(--font-weight-semibold)}
+
+/* ── AccountBalance ── */
+.kasturi-balance{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0;color:var(--color-text-primary)}
+.kasturi-balance[data-variant="compact"]{gap:var(--spacing-2)}
+.kasturi-balance-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--spacing-3);flex-wrap:wrap}
+.kasturi-balance-headline{display:flex;flex-direction:column;gap:2px}
+.kasturi-balance-hold > *{padding-block:3px;border-top:0;align-items:center}
+.kasturi-balance-hold > :first-child{gap:6px;padding-inline-start:var(--spacing-5);min-width:0}
+.kasturi-balance-hold > :first-child > span:not([data-kasturi-id]){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kasturi-balance-hold > :last-child{justify-content:flex-end;padding-inline-start:var(--spacing-4)}
+.kasturi-balance-hold [data-kasturi-id]{font-family:var(--kasturi-text-id-family);font-size:12px}
+.kasturi-balance-mismatch{display:flex;gap:6px;align-items:flex-start;font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading)}
+.kasturi-balance-interest{display:flex;flex-wrap:wrap;gap:var(--spacing-1) var(--spacing-4);padding:10px var(--spacing-3);background:var(--color-background-muted)}
+
+/* ── DepositTerm ── */
+.kasturi-term{display:flex;flex-direction:column;gap:18px;min-width:0;color:var(--color-text-primary)}
+.kasturi-term b{font-weight:var(--font-weight-medium)}
+.kasturi-term-track-block{display:flex;flex-direction:column;gap:var(--spacing-2)}
+.kasturi-term-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kasturi-term-head > .kasturi-meta{margin-inline-start:auto}
+/* The term so far, with a tick where today is. */
+.kasturi-term-track{position:relative;height:6px;background:var(--color-track,var(--color-background-muted))}
+.kasturi-term-track > span{position:absolute;background:var(--color-text-primary)}
+.kasturi-term-track > :first-child{inset-block:0;inset-inline-start:0;width:var(--kasturi-term-at)}
+.kasturi-term-track > :last-child{top:-4px;inset-inline-start:calc(var(--kasturi-term-at) - 1px);width:2px;height:14px}
+.kasturi-term-dates{position:relative;display:flex;justify-content:space-between;gap:var(--spacing-2)}
+.kasturi-term-dates bdi{color:var(--color-text-primary)}
+.kasturi-term-today{position:absolute;inset-inline-start:clamp(80px,var(--kasturi-term-at),calc(100% - 80px));transform:translateX(-50%);white-space:nowrap}
+.kasturi-term-today:dir(rtl){transform:translateX(50%)}
+.kasturi-term-instalments{display:flex;flex-direction:column;gap:var(--spacing-2)}
+.kasturi-term-instalments-head{display:flex;align-items:baseline;gap:var(--spacing-2);flex-wrap:wrap}
+.kasturi-term-next{margin-inline-start:auto}
+.kasturi-term-next b{color:var(--color-text-primary)}
+.kasturi-term-cells{display:flex;gap:2px}
+.kasturi-term-cells > span{flex:1;height:10px}
+.kasturi-term [data-cell="paid"]{background:var(--kasturi-color-credit)}
+/* Missed is a shape, not only a colour: hollow beside the solid paid cells, so it survives a grayscale print. */
+.kasturi-term [data-cell="missed"]{box-shadow:inset 0 0 0 2px var(--kasturi-color-age-3)}
+.kasturi-term [data-cell="due"]{background:var(--color-track,var(--color-background-muted))}
+.kasturi-term-cells > [data-next]{outline:1.5px solid var(--color-text-primary);outline-offset:1px}
+.kasturi-term-key{display:flex;gap:14px}
+.kasturi-term-key > span{display:inline-flex;align-items:center;gap:5px}
+.kasturi-term-key i{width:8px;height:8px}
+.kasturi-term-key i[data-cell="due"]{box-shadow:inset 0 0 0 1px var(--color-border)}
+.kasturi-term-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--spacing-3)}
+.kasturi-term-notes > div{display:flex;gap:10px;align-items:flex-start}
+.kasturi-term-notes > div > span{display:flex;flex-direction:column}
+
+/* ── TillSummary ── */
+.kasturi-till{display:grid;gap:28px;min-width:0;color:var(--color-text-primary)}
+.kasturi-till[data-count]{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kasturi-till-expected{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kasturi-till-counted{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kasturi-till-headline{display:flex;flex-direction:column;gap:2px}
+.kasturi-till-limit{display:flex;flex-direction:column;gap:6px}
+.kasturi-till-variance{display:flex;align-items:center;gap:10px;min-height:28px;flex-wrap:wrap}
+.kasturi-till-table{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);font-size:var(--kasturi-text-figure-size)}
+.kasturi-till-table > [role="row"]{display:contents}
+.kasturi-till-table [role="columnheader"]{font-weight:var(--font-weight-semibold);padding-bottom:6px}
+.kasturi-till-table [role="cell"]{display:flex;align-items:center;gap:var(--spacing-2);padding-block:var(--spacing-1);border-top:1px solid var(--color-border);min-height:36px;font-variant-numeric:tabular-nums}
+.kasturi-till-table :is([role="cell"],[role="columnheader"]):not(:first-child){justify-content:flex-end;text-align:end;padding-inline-start:var(--spacing-3)}
+.kasturi-till-table input{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.kasturi-till-table input:dir(rtl){text-align:left}
+
+/* ── PostingRun ── */
+.kasturi-run{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0;color:var(--color-text-primary)}
+.kasturi-run-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kasturi-run-when{margin-inline-start:auto}
+.kasturi-run-of{color:var(--color-text-secondary);font-weight:var(--font-weight-normal)}
+.kasturi-run-exceptions{display:inline-flex;align-items:center;gap:6px}
+.kasturi-run-progress{display:flex;flex-direction:column;gap:6px}
+.kasturi-run-list{display:flex;flex-direction:column}
+.kasturi-run-list > .kasturi-overline{padding-bottom:6px}
+.kasturi-run-list > div{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr) auto;gap:var(--spacing-3);align-items:baseline;padding:var(--spacing-2) 0;border-top:1px solid var(--color-border)}
+.kasturi-run-list > div > span:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.kasturi-run-list [data-kasturi-id]{font-family:var(--kasturi-text-id-family);font-size:12px;white-space:nowrap}

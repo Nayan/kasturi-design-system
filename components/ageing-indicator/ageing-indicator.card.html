@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" viewport="900x330" name="Ageing indicator" subtitle="DPD distribution bar + legend · inline DPD. Shape carries the bucket" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ageing indicator · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, AgeingIndicator } = Kasturi;
+const buckets = [{ amount: 3912000000, count: 18240 }, { amount: 421500000, count: 2110 }, { amount: 208300000, count: 964 }, { amount: 139800000, count: 612 }, { amount: 162400000, count: 701 }];
+function Samples() {
+  return (<div className="k-col" style={{ gap: 16 }}>
+    <AgeingIndicator title="Portfolio ageing · Kisumu Central" buckets={buckets} />
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Inline</span>
+      <div className="k-row">{[0, 12, 47, 78, 134, null].map((d, i) => <AgeingIndicator key={i} variant="inline" dpd={d} />)}</div></div>
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

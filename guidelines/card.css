@@ -1,0 +1,14 @@
+/* Layout for the guideline and component cards. Each card links it after preview.css. */
+body{padding:20px 24px;background:var(--color-background-body);box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+.k-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.k-col{display:flex;flex-direction:column;gap:8px}
+.k-grid{display:grid;gap:12px}
+.k-cap{font-size:var(--kasturi-text-overline-size);line-height:var(--kasturi-text-overline-leading);font-weight:var(--kasturi-text-overline-weight);letter-spacing:var(--kasturi-text-overline-tracking);text-transform:uppercase;color:var(--color-text-secondary)}
+.k-meta{font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+.k-mono{font-family:var(--font-family-code);font-size:12px;color:var(--color-text-secondary)}
+.k-panel{background:var(--color-background-surface);border:1px solid var(--color-border);border-radius:var(--radius-element);padding:14px 16px}
+.k-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.k-dark{background:var(--color-background-body);color:var(--color-text-primary)}
+.k-do,.k-dont{display:flex;gap:6px;align-items:center;font-size:var(--text-supporting-size);font-weight:600}
+.k-do{color:var(--color-success)}.k-dont{color:var(--color-error)}

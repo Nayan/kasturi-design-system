@@ -1,0 +1,130 @@
+/* Render check: every Kasturi component and every template renders on the server under the Kasturi theme, and the canon's rules show in the markup.
+ * Run: npm run smoke (esbuild bundles it for Node, since Node cannot read JSX). */
+import { useState } from 'react';
+import type { ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Theme } from '@astryxdesign/core/theme';
+import { kasturiTheme } from '../../dist/kasturi.js';
+import * as K from './index.ts';
+import { TEMPLATES } from '../../templates/index.tsx';
+import { DEFAULTS } from '../../templates/shared.tsx';
+
+const html = (node: ReactElement) =>
+  renderToStaticMarkup(<Theme theme={kasturiTheme}><K.TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi">{node}</K.TenantProvider></Theme>);
+const text = (node: ReactElement) => html(node).replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/ | /g, ' ');
+const at = '2026-10-07T09:42:00+03:00';
+
+declare const process: { exitCode?: number };
+const fails: string[] = [];
+const rule = (ok: boolean, what: string) => { if (!ok) fails.push(what); };
+
+const cases: Record<string, ReactElement> = {
+  Money: <K.Money amount={-4860} />,
+  MoneyInput: <K.MoneyInput label="Amount" defaultValue={4860} max={4000} maxLabel="sanctioned limit" />,
+  CitedFigure: <K.CitedFigure source="Loan ledger" record="LN-000482" computedAt={at} isInline><K.Money amount={18450} /></K.CitedFigure>,
+  AsOfChip: <K.AsOfChip asOf={at} businessDate="2026-10-07" state="stale" />,
+  KpiTile: <K.KpiTile label="Portfolio at risk" amount={undefined} unavailableReason="Core is closing the day." />,
+  StatusChip: <K.StatusChip family="ageing" tone={4} />,
+  AgeingIndicator: <K.AgeingIndicator buckets={[{ amount: 900, count: 9 }, { amount: 100, count: 1 }]} title="Ageing" />,
+  LedgerTable: <K.LedgerTable caption="Entries" columns={[{ key: 'ref', header: 'Entry', type: 'id' }, { key: 'amount', header: 'Amount', type: 'money', drcr: true }]}
+    rows={[{ id: 'a', ref: 'JE-1', amount: -4860 }, { id: 'b', ref: 'JE-2', amount: 100, state: 'reversed', stateReason: 'Reversed by JE-3' }]} totals={[{ label: 'Net', amount: -4760 }]} />,
+  AuditTrailRow: <ol><K.AuditTrailRow isFirst isLast at={at} actor={{ name: 'Collections agent', kind: 'agent', on: 'A. Wanjiru' }} action="changed the limit on" target="LN-000482"
+    changes={[{ field: 'Limit', from: 1000, to: 2000, kind: 'money' }]} reason="Customer request" /></ol>,
+  AgentStatus: <K.AgentStatus agent="Collections agent" state="working" task="is matching receipts" progress={{ done: 3, total: 9, unit: 'accounts' }} />,
+  AccountBalance: <K.AccountBalance ledger={10000} holds={[{ label: 'Court order', amount: 2500 }]} minimumBalance={500} available={9000} />,
+  DepositTerm: <K.DepositTerm kind="fixed" principal={100000} rate={9.5} startDate="2026-01-07" maturityDate="2027-01-07" today="2026-10-07" maturityAmount={109500} />,
+  TillSummary: <K.TillSummary opening={50000} cashIn={20000} cashOut={5000} denominations={[{ value: 1000, count: 64 }]} counted={64000} limit={70000} />,
+  PostingRun: <K.PostingRun title="Interest posting" state="running" accounts={{ total: 10, done: 4, exceptions: 1 }} stages={[{ label: 'Compute', state: 'done' }, { label: 'Post', state: 'current' }]}
+    exceptions={[{ account: 'SA-1', client: 'A. Wanjiru', reason: 'Account is dormant' }]} />,
+  Button: <K.Button isDisabled disabledReason="Till is closed." label="Withdraw" />,
+  Section: <K.Section title="Position" asOf={at} padding={0}>…</K.Section>,
+  AppShell: <K.AppShell title="Loan" businessDate="2026-10-07" agent={{ agent: 'Collections agent', state: 'idle' }} panel="Context">Body</K.AppShell>,
+  TenantProvider: <K.TenantProvider locale="ar-EG" currency="EGP"><K.Money amount={1250} /></K.TenantProvider>,
+};
+
+const out: Record<string, string> = {};
+for (const [name, node] of Object.entries(cases)) {
+  try { out[name] = text(node); rule(out[name].trim().length > 0, `${name} rendered nothing`); }
+  catch (e) { out[name] = ''; fails.push(`${name} threw: ${(e as Error).message}`); }
+}
+// Every component in the index has a case (the hook, the constants and the two helpers aside).
+const skipped = ['useTenant', 'KasturiPortals', 'AGE_LABELS', 'AgeMark', 'ageStep'];
+const missing = Object.keys(K).filter((k) => !skipped.includes(k) && !(k in cases));
+rule(missing.length === 0, `no case for: ${missing.join(', ')}`);
+
+const RULES: [RegExp, string, string][] = [
+  [/\u2212Ksh 4,860\.00/, out.Money, 'a negative uses the real minus, never a hyphen'],
+  [/by Ksh 860\.00/, out.MoneyInput, 'an amount over the limit states the overage'],
+  [/Till is closed\./, out.Button, 'a disabled control says why, in words'],
+  [/data-shape="ring"/, html(cases.StatusChip), 'ageing bucket 4 is a ring: the shape carries the bucket'],
+  [/lang="ar-EG" dir="rtl"/, html(cases.TenantProvider), 'the tenant sets language and direction'],
+  [/7,000\.00/, out.AccountBalance, 'available is computed: 10,000 − 2,500 − 500'],
+];
+for (const [re, got, what] of RULES) rule(re.test(got), `${what}\n    got: ${got.slice(0, 240)}`);
+
+// Handlers do not run in a server render. A probe calls the component as a function inside a render, so its hooks work, and hands the element
+// tree it returns to fire(), once. A handler that sets state, or again(), brings one more pass; the tree of the last pass is returned.
+// part() finds the element whose props pass the test, so its handler can be called as the browser would call it.
+type Props = Record<string, any>;
+const isNode = (v: any) => !!v && typeof v === 'object' && (Array.isArray(v) || !!v.$$typeof);
+const part = (node: any, test: (props: Props) => unknown): any => (!isNode(node) ? undefined : Array.isArray(node) ? node.map((n) => part(n, test)).find(Boolean) : test(node.props) ? node : part(Object.values(node.props).filter(isNode), test));
+function probe(call: (pass: number) => unknown, fire: (tree: unknown, again: () => void) => void): unknown {
+  let pass = 0; let tree: unknown;
+  const Probe = () => { const [, again] = useState(0); tree = call(pass++); if (pass === 1) fire(tree, () => again(1)); return null; };
+  html(<Probe />); return tree;
+}
+/** A component that keeps its state in an inner component: the inner one, called with the props the outer one hands it. */
+const inner = (el: any) => el.type(el.props);
+/** The opening tag of the first element with this class. */
+const tag = (markup: string, cls: string) => (markup.match(new RegExp(`<[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>`)) || [''])[0];
+const count = (markup: string, re: RegExp) => (markup.match(re) || []).length;
+const twoRows = [{ id: 'a', ref: 'JE-1' }, { id: 'b', ref: 'JE-2', amount: 100, state: 'reversed' as const, stateReason: 'Reversed by JE-3' }];
+const twoCols: K.LedgerColumn[] = [{ key: 'ref', header: 'Entry', type: 'id' }, { key: 'amount', header: 'Amount', type: 'money' }];
+const key = (k: string, rows: unknown[] = []) => { const body = { rows }; return { key: k, target: body, currentTarget: body, preventDefault() {} }; };
+
+// One rule per line: [what, check]. Each check runs alone, so a component that throws fails its own line only.
+const CHECKS: [what: string, ok: () => unknown][] = [
+  ['MoneyInput: a value with more decimals than the currency has is an error, even once the field shows it rounded', () => /KES allows 2 decimal places\./.test(text(<K.MoneyInput label="Amount" defaultValue={12.345} />))],
+  ['MoneyInput: what is typed and is not an amount gets an example in the tenant format', () => /Enter an amount like 1,234\.50\./.test(text(<K.MoneyInput label="Amount" value={NaN} />))],
+  ['MoneyInput: the disabled reason describes the input', () => { const h = html(<K.MoneyInput label="Amount" defaultValue={50} isDisabled disabledReason="Till is closed." />); const id = (tag(h, 'kasturi-money-input-note').match(/id="([^"]+)"/) || [])[1]; return !!id && new RegExp(`<input[^>]*aria-describedby="[^"]*${id}`).test(h); }],
+  ['Money: a loading amount says so in text, not in a label nothing reads', () => /Loading amount/.test(text(<K.Money amount={undefined} />))],
+  ['Button: a busy button cannot submit or navigate', () => { const h = html(<><K.Button isLoading busyLabel="Posting…" label="Post" type="submit" /><K.Button isLoading label="Open" href="/x" /></>); return !/type="submit"|href=/.test(h) && count(h, /type="button"/g) === 2; }],
+  ['AccountBalance: a three-decimal currency foots at three decimals', () => !/Core reports/.test(text(<K.AccountBalance currency="KWD" ledger={100.125} available={100.125} />)) && /Available balanceKWD 100\.124/.test(text(<K.AccountBalance currency="KWD" ledger={100.125} holds={[{ label: 'Lien', amount: 0.001 }]} />))],
+  ['TillSummary: a three-decimal currency counts at three decimals', () => /Over by KWD 0\.015/.test(text(<K.TillSummary currency="KWD" denominations={[{ value: 0.005, kind: 'coin', count: 3 }]} />))],
+  ['TillSummary: a note and a coin of one value have their own labels', () => { const h = html(<K.TillSummary denominations={[{ value: 10, kind: 'note' }, { value: 10, kind: 'coin' }]} />); return /Count of 10 notes/.test(h) && /Count of 10 coins/.test(h); }],
+  ['TillSummary: a count is read in any digits, and a part of a note is refused', () => { const got: (number | null)[] = []; probe(() => K.TillSummary({ denominations: [{ value: 1000, count: 4 }], onCountChange: (_i, c) => got.push(c) }), (tree) => { const input = part(tree, (p) => /^Count of/.test(p.label)); for (const typed of ['١٢', '12.5', '1,000', '']) input.props.onChange(typed); }); return got.join() === '12,1000,'; }],
+  ['AgeingIndicator: days past due not known is a dash, never "Current"', () => { const t = text(<K.AgeingIndicator variant="inline" dpd={null} />); return /Not available/.test(t) && !/Current/.test(t); }],
+  ['AgeingIndicator: a bucket that was not given is a dash, never zero', () => /31–60 days———/.test(out.AgeingIndicator) && !/Ksh 0\.00/.test(out.AgeingIndicator)],
+  ['PostingRun: counts not known are a dash, never zero', () => /Accounts— of —/.test(text(<K.PostingRun />))],
+  ['DepositTerm: no "Matures in" without today, and one day is "1 day"', () => !/Matures in/.test(text(<K.DepositTerm rate={9.5} startDate="2026-01-07" maturityDate="2027-01-07" />)) && /Matures in 1 dayOpened/.test(text(<K.DepositTerm rate={9.5} startDate="2026-01-07" maturityDate="2027-01-07" today="2027-01-06" />))],
+  ['DepositTerm: the strip says which instalments were missed', () => /aria-label="9 of 24 instalments paid, 1 missed \(instalment 6\)"/.test(html(<K.DepositTerm kind="recurring" rate={8} startDate="2026-01-05" maturityDate="2028-01-05" paid={{ done: 9, total: 24, missed: 1, missedAt: [6] }} />))],
+  ['LedgerTable: a row without the amount shows a dash, not a skeleton', () => !/aria-busy/.test(html(<K.LedgerTable columns={twoCols} rows={twoRows} />))],
+  ['LedgerTable: selection is not aria-selected on a plain table row', () => { const h = html(<K.LedgerTable columns={twoCols} rows={twoRows} defaultSelectedIds={['a']} />); return !/aria-selected/.test(h) && count(h, /<tr[^>]*data-selected=""/g) === 1; }],
+  ['LedgerTable: the row-state reason can be reached by keyboard', () => /tabindex="0"/.test(tag(html(<K.LedgerTable columns={twoCols} rows={twoRows} />), 'kasturi-ledger-state'))],
+  ['LedgerTable: space selects nothing when rows cannot be selected', () => { const got: string[][] = []; probe(() => K.LedgerTable({ columns: twoCols, rows: twoRows, isSelectable: false, selectedIds: [], onSelectionChange: (ids) => got.push(ids), initialActiveIndex: 0 }), (tree) => part(tree, (p) => p.onKeyDown).props.onKeyDown(key(' '))); return got.length === 0; }],
+  ['LedgerTable: the j / k cursor scrolls its row into view', () => { const seen: number[] = []; const rows = [0, 1].map((i) => ({ scrollIntoView: () => seen.push(i) })); probe(() => K.LedgerTable({ columns: twoCols, rows: twoRows, initialActiveIndex: 0 }), (tree) => part(tree, (p) => p.onKeyDown).props.onKeyDown(key('j', rows))); return seen.join() === '1'; }],
+  ['LedgerTable: "Copied" is not claimed when there is no clipboard to copy to (Node has none)', () => !part(probe(() => inner(part(K.LedgerTable({ columns: twoCols, rows: twoRows }), (p) => p.value === 'JE-1')), (tree) => part(tree, (p) => p.onClick).props.onClick({ stopPropagation() {} })), (p) => /^Copied/.test(p.label))],
+  ['KpiTile: a change that rounds to zero has no sign and no warning', () => { const t = text(<K.KpiTile label="PAR" amount={4.2} unit="%" delta={-0.04} />); return /4\.2%0\.0 pp$/.test(t); }],
+  ['KpiTile: a cited, scaled figure is one tab stop, and its exact figure is in the provenance', () => count(html(<K.KpiTile label="Book" amount={2445108400} provenance={{ source: 'Loan ledger' }} />), /tabindex="0"/g) === 1
+    && /kasturi-cited-facts.*2,445,108,400\.00/.test(html(<K.KpiTile label="Book" amount={2445108400} provenance={{ source: 'Loan ledger', isInline: true }} />))],
+  ['AgentStatus: only the name and state are a live region, and counts are grouped', () => { const h = html(<K.AgentStatus agent="Collections agent" state="working" progress={{ done: 11240, total: 18902, unit: 'accounts' }} />); return !/role="status"/.test(tag(h, 'kasturi-agent')) && /role="status"[^>]*>(<[^>]+>)*Collections agent/.test(h) && /11,240 of 18,902 accounts/.test(h) && !/state: Working/.test(h); }],
+  ['AsOfChip: a chip is not a live region', () => !/role="status"|aria-live/.test(tag(html(cases.AsOfChip), 'kasturi-as-of'))],
+  ['AppShell: the sidebar prop is followed when it changes, not only on the first render', () => !!part(probe((pass) => inner(K.AppShell({ title: 'Loan', sidebar: pass ? 'collapsed' : 'expanded' })), (_tree, again) => again()), (p) => /^Show sidebar/.test(p.label))],
+  ['AppShell: the first render does not read the window, so server and browser agree', () => { const g = globalThis as { window?: unknown }; g.window = { innerWidth: 900 }; try { return !/Show sidebar/.test(text(<K.AppShell title="Loan">Body</K.AppShell>)); } finally { delete g.window; } }],
+  ['Term deposit template: the browser frame shows the address, not a {{ placeholder }}', () => /^tamarind\.mifos\.cloud\/deposits\/fixed\/FD-/.test(part(probe(() => (TEMPLATES['term-deposit'].Page as (p: object) => unknown)({ ...DEFAULTS, ...TEMPLATES['term-deposit'].defaults }), () => {}), (p) => typeof p.url === 'string')?.props.url)],
+];
+for (const [what, ok] of CHECKS) { try { rule(!!ok(), what); } catch (e) { fails.push(`${what}\n    threw: ${(e as Error).message}`); } }
+
+// The 11 templates: each renders a titled screen, in every tenant locale, with nothing thrown.
+const pages: Record<string, string> = {};
+for (const [name, { Page, defaults }] of Object.entries(TEMPLATES)) for (const locale of ['en-KE', 'ar-AE']) {
+  try { pages[`${name} ${locale}`] = renderToStaticMarkup(<Theme theme={kasturiTheme}><Page {...DEFAULTS} {...defaults} frame="none" locale={locale} /></Theme>); rule(/<h1/.test(pages[`${name} ${locale}`]), `template ${name} (${locale}) has no title`); }
+  catch (e) { fails.push(`template ${name} (${locale}) threw: ${(e as Error).message}`); }
+}
+// A screen written for the shilling must not show shillings to another tenant: every amount goes through Money.
+for (const [key, html] of Object.entries(pages)) if (key.endsWith(' ar-AE')) rule(!/Ksh/.test(html), `template ${key} prints a hard-coded Ksh amount`);
+rule(Object.keys(TEMPLATES).length === 11, `expected 11 templates, found ${Object.keys(TEMPLATES).length}`);
+rule(/Short by.{0,60}Ksh\s100\.00/.test((pages['teller-till en-KE'] ?? '').replace(/<[^>]+>/g, '')), 'the till template counts its denominations and states the shortfall');
+
+if (fails.length) { console.error(`smoke: ${fails.length} failed\n  ` + fails.join('\n  ')); process.exitCode = 1; }
+else console.log(`smoke: ${Object.keys(cases).length} components and ${Object.keys(TEMPLATES).length} templates render; ${RULES.length + CHECKS.length + 2} rules hold`);

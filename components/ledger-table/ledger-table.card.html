@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="1100x640" name="Ledger table" subtitle="Totals band above, row states, keyboard j/k/space/enter. Switch density, mode and state" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ledger table · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Money, CitedFigure, AsOfChip, StatusChip, LedgerTable, Icon } = Kasturi;
+
+const Seg = ({ value, options, onChange, label }) => (
+  <div role="radiogroup" aria-label={label} style={{ display: 'inline-flex', padding: 2, gap: 2, borderRadius: 'var(--radius-element)', background: 'var(--color-neutral)' }}>
+    {options.map((o) => <button key={o} role="radio" aria-checked={value === o} onClick={() => onChange(o)} style={{ height: 24, padding: '0 10px', border: 0, borderRadius: 'var(--radius-inner)', font: 'inherit', fontSize: 12, fontWeight: 500, cursor: 'pointer', background: value === o ? 'var(--color-background-surface)' : 'transparent', color: 'var(--color-text-primary)', boxShadow: value === o ? 'var(--shadow-low)' : 'none' }}>{o}</button>)}
+  </div>);
+function App() {
+  const [density, setDensity] = React.useState('Comfortable');
+  const [mode, setMode] = React.useState('Light');
+  const [state, setState] = React.useState('Rows');
+  const [sel, setSel] = React.useState(['r2']);
+  const [opened, setOpened] = React.useState(null);
+  const rows = state === 'Empty' ? [] : K.ledger;
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <div className="k-row" style={{ gap: 10 }}>
+      <Seg label="Density" value={density} options={['Comfortable', 'Dense']} onChange={setDensity} />
+      <Seg label="Mode" value={mode} options={['Light', 'Dark']} onChange={setMode} />
+      <Seg label="State" value={state} options={['Rows', 'Loading', 'Empty', 'Error', 'Stale', 'Print']} onChange={setState} />
+      <span className="k-meta" style={{ marginInlineStart: 'auto' }}>{opened ? <>Opened <span className="k-mono">{opened}</span></> : <>{sel.length} selected · click the table, then j / k / space / enter</>}</span>
+    </div>
+    <div data-theme={mode === 'Dark' ? 'dark' : 'light'} style={{ borderRadius: 'var(--radius-container)', overflow: 'hidden', border: '1px solid var(--color-border)', background: 'var(--color-background-surface)' }}>
+      <LedgerTable caption="Branch ledger, Kisumu Central" columns={K.ledgerColumns} rows={rows} density={density === 'Dense' ? 'dense' : 'comfortable'}
+        totals={K.totals} totalsNote={K.totalsNote}
+        asOf={state === 'Stale' ? { asOf: K.ASOF_STALE, businessDate: K.BUSINESS_DATE_PREV, state: 'stale', onRefresh: () => setState('Rows') } : { asOf: K.ASOF }}
+        isLoading={state === 'Loading'} isPrint={state === 'Print'} selectedIds={sel} onSelectionChange={setSel} onOpenRow={(r) => setOpened(r.ref)}
+        error={state === 'Error' ? { title: 'Ledger did not load', body: 'Core banking timed out after 30 s. Your filters are kept.', actionLabel: 'Try again', onAction: () => setState('Rows') } : undefined}
+        empty={{ title: 'No postings on 07 Oct 2026 for Kisumu Central', body: 'Postings appear here once the branch day opens. Change the value date to see earlier days.', actionLabel: 'Show 06 Oct 2026' , onAction: () => setState('Rows') }}
+        maxHeight={470} />
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

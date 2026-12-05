@@ -1,0 +1,8 @@
+/* The preview page around a template screen: the options bar, then the screen filling the rest. Preview only. */
+body{margin:0}
+.kasturi-template{height:100vh;display:flex;flex-direction:column;background:var(--color-background-body);color:var(--color-text-primary);font-family:var(--font-family-body);font-size:var(--text-body-size)}
+.kasturi-template > :last-child{flex:1;min-height:0}
+.kasturi-template-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-2) var(--spacing-4);padding:var(--spacing-2) var(--spacing-5) 0;font-size:var(--text-supporting-size);color:var(--color-text-secondary)}
+.kasturi-template-bar a{color:inherit;margin-inline-end:auto}
+.kasturi-template-bar label{display:inline-flex;align-items:center;gap:var(--spacing-1-5)}
+.kasturi-template-bar select{height:24px;padding:0 var(--spacing-1);border:1px solid var(--color-border-emphasized);border-radius:var(--radius-inner);background:var(--color-background-surface);color:var(--color-text-primary);font:inherit}

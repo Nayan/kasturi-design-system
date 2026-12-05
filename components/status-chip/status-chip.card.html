@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="700x330" name="Status chip" subtitle="Status · money direction · ageing. Three families, kept apart" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Status chip · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Money, CitedFigure, AsOfChip, StatusChip, LedgerTable, Icon } = Kasturi;
+
+function Samples() {
+  return (<div className="k-col" style={{ gap: 14 }}>
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Status</span><div className="k-row" style={{ gap: 6 }}>
+      <StatusChip tone="success" label="Posted" /><StatusChip tone="warning" label="KYC pending" /><StatusChip tone="error" label="Failed" /><StatusChip tone="info" label="In review" /><StatusChip tone="neutral" label="Reversed" /></div></div>
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Money direction</span><div className="k-row" style={{ gap: 6 }}>
+      <StatusChip family="direction" tone="credit" /><StatusChip family="direction" tone="debit" /><StatusChip family="direction" tone="debit" label="Debit" size="sm" isDisabled disabledReason="Direction is fixed once posted" /></div></div>
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Ageing</span><div className="k-row" style={{ gap: 6 }}>
+      {[1, 2, 3, 4, 5].map((n) => <StatusChip key={n} family="ageing" tone={n} />)}</div></div>
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

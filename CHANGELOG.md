@@ -1,0 +1,34 @@
+# Changelog
+
+What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry says what an app has to do.
+
+## Unreleased
+
+- **Showcase site.** `site/` builds a GitHub Pages site (`npm run build:site`): 36 pages from foundations to the eleven screens, each example live with its code, following the theme, density and tenant in the top bar.
+- **Readme** leads with what Kasturi is for and why; the reference follows.
+- **Review fixes** to the formatters and components (40 code findings, 36 fixed). What an app can notice:
+  - `formatMoney` writes a foreign currency with its own symbol (`CA$1,234.50`, `USD 1,234.50` in Mexico), not a bare `$`. The tenant's own currency is unchanged. A value that is not a finite number returns `null`; `formatNumber` and `formatRate` return `—`.
+  - `formatDate` and `formatDateTime` accept `YYYY-MM-DD` or a timestamp with `Z` or an offset. Anything else prints `—` instead of a guessed date. A date-only value never prints a time.
+  - `parseAmount` refuses an amount whose marks cannot be right for the locale (returns `NaN`) instead of guessing, and reads Bengali, Thai, Myanmar and Khmer digits too. A number passes through.
+  - `Money`'s manual scales (`thousand`, `million`, `billion`, `lakh`, `crore`) are gone; `scale="auto"` already picks the tenant's words.
+  - Rounding follows the currency's own decimals (three for KWD) in `AccountBalance` and `TillSummary`. Rates round consistently.
+  - A busy `Button` no longer submits or navigates. Alt+digit no longer fires while typing in a field.
+  - Unknown is never shown as zero: `AgeingIndicator`, `PostingRun`, `LedgerTable`, `DepositTerm`.
+  - Screen readers hear "minus" in the tenant's language (`KasturiWords.minus`).
+  - CSS: selected ledger rows are `tr[data-selected]` (was `aria-selected`); right-to-left rules use `:dir(rtl)`; `.kasturi-skip` is removed (Astryx draws the skip link).
+  - Markup: `AsOfChip` and the `AgentStatus` card are no longer live regions. `CitedFigure` takes `exact`. `KasturiTenant.directionOf` is removed; use the `directionOf` export.
+  - The components entry carries `'use client'`, so it imports cleanly from a React Server Component.
+- **Templates.** Every amount on the 11 screens goes through `Money`, including the ones inside sentences, so a tenant outside Kenya no longer sees shillings. The render check enforces it.
+- **Package.** `react` and `react-dom` are peer dependencies. The usage notes (`components/*/*.prompt.md`) ship in the package.
+
+## 0.1.0 · 04 Dec 2026 · on Astryx
+
+Kasturi became a package on `@astryxdesign/core` 0.7.18. The theme, the 18 components and the 11 templates are TypeScript in this repository; the earlier hand-written token files and preview bundle were retired. Install steps are in the readme.
+
+## Earlier waves (07–08 Oct 2026)
+
+- **Wave 4b/4c.** One shell for every screen (`AppShell`), `Button` and `Section` as the shared building blocks, deposit and teller components (`AccountBalance`, `DepositTerm`, `TillSummary`, `PostingRun`), and eleven templates on the shell: four new (Savings account, Term deposit, Teller till, Interest posting) and seven re-cast.
+- **Wave 4a.** Tenant locale (`TenantProvider`, `KasturiTenant`, `KasturiFormat`), locale-neutral defaults, right-to-left, script coverage, plain-language terminology, a multi-country specimen.
+- **Wave 3.** Agent states as `AgentStatus`, and the first seven templates. The five-portal shell from this wave was replaced by the seven-portal `AppShell` in Wave 4. Approval steps are composed in templates from existing parts, not added as a component.
+- **Wave 2.** KPI tile, Ageing indicator, Money input, Audit trail row.
+- **Wave 1.** Tokens, figure grammar, Money, Cited figure, As-of chip, Status chip, Ledger table. Accent ruled as deep indigo `#2D3A8C` / `#8F9BEA`.

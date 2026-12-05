@@ -1,0 +1,40 @@
+<!-- @dsCard group="Foundations" viewport="900x520" name="Direction (RTL)" subtitle="Layout mirrors; figures, IDs and time do not. Logical properties only" -->
+<!doctype html><html lang="en" data-astryx-theme="kasturi"><head><meta charset="utf-8"><title>Direction (RTL) · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="card.css">
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../dist/preview/kasturi.js"></script><script src="specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, TenantProvider, Money, AsOfChip, StatusChip, Button, Icon } = Kasturi;
+const L = {
+  en: { crumb: ['Clients', 'Wanjiru Kamau'], title: 'Savings account', id: 'SA-0042-118736', rows: [['Ledger balance', 84250.4], ['On hold', -5000], ['Available', 79250.4]], status: 'Active', act: 'Withdraw' },
+  ar: { crumb: ['العملاء', 'مريم الحمادي'], title: 'حساب التوفير', id: 'SA-0042-118736', rows: [['الرصيد الدفتري', 84250.4], ['مبلغ محجوز', -5000], ['الرصيد المتاح', 79250.4]], status: 'نشط', act: 'سحب' },
+};
+function Panel({ l }) {
+  return (<div className="k-panel" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 12, color: 'var(--color-text-secondary)' }}>{l.crumb[0]}<Icon icon="chevronRight" size="xsm" data-kasturi-flip="" />{l.crumb[1]}</div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><span style={{ fontWeight: 600, fontSize: 'var(--text-heading-3-size)' }}>{l.title}</span><span data-kasturi-id="" style={{ fontFamily: 'var(--kasturi-text-id-family)', fontSize: 13, color: 'var(--color-text-secondary)' }}>{l.id}</span><StatusChip tone="success" label={l.status} size="sm" style={{ marginInlineStart: 'auto' }} /></div>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', rowGap: 6 }}>{l.rows.map(([k, v], i) => <React.Fragment key={k}><span style={{ fontWeight: i === 2 ? 600 : 400 }}>{k}</span><Money variant="column" amount={v} style={i === 2 ? { fontWeight: 600 } : undefined} /></React.Fragment>)}</div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><AsOfChip asOf={K.ASOF} /><Button variant="primary" size="sm" label={l.act} endContent={<Icon icon="kasturi:arrow-right" />} style={{ marginInlineStart: 'auto' }} /></div>
+  </div>);
+}
+const Rule = ({ ok, children }) => <li style={{ display: 'flex', gap: 6 }}><span className={ok ? 'k-do' : 'k-dont'}>{ok ? 'Do' : 'Never'}</span><span>{children}</span></li>;
+function App() {
+  return (<div className="k-col" style={{ gap: 14 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+      <TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi"><Panel l={L.en} /></TenantProvider>
+      <TenantProvider locale="ar-AE" currency="AED" timeZone="Asia/Dubai"><Panel l={L.ar} /></TenantProvider>
+    </div>
+    <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 20px', fontSize: 13 }}>
+      <Rule ok>Use inline-start/end for margin, padding, inset, border and text-align. Money columns align to <b>end</b>.</Rule>
+      <Rule ok>Mirror glyphs that point along the reading line: chevrons, arrows, undo, external link.</Rule>
+      <Rule ok>Isolate figures, IDs and timestamps (<span className="k-mono">unicode-bidi: isolate</span>); IDs stay LTR.</Rule>
+      <Rule ok>Let Intl place the currency symbol and minus; the tenant chooses Latin or native digits.</Rule>
+      <Rule>Mirror clocks, checkmarks, up/down arrows, charts' time axis or the ageing shapes.</Rule>
+      <Rule>Write left/right in a component, or build a figure by string-concatenating symbol + digits.</Rule>
+    </ul>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

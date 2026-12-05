@@ -1,0 +1,14 @@
+<!-- @dsCard group="Figure grammar" viewport="760x430" name="Currency, locale, scale" subtitle="Symbol position, grouping, decimal mark and scale words come from the tenant locale. Never hand-built" -->
+<!doctype html><html lang="en" data-astryx-theme="kasturi"><head><meta charset="utf-8"><title>Currency, locale, scale · Kasturi</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="card.css"><style>.gt{width:100%;border-collapse:collapse;font-size:13px}.gt td,.gt th{padding:6px 12px 6px 0;border-bottom:1px solid var(--color-border);text-align:start;vertical-align:middle}.gt th{font-size:12px;font-weight:600;color:var(--color-text-secondary)}.num{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}.loc{font-family:var(--font-family-code);font-size:12px;color:var(--color-text-secondary);white-space:nowrap}</style>
+<script src="../dist/preview/kasturi.js"></script><script src="specimen.js"></script></head><body>
+<div><table class="gt"><thead><tr><th>Tenant</th><th>Exact, posts</th><th>Negative</th><th>Headline</th><th>Zero</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="k-meta" style="margin-top:8px">Built by <span class="k-mono">KasturiFormat.money()</span> from Intl. Kasturi overrides one thing: the minus is U+2212. Minor units follow ISO 4217 unless the tenant overrides (IDR shown at 0). Lakh and crore stay with <span class="k-mono">*-IN</span>; nowhere else.</div></div>
+<script>
+const F = Kasturi.KasturiFormat;
+document.getElementById('rows').innerHTML = window.KASTURI.TENANTS.filter(t => t.id !== 'sw').map(t => {
+  const o = { locale: t.locale, currency: t.currency, precision: t.precision };
+  const dir = Kasturi.directionOf(t.locale);
+  return `<tr><td class="loc">${t.locale} · ${t.currency}</td><td class="num" dir="${dir}">${F.money(1234567.5, o).text}</td><td class="num" dir="${dir}">${F.money(-4567.25, o).text}</td><td class="num" dir="${dir}">${F.money(372741856.4, { ...o, scale: 'auto', precision: undefined }).text}</td><td class="num" dir="${dir}">${F.money(0, o).text}</td></tr>`;
+}).join('');
+</script>
+</body></html>

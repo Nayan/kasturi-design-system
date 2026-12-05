@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # One pull request a week that moves the Astryx packages together.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astryx:
+        patterns: ["@astryxdesign/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

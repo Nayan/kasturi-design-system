@@ -1,0 +1,26 @@
+<!-- @dsCard group="Components" viewport="900x300" name="Money input" subtitle="Currency prefix · words read-back · over-limit states the overage" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Money input · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, MoneyInput } = Kasturi;
+function Samples() {
+  const [a, setA] = React.useState(1250000);
+  return (<div className="k-grid" style={{ gridTemplateColumns: '1fr 1fr', gap: '18px 16px' }}>
+    <MoneyInput label="Disbursal amount" value={a} onChange={setA} max={1500000} maxLabel="sanctioned limit" isRequired hint="Sanctioned limit Ksh 1,500,000.00" />
+    <MoneyInput label="Disbursal amount" defaultValue={1625000} max={1500000} maxLabel="sanctioned limit" />
+    <MoneyInput label="Refund" currency="USD" locale="en-US" defaultValue={2480.5} />
+    <MoneyInput label="Late-payment interest waiver" defaultValue={4250} isDisabled disabledReason="Waivers above Ksh 2,500 need a second approver." />
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

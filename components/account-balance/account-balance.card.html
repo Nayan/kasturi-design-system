@@ -1,0 +1,21 @@
+<!-- @dsCard group="Deposits" viewport="820x460" name="Account balance" subtitle="Ledger − uncleared − holds − minimum + overdraft = available. Foots, or says it does not" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Account balance · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, AccountBalance } = Kasturi;
+function App() {
+  return (<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+    <div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Savings · SA-0042-118736</div><AccountBalance ledger={84250.4} uncleared={2500} holds={[{ label: 'Loan guarantee', amount: 5000, ref: 'LN-0042-131002' }, { label: 'Court order', amount: 1200, ref: 'HLD-26-0091' }]} minimumBalance={500} accruedInterest={312.18} interestRate={6} interestBasis="p.a., daily balance, posted monthly" lastPosted="2026-09-30" asOf={K.ASOF} /></div>
+    <div className="k-col" style={{ gap: 12 }}>
+      <div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Current · overdraft</div><AccountBalance ledger={-18400} overdraftLimit={100000} /></div>
+      <div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Compact · core disagrees</div><AccountBalance variant="full" ledger={12000} holds={[{ label: 'ATM pre-auth', amount: 300 }]} available={11900} /></div>
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

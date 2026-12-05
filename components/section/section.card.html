@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" viewport="760x420" name="Section" subtitle="Astryx Section (square, hairline, surface) with Kasturi's header: title, count, as-of and text actions. padding={0} for edge-to-edge tables and KPI strips" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Section · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Section, Icon, KpiTile } = Kasturi;
+function App() {
+  return (<div className="k-col" style={{ gap: 16 }}>
+    <Section title="Branch position" description="Deposits and loans held at Kisumu Central" asOf={K.ASOF} padding={0} actions={[{ label: 'Export', icon: <Icon icon="kasturi:download" /> }]}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', overflow: 'hidden' }}>
+        <KpiTile variant="flush" label="Deposits held" amount={K.depositBook} delta={K.depositBookDelta} deltaBasis="vs 30 Sept" />
+        <KpiTile variant="flush" label="Loan book" amount={K.loanBook} delta={K.loanBookDelta} deltaBasis="vs 30 Sept" />
+        <KpiTile variant="flush" label="Loan-to-deposit" amount={71.9} unit="%" delta={1.2} deltaBasis="vs 30 Sept" polarity="neutral" />
+      </div>
+    </Section>
+    <Section title="Agent" tone="agent" count="1 open"><span>Dormancy agent found 312 savings accounts with no client-initiated activity for 12 months.</span></Section>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

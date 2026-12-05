@@ -1,0 +1,39 @@
+<!-- @dsCard group="Shell" viewport="1180x1300" name="App shell" subtitle="The base for every screen, expanded and collapsed. Astryx AppShell, SideNav and Layout, with Kasturi's portal rail and status bar. No top bar" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>App shell · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script><style>body{padding:14px}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, AppShell, BrowserFrame, Section, Button, Icon, AccountBalance } = Kasturi;
+function Screen({ sidebar, panelState }) {
+  return (
+    <AppShell portal="deposits" nav="savings" sidebar={sidebar} panelState={panelState}
+      counts={{ savings: '18,902', current: '1,244', fixed: '2,318', recurring: '3,071', holds: '57', maturities: '41' }}
+      institution={{ name: K.institution, mark: 'TC', branch: K.branch, branchCode: K.branchCode }} user={{ name: 'Grace Wambui', role: 'Branch operations manager' }} notifications={3}
+      crumbs={['Deposits', 'Savings accounts', 'Wanjiru Kamau']} title="Wanjiru Kamau" titleId="SA-0042-118736" status={{ tone: 'success', label: 'Active' }} meta={['Jamii Savings', 'Opened 14 Mar 2023', 'Kisumu Central']}
+      tabs={['Overview', { label: 'Transactions', count: 248 }, 'Holds', 'Charges', 'Documents']}
+      businessDate={K.BUSINESS_DATE} version="Mifos X 1.9" syncedAt={K.ASOF} environment="Production"
+      agent={{ agent: 'Dormancy agent', state: 'done', task: 'checked 18,902 savings accounts overnight', changes: ['No change for this account'] }}
+      actions={<><Button label="Statement" icon={<Icon icon="kasturi:printer" />} /><Button variant="primary" label="Deposit" icon={<Icon icon="kasturi:banknote" />} /></>}
+      panel={<div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}><span className="k-cap">Client</span><span>Wanjiru Kamau · CL-0042-55190</span><span className="k-meta">3 accounts · identity verified</span></div>}>
+      <Section title="Balance" asOf={K.ASOF}><AccountBalance ledger={84250.4} holds={[{ label: 'Loan guarantee', amount: 5000, ref: 'LN-0042-131002' }]} minimumBalance={500} accruedInterest={312.18} interestRate={6} interestBasis="p.a., daily balance" lastPosted="2026-09-30" /></Section>
+    </AppShell>
+  );
+}
+function App() {
+  return (<div className="k-col" style={{ gap: 20 }}>
+    <div className="k-col" style={{ gap: 6 }}>
+      <span className="k-cap">Expanded · sidebar with branch and signed-in user, context panel docked · 1440×900</span>
+      <div style={{ height: 600 }}><BrowserFrame url="tamarind.mifos.cloud/deposits/savings/SA-0042-118736" padding={14}><Screen sidebar="expanded" panelState="open" /></BrowserFrame></div>
+    </div>
+    <div className="k-col" style={{ gap: 6 }}>
+      <span className="k-cap">Collapsed · rail only, panel closed. [ and ] bring them back</span>
+      <div style={{ height: 600 }}><BrowserFrame url="tamarind.mifos.cloud/deposits/savings/SA-0042-118736" padding={14}><Screen sidebar="collapsed" panelState="closed" /></BrowserFrame></div>
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

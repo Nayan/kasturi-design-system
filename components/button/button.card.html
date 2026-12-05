@@ -1,0 +1,20 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Button" subtitle="Astryx Button with two Kasturi rules: busy names the act, disabled carries a reason. primary · secondary · ghost · destructive; sm / md / lg" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Button · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Button, Icon } = Kasturi;
+const icon = (name) => <Icon icon={name} />;
+function App() {
+  return (<div className="k-col" style={{ gap: 16 }}>
+    <div className="k-row"><Button variant="primary" icon={icon('kasturi:banknote')} label="Deposit Ksh 18,450.00" /><Button icon={icon('kasturi:printer')} label="Statement" /><Button variant="ghost" icon={icon('kasturi:download')} label="Export" /><Button variant="destructive" icon={icon('kasturi:undo-2')} label="Reverse entry" /></div>
+    <div className="k-row"><Button variant="primary" isLoading busyLabel="Posting…" label="Post" /><Button isDisabled disabledReason="Till is closed. Open the till to take cash." label="Withdraw" /><Button size="sm" variant="primary" label="Close till" /><Button size="sm" label="Recount" /><Button size="sm" variant="ghost" endContent={<Icon icon="kasturi:arrow-right" size="sm" />} label="View all" /></div>
+    <div data-theme="dark" className="k-panel k-row" style={{ background: 'var(--color-background-surface)' }}><Button variant="primary" label="Approve Ksh 350,000.00" /><Button label="Return to maker" /><Button variant="ghost" label="Cancel" /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

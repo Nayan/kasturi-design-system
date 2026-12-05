@@ -1,0 +1,34 @@
+<!-- @dsCard group="Components" viewport="900x330" name="KPI tile" subtitle="Value · delta with basis and polarity · provenance · as-of" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>KPI tile · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, KpiTile } = Kasturi;
+const at = '2026-10-07T15:42:00Z';
+function Row() {
+  return (<div className="k-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }}>
+    <KpiTile label="Gross loan book" amount={4823615000} delta={61250000} deltaBasis="vs 30 Sept 2026" asOf={at}
+      provenance={{ source: 'Loan ledger', record: 'GL-1201', formula: 'Σ principal outstanding, all active accounts', computedAt: at }} />
+    <KpiTile label="Portfolio at risk 30+" amount={6.4} unit="%" delta={0.3} deltaBasis="vs 30 Sept 2026" polarity="down-good" asOf={at} />
+    <KpiTile label="Collections MTD" amount={318420500} delta={-12400000} deltaBasis="vs Sept MTD" asOf="2026-10-06T20:00:00Z" asOfState="stale" onRefresh={() => {}} />
+    <KpiTile label="Disbursals today" isLoading />
+  </div>);
+}
+function App() {
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <Row />
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-body)', color: 'var(--color-text-primary)' }}>
+      <div className="k-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0,1fr))' }}>
+        <KpiTile label="Gross loan book" amount={4823615000} delta={61250000} deltaBasis="vs 30 Sept 2026" />
+        <KpiTile label="Portfolio at risk 30+" amount={6.4} unit="%" delta={0.3} deltaBasis="vs 30 Sept 2026" polarity="down-good" />
+        <KpiTile label="Write-offs" unavailableReason="Ledger close pending for 30 Sept 2026." />
+        <KpiTile label="Average days past due" amount={11} unit="days" delta={-2} deltaBasis="vs Sept" polarity="down-good" />
+      </div>
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

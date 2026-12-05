@@ -1,0 +1,19 @@
+<!-- @dsCard group="Colors" viewport="700x270" name="Grayscale audit" subtitle="Every status, sign and ageing step with colour removed. Glyph, shape and label still carry it" -->
+<!doctype html><html lang="en" data-astryx-theme="kasturi"><head><meta charset="utf-8"><title>Grayscale audit · Kasturi</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="card.css">
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../dist/preview/kasturi.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, StatusChip, Money, AsOfChip } = Kasturi;
+const Samples = () => (<div className="k-col" style={{ gap: 10 }}>
+  <div className="k-row" style={{ gap: 6 }}><StatusChip tone="success" label="Posted" /><StatusChip tone="warning" label="Pending clearing" /><StatusChip tone="error" label="Failed" /></div>
+  <div className="k-row" style={{ gap: 6 }}><StatusChip family="direction" tone="credit" /><StatusChip family="direction" tone="debit" /><Money variant="delta" amount={-590} /></div>
+  <div className="k-row" style={{ gap: 6 }}>{[1, 2, 3, 4, 5].map((n) => <StatusChip key={n} family="ageing" tone={n} size="sm" />)}</div>
+  <div className="k-row" style={{ gap: 6 }}><AsOfChip asOf="2026-10-07T15:42:00Z" /><AsOfChip asOf="2026-10-07T03:45:00Z" state="stale" /></div>
+</div>);
+mount(
+  <div className="k-split">
+    <div className="k-panel"><div className="k-cap" style={{ marginBottom: 8 }}>Colour</div><Samples /></div>
+    <div className="k-panel" style={{ filter: 'grayscale(1)' }}><div className="k-cap" style={{ marginBottom: 8 }}>Grayscale</div><Samples /></div>
+  </div>);
+</script></body></html>

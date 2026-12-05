@@ -1,0 +1,11 @@
+Kasturi design system
+Copyright 2026 The Kasturi authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party work this project builds on:
+
+- Astryx (https://github.com/meta/astryx). Copyright (c) Meta Platforms, Inc. and affiliates. MIT License.
+- IBM Plex typefaces (https://github.com/IBM/plex). Copyright IBM Corp. SIL Open Font License 1.1.
+  Installed from the Fontsource packages, each of which ships the licence text.
+- Lucide icons (https://lucide.dev). ISC License.

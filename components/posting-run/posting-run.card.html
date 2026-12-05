@@ -1,0 +1,18 @@
+<!-- @dsCard group="Deposits" viewport="860x480" name="Posting run" subtitle="Interest posting and charge runs: counts, amounts, stages, exceptions. Figures never count up" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Posting run · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, PostingRun } = Kasturi;
+function App() {
+  return (<div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Needs review · 3 exceptions</div><PostingRun title="Interest posting · September" product="All savings products" period={{ from: '2026-09-01', to: '2026-09-30' }} state="review"
+    accounts={{ total: 18902, done: 18899, exceptions: 3 }} amount={3402118.4} withheld={510317.76}
+    stages={[{ label: 'Accrue', detail: 'Daily, 30 days', state: 'done' }, { label: 'Calculate', detail: '18,899 accounts', state: 'done' }, { label: 'Review', detail: '3 exceptions', state: 'current' }, { label: 'Post', state: 'todo' }]}
+    exceptions={[{ account: 'SA-0042-088410', client: 'Fatuma Hassan', reason: 'Account blocked for debits and credits by court order', amount: 41.2 }, { account: 'SA-0042-061733', client: 'Peter Ochieng', reason: 'Client deceased; awaiting estate instruction', amount: 188.06 }, { account: 'SA-0042-130977', client: 'Kilimo Farmers Cooperative', reason: 'Withholding-tax exemption certificate expired 30 Sept', amount: 2210.5 }]} /></div>);
+}
+mount(<App />);
+</script></body></html>

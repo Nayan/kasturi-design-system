@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" viewport="700x520" name="Icon" subtitle="Astryx Icon with the Kasturi theme's icon map. Lucide, 2px stroke: Astryx's 30 built-in meanings, plus 29 Kasturi additions under kasturi:" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Icon, kasturiTheme } = Kasturi;
+const names = Object.keys(kasturiTheme.icons);
+const Grid = ({ list, cols = 5 }) => <div className="k-panel" style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: '10px 8px' }}>
+  {list.map((n) => <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}><Icon icon={n} size="sm" /><span className="k-mono" style={{ fontSize: 11, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{n.replace('kasturi:', '')}</span></div>)}
+</div>;
+function App() {
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <span className="k-cap">Astryx meanings · the name says what it is for</span><Grid list={names.filter((n) => !n.includes(':'))} />
+    <span className="k-cap">Kasturi additions · written kasturi: and Lucide's own name, e.g. kasturi:banknote</span><Grid cols={4} list={names.filter((n) => n.includes(':'))} />
+  </div>);
+}
+mount(<App />);
+</script></body></html>

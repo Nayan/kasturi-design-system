@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="700x330" name="Cited figure" subtitle="Provenance on hover or focus; inline in print" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cited figure · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Money, CitedFigure } = Kasturi;
+
+function App() {
+  return (<div className="k-split" style={{ alignItems: 'start' }}>
+    <div className="k-panel" style={{ minHeight: 270 }}>
+      <div className="k-cap" style={{ marginBottom: 4 }}>Loan book outstanding</div>
+      <CitedFigure isDefaultOpen source="Loan book snapshot, Kisumu Central" record={K.snapshot} formula="Σ principal outstanding, active loans" computedAt={K.ASOF}><Money variant="kpi" amount={K.loanBook} /></CitedFigure>
+    </div>
+    <div className="k-col" style={{ gap: 12 }}>
+      <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}>
+        <div className="k-meta">Net posted today</div>
+        <CitedFigure source="Branch ledger" record="LDG-KSM-014-20261007" formula="Credits posted + debits posted" computedAt={K.ASOF}><Money amount={K.totals[2].amount} style={{ fontSize: 'var(--text-large-size)' }} /></CitedFigure>
+        <div className="k-meta" style={{ marginTop: 6 }}>Hover or tab to the figure</div>
+      </div>
+      <div className="k-panel">
+        <div className="k-cap" style={{ marginBottom: 4 }}>Print · provenance inline</div>
+        <CitedFigure isInline source="Branch ledger" record="LDG-KSM-014-20261007" formula="Credits + debits posted" computedAt={K.ASOF}><Money amount={K.totals[2].amount} /></CitedFigure>
+      </div>
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

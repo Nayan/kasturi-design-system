@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+# Built by npm run build:preview; the cards and templates load it
+dist/preview/
+# Built by npm run build:lib (and on install, by prepare); what an app imports
+dist/lib/
+# Built by npm run build:site; what GitHub Pages serves
+_site/
+*.tgz

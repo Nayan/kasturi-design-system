@@ -1,0 +1,13 @@
+<!-- @dsCard group="Figure grammar" viewport="760x400" name="Time and identity" subtitle="Month always a word, order from the locale, Gregorian, 24-hour with a zone. IDs in Plex Mono, LTR-isolated, one-click copy" -->
+<!doctype html><html lang="en" data-astryx-theme="kasturi"><head><meta charset="utf-8"><title>Time and identity · Kasturi</title><link rel="stylesheet" href="../preview.css"><link rel="stylesheet" href="card.css"><style>.gt{width:100%;border-collapse:collapse;font-size:13px}.gt td,.gt th{padding:6px 12px 6px 0;border-bottom:1px solid var(--color-border);text-align:start;vertical-align:middle}.gt th{font-size:12px;font-weight:600;color:var(--color-text-secondary)}.num{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}.bad{color:var(--color-text-secondary);text-decoration:line-through;text-decoration-color:var(--color-error)}.loc{font-family:var(--font-family-code);font-size:12px;color:var(--color-text-secondary);white-space:nowrap}</style>
+<script src="../dist/preview/kasturi.js"></script><script src="specimen.js"></script></head><body>
+<div class="k-col" style="gap:12px"><table class="gt"><thead><tr><th>Tenant</th><th>Business date</th><th>Timestamp (tenant zone)</th></tr></thead><tbody id="rows"></tbody></table>
+<table class="gt"><tr><th>Element</th><th>Do</th><th>Never</th></tr>
+<tr><td>Date</td><td class="num">07 Oct 2026</td><td class="bad num">07/10/26 · 10/7/26 — the same text is 7 Oct in Nairobi and 10 Jul in Chicago</td></tr>
+<tr><td>Time</td><td class="num">18:42 EAT</td><td class="bad num">6:42 pm (no zone)</td></tr>
+<tr><td>Identifier</td><td><span data-kasturi-id style="font-family:var(--kasturi-text-id-family);font-size:13px;white-space:nowrap">SA-0042-118736</span></td><td class="bad">SA-0042-<br>118736 · reordered inside RTL text</td></tr></table></div>
+<script>
+const F = Kasturi.KasturiFormat, K = window.KASTURI, D = Kasturi.directionOf;
+document.getElementById('rows').innerHTML = K.TENANTS.filter(t => ['ke','us','sn','mx','ae','id','br'].includes(t.id)).map(t => `<tr><td class="loc">${t.locale} · ${t.timeZone}</td><td class="num" dir="${D(t.locale)}">${F.date(K.BUSINESS_DATE, t)}</td><td class="num" dir="${D(t.locale)}">${F.dateTime(K.ASOF, t)}</td></tr>`).join('');
+</script>
+</body></html>

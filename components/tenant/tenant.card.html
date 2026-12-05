@@ -1,0 +1,39 @@
+<!-- @dsCard group="Foundations" viewport="900x640" name="Tenant locale" subtitle="One config → currency, grouping, symbol position, dates, digits, direction. Ten proof tenants" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tenant locale · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+<style>.pill{height:28px;padding:0 10px;border-radius:var(--radius-inner);border:1px solid var(--color-border-emphasized);background:var(--color-background-surface);color:var(--color-text-primary);font:inherit;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}.pill[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, TenantProvider, KpiTile, LedgerTable, MoneyInput, AsOfChip, Money } = Kasturi;
+function App() {
+  const [id, setId] = React.useState('ke');
+  const [digits, setDigits] = React.useState('latn');
+  const t = K.TENANTS.find((x) => x.id === id);
+  const rows = K.ledger.slice(0, 4).map((r) => ({ ...r, party: r.id === 'r1' ? t.client : r.party }));
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <div className="k-row" style={{ gap: 6 }}>
+      {K.TENANTS.map((x) => <button key={x.id} className="pill" aria-pressed={x.id === id} onClick={() => setId(x.id)}>{x.locale} · {x.currency}</button>)}
+      <span style={{ width: 8 }}></span>
+      <button className="pill" aria-pressed={digits === 'native'} onClick={() => setDigits(digits === 'latn' ? 'native' : 'latn')}>Native digits</button>
+    </div>
+    <TenantProvider locale={t.locale} currency={t.currency} timeZone={t.timeZone} digits={digits} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 12 }}>
+        <KpiTile label="Deposits held" amount={K.depositBook} delta={K.depositBookDelta} deltaBasis="vs 30 Sept" asOf={K.ASOF} />
+        <KpiTile label="Loan book outstanding" amount={K.loanBook} delta={K.loanBookDelta} deltaBasis="vs 30 Sept" asOf={K.ASOF} />
+        <div className="k-panel" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <MoneyInput label="Cash deposit" defaultValue={125000.5} max={500000} maxLabel="teller limit" />
+          <span className="k-meta"><span style={{ unicodeBidi: 'isolate' }}>{t.country}</span> · {t.timeZone}</span>
+        </div>
+      </div>
+      <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-container)', overflow: 'hidden' }}>
+        <LedgerTable caption={'Branch ledger, ' + t.branch} columns={K.ledgerColumns.filter((c) => c.key !== 'narration')} rows={rows} totals={K.totals} asOf={{ asOf: K.ASOF }} isSelectable={false} />
+      </div>
+    </TenantProvider>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

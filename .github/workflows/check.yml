@@ -1,0 +1,24 @@
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        # 22 is the oldest supported. 26 carries the CLDR release the exact format strings were recorded on, so only it enforces them.
+        node-version: [22, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Fails if dist/ is stale against src/theme.ts, or if Astryx renamed a token or prop Kasturi uses.
+      - run: npm run check

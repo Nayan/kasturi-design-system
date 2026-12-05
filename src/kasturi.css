@@ -1,0 +1,41 @@
+/*
+ * Kasturi rules that an Astryx theme file cannot express. Load after dist/theme.css.
+ * Tokens live in src/theme.ts; nothing here declares a colour or a size of its own
+ * except the Dense density set, which is scoped to [data-density="dense"].
+ */
+
+/* Mode: data-theme="dark" on any ancestor flips every light-dark() token beneath it.
+ * Astryx's own rule covers <html> only; panels and cards set it on an inner element. */
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);font-family:var(--font-family-body);font-size:var(--text-body-size);line-height:var(--text-body-leading);font-weight:var(--text-body-weight);-webkit-font-smoothing:antialiased}
+/* Plain links. In the reset layer, so an Astryx part that renders an <a> (a sidebar item, a button with href) keeps its own look. */
+@layer reset{a{color:var(--color-text-accent);text-decoration:underline;text-underline-offset:2px}a:hover{text-decoration-thickness:2px}}
+/* Direction — components use logical properties; these cover what logical CSS cannot.
+ * :dir(rtl), not [dir="rtl"] X: it follows the nearest dir, so a left-to-right TenantProvider inside a right-to-left page is not mirrored. */
+[data-kasturi-flip]:dir(rtl){transform:scaleX(-1)}
+[data-kasturi-id]{direction:ltr;unicode-bidi:isolate}
+/* Scripts: tracking breaks Arabic joining and Indic/Thai clusters; uppercase means nothing outside Latin/Cyrillic/Greek; tall scripts need leading. */
+[lang|="ar"],[lang|="fa"],[lang|="ur"],[lang|="ps"],[lang|="he"],[lang|="hi"],[lang|="mr"],[lang|="ne"],[lang|="th"],[lang|="km"],[lang|="my"],[lang|="zh"],[lang|="ja"],[lang|="ko"]{--kasturi-text-overline-tracking:0}
+[lang|="ar"],[lang|="fa"],[lang|="ur"],[lang|="ps"]{--text-body-leading:1.7143;--text-supporting-leading:1.8333;--kasturi-text-overline-size:0.75rem}
+[lang|="hi"],[lang|="mr"],[lang|="ne"],[lang|="th"],[lang|="km"],[lang|="my"]{--text-body-leading:1.7143;--text-supporting-leading:1.8333}
+:focus-visible{outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);outline-offset:var(--focus-outline-offset)}
+/* Print: the page, not the shell. Light tokens, no chrome, no sticky, zebra on. */
+@media print{
+  :root,[data-theme="dark"]{color-scheme:light}
+  .kasturi-shell-nav,[data-kasturi-shell] [role="complementary"],[data-kasturi-shell]>footer{display:none!important}
+  [data-kasturi-shell],[data-kasturi-shell]>div,[data-kasturi-shell] [role="main"]{overflow:visible!important;height:auto!important}
+  th{position:static!important}
+  tbody tr:nth-child(even){background:var(--color-background-muted)}
+}
+
+/* Dense — data surfaces. Rows 36, controls sm 28. Maps to Astryx density="compact". One density per screen. */
+[data-density="dense"]{
+  --kasturi-row-height:36px;
+  --kasturi-control-size:var(--size-element-sm);
+  --kasturi-cell-padding-inline:var(--spacing-2);
+  --kasturi-cell-padding-block:var(--spacing-2);
+  --kasturi-chip-height:calc(var(--size-element-sm) - 8px);
+  --kasturi-band-padding:var(--spacing-3);
+}

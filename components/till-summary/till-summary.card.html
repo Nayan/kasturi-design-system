@@ -1,0 +1,17 @@
+<!-- @dsCard group="Teller" viewport="860x480" name="Till summary" subtitle="Opening + in − out = expected; cash count by denomination; variance in words" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Till summary · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, TillSummary } = Kasturi;
+const KES = [{ value: 1000 }, { value: 500 }, { value: 200 }, { value: 100 }, { value: 50 }, { value: 20, kind: 'coin' }, { value: 10, kind: 'coin' }];
+function App() {
+  return (<div className="k-panel"><TillSummary opening={150000} cashIn={412850} cashOut={188200} cashInCount={46} cashOutCount={19} limit={500000}
+    denominations={KES.map((d, i) => ({ ...d, count: [302, 61, 40, 33, 21, 14, 9][i] }))} /></div>);
+}
+mount(<App />);
+</script></body></html>

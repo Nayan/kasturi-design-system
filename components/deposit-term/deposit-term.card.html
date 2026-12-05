@@ -1,0 +1,18 @@
+<!-- @dsCard group="Deposits" viewport="820x620" name="Deposit term" subtitle="Fixed and recurring deposits: term track, rate with basis, maturity amount, instalment strip, early-closure payout" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Deposit term · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, DepositTerm } = Kasturi;
+function App() {
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Fixed · active</div><DepositTerm kind="fixed" termLabel="12 months" principal={250000} rate={9.5} rateBasis="p.a., compounded quarterly" startDate="2026-03-14" maturityDate="2027-03-14" today={K.BUSINESS_DATE} interestToDate={13588.84} maturityAmount={274609.57} onMaturity="Renew principal for 12 months at the then-current rate; pay interest to SA-0042-118736" earlyClosure={{ amount: 258417.3, basis: 'Rate reduced by 1.0 pp for closing before term' }} /></div>
+    <div className="k-panel"><div className="k-cap" style={{ marginBottom: 10 }}>Recurring · instalment overdue</div><DepositTerm kind="recurring" termLabel="24 months" instalment={5000} paid={{ done: 9, total: 24, missed: 1, missedAt: [6] }} depositedToDate={45000} rate={8} rateBasis="p.a., compounded quarterly" startDate="2026-01-05" maturityDate="2028-01-05" today={K.BUSINESS_DATE} interestToDate={1688.4} maturityAmount={130414.5} nextDue="2026-10-05" state="overdue" onMaturity="Transfer to SA-0042-118736" /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

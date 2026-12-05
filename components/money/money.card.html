@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="700x500" name="Money" subtitle="inline · column · kpi · delta. Tenant default (en-KE · KES) beside an explicit fr-SN · XOF override; null, zero, skeleton" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Money · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, Money } = Kasturi;
+
+const Row = ({ label, children }) => <div style={{ display: 'grid', gridTemplateColumns: '88px 1fr 1fr', alignItems: 'center', gap: 16, padding: '10px 0', borderBottom: '1px solid var(--color-border)' }}><span className="k-cap">{label}</span>{children}</div>;
+function App() {
+  return (<div className="k-col" style={{ gap: 12 }}>
+    <div className="k-panel" style={{ padding: '4px 16px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '88px 1fr 1fr', gap: 16, padding: '8px 0', borderBottom: '1px solid var(--color-border-emphasized)' }}><span></span><span className="k-meta">Tenant default · en-KE · KES</span><span className="k-meta">Override · fr-SN · XOF</span></div>
+      <Row label="Inline"><span>Collected <Money amount={K.collectionsToday} /> today</span><span>Collected <Money amount={401650} currency="XOF" locale="fr-SN" /> today</span></Row>
+      <Row label="Column"><div style={{ width: 150 }}><Money variant="column" amount={-350000} /><Money variant="column" amount={42780.5} /><Money variant="column" amount={-2104.25} drcr /></div><div style={{ width: 150 }}><Money variant="column" currency="XOF" locale="fr-SN" amount={-2752500} /><Money variant="column" currency="XOF" locale="fr-SN" amount={336450} /><Money variant="column" currency="XOF" locale="fr-SN" amount={-16550} drcr /></div></Row>
+      <Row label="KPI"><Money variant="kpi" amount={K.loanBook} /><Money variant="kpi" amount={2445108400} currency="XOF" locale="fr-SN" /></Row>
+      <Row label="Delta"><span className="k-row" style={{ gap: 8 }}><Money variant="delta" amount={K.loanBookDelta} scale="auto" tone="positive" /><Money variant="delta" amount={-590} /></span><span className="k-row" style={{ gap: 8 }}><Money variant="delta" amount={81670000} currency="XOF" locale="fr-SN" scale="auto" tone="positive" /><Money variant="delta" amount={-3870} currency="XOF" locale="fr-SN" /></span></Row>
+      <div style={{ display: 'grid', gridTemplateColumns: '88px repeat(3, 1fr)', alignItems: 'center', gap: 16, padding: '10px 0' }}><span className="k-cap">Nothing</span>
+        <span className="k-col" style={{ gap: 2 }}><Money amount={0} /><span className="k-meta">Zero</span></span>
+        <span className="k-col" style={{ gap: 2 }}><Money amount={null} /><span className="k-meta">Null, not available</span></span>
+        <span className="k-col" style={{ gap: 2 }}><Money amount={undefined} skeletonChars={10} /><span className="k-meta">Not yet computed</span></span></div>
+    </div>
+    <div data-theme="dark" className="k-panel k-dark" style={{ display: 'flex', alignItems: 'center', gap: 24, background: 'var(--color-background-surface)' }}>
+      <span className="k-cap">Dark</span><Money variant="kpi" amount={K.loanBook} /><Money variant="delta" amount={K.loanBookDelta} scale="auto" tone="positive" /><span><Money amount={-350000} /></span><span><Money amount={2104.25} drcr /></span>
+    </div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

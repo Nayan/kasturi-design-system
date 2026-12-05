@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" viewport="900x400" name="Audit trail row" subtitle="When (with zone) · who (person / system / agent) · what · before → after · reason" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Audit trail row · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, AuditTrailRow } = Kasturi;
+function App() {
+  return (<div className="k-panel"><ol style={{ margin: 0, padding: 0 }}>
+    <AuditTrailRow isFirst at="2026-10-07T08:42:00Z" actor={{ name: 'Grace Wambui', role: 'Branch operations manager' }} action="approved late-payment interest waiver on" target="LN-0042-104017"
+      changes={[{ field: 'Late-payment interest', from: 4250, to: 0, kind: 'money' }, { field: 'Waiver status', from: 'Proposed', to: 'Approved' }]}
+      reason="Direct debit returned during a bank-side outage, ref DD-RET-2610050112." status={{ tone: 'success', label: 'Posted' }} eventId="EVT-9F21A7" />
+    <AuditTrailRow at="2026-10-07T08:05:00Z" actor={{ name: 'Collections agent', kind: 'agent', on: 'Grace Wambui' }} action="proposed late-payment interest waiver on" target="LN-0042-104017"
+      reason="3 prior on-time instalments; return code R03 is bank-side." status={{ tone: 'info', label: 'Awaiting approval' }} eventId="EVT-9F2190" />
+    <AuditTrailRow isLast at="2026-10-05T03:00:00Z" actor={{ name: 'Direct debit batch', kind: 'system' }} action="charged late-payment interest on" target="LN-0042-104017"
+      changes={[{ field: 'Late-payment interest', from: 0, to: 4250, kind: 'money' }]} eventId="EVT-9E77C2" />
+  </ol></div>);
+}
+mount(<App />);
+</script></body></html>

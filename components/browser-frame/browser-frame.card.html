@@ -1,0 +1,26 @@
+<!-- @dsCard group="Shell" viewport="1000x900" name="Browser frame" subtitle="Preview chrome, laid out at a real viewport (1440×900 default) and scaled to fit, so proportions match production. bare drops it" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Browser frame · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+<style>body{padding:14px}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const K = window.KASTURI;
+const { React, mount, BrowserFrame, AppShell } = Kasturi;
+function Mini({ vw, vh, url }) {
+  return (<BrowserFrame url={url} padding={12} viewportWidth={vw} viewportHeight={vh}>
+    <AppShell portal="home" nav="overview" institution={{ name: K.institution, mark: 'TC', branch: K.branch, branchCode: K.branchCode }} user={{ name: 'Grace Wambui', role: 'Branch operations' }} crumbs={['Home', 'Branch overview']} title="Kisumu Central" businessDate={K.BUSINESS_DATE} syncedAt={K.ASOF} environment="Training">
+      <div className="k-meta">Page content</div>
+    </AppShell>
+  </BrowserFrame>);
+}
+function App() {
+  return (<div className="k-col" style={{ gap: 18 }}>
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Laptop · 1440×900 (default)</span><div style={{ height: 420 }}><Mini vw={1440} vh={900} url="tamarind.mifos.cloud/home/overview" /></div></div>
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Large desktop · 1920×1080, same chrome, same proportions</span><div style={{ height: 380 }}><Mini vw={1920} vh={1080} url="tamarind.mifos.cloud/home/overview" /></div></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

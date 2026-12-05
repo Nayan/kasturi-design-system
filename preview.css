@@ -1,0 +1,13 @@
+/*
+ * The one stylesheet every card and template loads. Preview only: not part of the package.
+ * Needs `npm install` and `npm run build:preview` (the fonts and the component bundle land in dist/preview/).
+ * The page must carry data-astryx-theme="kasturi". An app imports the package's own CSS entries instead: see the readme.
+ */
+@import "node_modules/@astryxdesign/core/src/reset.css";
+@import "node_modules/@astryxdesign/core/dist/astryx.css";
+@import "dist/theme.css";
+@import "dist/preview/fonts.css";
+@import "src/kasturi.css";
+@import "src/components.css";
+/* Previews stay light unless data-theme="dark" is set. An app uses <Theme mode>. */
+:root{color-scheme:light}
