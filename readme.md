@@ -353,7 +353,7 @@ Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 - IBM Plex Sans, Mono, and Sans Arabic, Hebrew, Devanagari and Thai (SIL OFL 1.1), installed from the six `@fontsource/ibm-plex-*` packages. No font file is committed here.
 - [Lucide](https://lucide.dev) icons (ISC), the library Astryx's themes register.
 
-The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ, Kasturi (musk). It is drawn on a 96-unit grid with one stroke width and round ends; the Hubballi typeface was the reference, and no font outline is used. The files are in `brand/`: `kasturi-mark.svg` on light, `kasturi-mark-on-dark.svg` on dark, `kasturi-icon.svg` for an app icon or avatar, and `favicon.svg` (a heavier stroke) at 32 px and under. Beside the mark, the name is set in IBM Plex Sans SemiBold. Specimen data is fictional: Tamarind Community Bank does not exist.
+The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ, Kasturi (musk). It is drawn on a 96-unit grid: two straight, parallel strokes over a bowl, with one stroke width and round ends; the Hubballi typeface was the reference, and no font outline is used. The files are in `brand/`: `kasturi-mark.svg` on light, `kasturi-mark-on-dark.svg` on dark, `kasturi-icon.svg` for an app icon or avatar, and `favicon.svg` (a heavier stroke) at 32 px and under. Beside the mark, the name is set in IBM Plex Sans SemiBold. Specimen data is fictional: Tamarind Community Bank does not exist.
 
 ## Repository map
 
