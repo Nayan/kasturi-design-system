@@ -4,6 +4,8 @@ body{overflow:hidden}
 #root{height:100%}
 
 /* Top bar controls */
+/* The mark is one drawing, brand/kasturi-mark.svg, painted in the accent of the current theme. */
+.site-mark{display:block;width:28px;height:28px;background:var(--color-icon-accent);-webkit-mask:url(brand/kasturi-mark.svg) center/contain no-repeat;mask:url(brand/kasturi-mark.svg) center/contain no-repeat}
 .site-controls{display:flex;align-items:center;gap:var(--spacing-3);flex-wrap:nowrap;padding-inline-end:var(--spacing-3)}
 .site-controls>a{font-size:var(--text-supporting-size);white-space:nowrap}
 @media (max-width:900px){.site-controls>:nth-child(2),.site-controls>a{display:none}}

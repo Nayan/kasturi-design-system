@@ -5,6 +5,7 @@ What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry
 ## Unreleased
 
 - **Showcase site.** `site/` builds a GitHub Pages site (`npm run build:site`): 36 pages from foundations to the eleven screens, each example live with its code, following the theme, density and tenant in the top bar.
+- **Logo.** Kasturi has a mark: the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ. Files are in `brand/`; the site, its favicon, the readme and the Brand guideline cards use it.
 - **Readme** leads with what Kasturi is for and why; the reference follows.
 - **Review fixes** to the formatters and components (40 code findings, 36 fixed). What an app can notice:
   - `formatMoney` writes a foreign currency with its own symbol (`CA$1,234.50`, `USD 1,234.50` in Mexico), not a bare `$`. The tenant's own currency is unchanged. A value that is not a finite number returns `null`; `formatNumber` and `formatRate` return `—`.

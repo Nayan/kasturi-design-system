@@ -68,6 +68,7 @@ if (process.argv.includes('--check')) {
   const copy = (from, to = from) => cpSync(at(from), join(out, to), { recursive: true });
   copy('site/index.html', 'index.html');
   copy('guidelines');
+  copy('brand');
   for (const { path } of cards.filter((c) => c.path.startsWith('components/'))) copy(path);
   for (const { path } of templates) copy(path);
   copy('templates/index.html'); copy('templates/templates.css');

@@ -73,7 +73,7 @@ function App() {
               topNav={
                 <TopNav
                   label="Site"
-                  heading={<TopNavHeading heading="Kasturi" subheading={`Design system · ${__BUILD__.version}`} headingHref="?p=overview" />}
+                  heading={<TopNavHeading logo={<span className="site-mark" aria-hidden="true" />} heading="Kasturi" subheading={`Design system · ${__BUILD__.version}`} headingHref="?p=overview" />}
                   endContent={
                     <div className="site-controls">
                       <SegmentedControl label="Theme" size="sm" value={settings.theme} onChange={set('theme')}>

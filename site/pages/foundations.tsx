@@ -2,7 +2,7 @@
 import { CardFrame, Page } from '../kit.tsx';
 
 const GROUPS: Record<string, [id: string, title: string, summary: string]> = {
-  Brand: ['brand', 'Brand', 'The name, the voice and the words. Kasturi screens say what happened, in the terms a banker uses.'],
+  Brand: ['brand', 'Brand', 'The mark, the name and the voice. Kasturi screens say what happened, in the terms a banker uses.'],
   Colors: ['colors', 'Colour', 'One accent, a neutral ramp, and three separate families for status, money direction and ageing. Each family reads in grayscale; a debit is never red.'],
   Type: ['type', 'Type', 'IBM Plex Sans for text, Plex Mono for identifiers, tabular figures for every number. Six scripts ship with the theme.'],
   Spacing: ['spacing', 'Space, shape and motion', 'A 4-pixel grid, two densities, three radii, one elevation ramp and one motion recipe.'],
