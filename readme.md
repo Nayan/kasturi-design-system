@@ -1,3 +1,5 @@
+<img src="brand/kasturi-icon.svg" width="72" height="72" alt="Kasturi logo: the Kannada letter ka">
+
 # Kasturi
 
 [![check](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml)
@@ -58,7 +60,7 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
 | **11 screens** | Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account |
 | **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
-| **Foundations** | 28 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
+| **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
 | **Formatters** | `kasturi-design-system/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
 | **For agents** | `SKILL.md` and one usage note per component (`components/*/*.prompt.md`). |
 
@@ -351,7 +353,7 @@ Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 - IBM Plex Sans, Mono, and Sans Arabic, Hebrew, Devanagari and Thai (SIL OFL 1.1), installed from the six `@fontsource/ibm-plex-*` packages. No font file is committed here.
 - [Lucide](https://lucide.dev) icons (ISC), the library Astryx's themes register.
 
-Kasturi has no logo. Wherever a mark would go, the name is set in IBM Plex Sans SemiBold. Specimen data is fictional: Tamarind Community Bank does not exist.
+The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ, Kasturi (musk). It is drawn on a 96-unit grid: two straight, parallel strokes over a bowl, with one stroke width and round ends; the Hubballi typeface was the reference, and no font outline is used. The files are in `brand/`: `kasturi-mark.svg` on light, `kasturi-mark-on-dark.svg` on dark, `kasturi-icon.svg` for an app icon or avatar, and `favicon.svg` (a heavier stroke) at 32 px and under. Beside the mark, the name is set in IBM Plex Sans SemiBold. Specimen data is fictional: Tamarind Community Bank does not exist.
 
 ## Repository map
 
@@ -361,6 +363,7 @@ Kasturi has no logo. Wherever a mark would go, the name is set in IBM Plex Sans 
 - `components/` — one folder per component (`money/`, `ledger-table/` …) with its `.prompt.md` usage note and its preview card.
 - `templates/` — eleven page templates on AppShell, one folder each (`<Name>.tsx` + `index.html`); `shared.tsx` holds the specimen institution, the links between pages and the options bar. Portal workspace is the base to copy. Start at `templates/index.html`.
 - `guidelines/` — foundation and grammar cards (Colors, Type, Spacing, Figure grammar, Brand), `specimen.js`, `card.css`.
+- `brand/` — the Kasturi mark, icon and favicon.
 - `site/` — the showcase site (`npm run build:site` writes `_site/`, which GitHub Pages serves). `preview.css` — the one stylesheet every card and template loads. `SKILL.md` — agent-skill entry.
 - `.github/` — the check on every pull request, the Pages deploy on every push to `main`, Dependabot's weekly Astryx bump, and the readme's images.
 
