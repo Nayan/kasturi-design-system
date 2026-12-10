@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* What the 11 template screens share: the specimen bank's standing data, the tenant picker and the preview page around each screen.
  * Preview only, not part of the package. A real app keeps the shell's data in its own state and router. */
 import { useEffect, useState } from 'react';

@@ -3,9 +3,9 @@
 # Kasturi
 
 [![check](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2D3A8C)](LICENSE)
+[![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-2D3A8C)](LICENSE)
 
-**A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is an [Astryx](https://github.com/meta/astryx) theme plus a financial layer, built first for **Mifos X**, and open source under Apache-2.0.
+**A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer that Mifos X screens are built from. It is not the app itself, and other Mifos apps can use it. Open source under MPL-2.0.
 
 **[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 11 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
 
@@ -347,7 +347,7 @@ One fictional institution throughout: **Tamarind Community Bank**, a multi-count
 
 ## License and credits
 
-Apache-2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+MPL-2.0, like Mifos X: see [LICENSE](LICENSE) and [NOTICE](NOTICE). Every source file carries the licence header. Third-party work keeps its own licence:
 
 - [Astryx](https://github.com/meta/astryx) (MIT), the base system. Docs: `npx astryx docs`.
 - IBM Plex Sans, Mono, and Sans Arabic, Hebrew, Devanagari and Thai (SIL OFL 1.1), installed from the six `@fontsource/ibm-plex-*` packages. No font file is committed here.

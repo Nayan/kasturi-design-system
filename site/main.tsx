@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* The showcase site: an Astryx AppShell around the pages in nav.tsx. Pages are picked by ?p=<id>, not by #hash,
  * so headings keep real anchors. The top bar's theme, density and tenant reach every example through SettingsContext. */
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
@@ -107,7 +115,7 @@ function App() {
                 {outline.length > 1 ? <aside className="site-outline"><Outline key={current.id} label="On this page" items={outline} density="compact" /></aside> : null}
               </div>
               <footer className="site-footer">
-                Kasturi {__BUILD__.version} on Astryx {__BUILD__.astryx} · Apache-2.0 · <a href={REPO}>Source on GitHub</a> · Specimen data is fictional: Tamarind Community Bank does not exist.
+                Kasturi {__BUILD__.version} on Astryx {__BUILD__.astryx} · MPL-2.0 · <a href={REPO}>Source on GitHub</a> · Specimen data is fictional: Tamarind Community Bank does not exist.
               </footer>
             </AppShell>
           </ToastViewport>

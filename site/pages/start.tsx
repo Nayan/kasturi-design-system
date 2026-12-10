@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Get started: what Kasturi is and why a team building financial software should pick it, how to install it, and how one tenant setting drives every screen. */
 import { Money } from '../../src/components/index.ts';
 import { directionOf, formatDate } from '../../src/format/index.ts';
@@ -76,7 +84,7 @@ const Answers = ({ items }: { items: Answer[] }) => (
 
 export function Overview() {
   return (
-    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is an Astryx theme plus a financial layer, built first for Mifos X, and open source under Apache-2.0.">
+    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is the design system for Mifos X: an Astryx theme plus a financial layer, open source under MPL-2.0.">
       <ul className="site-stats">
         <li><strong>18</strong> banking components</li>
         <li><strong>170+</strong> Astryx components, themed</li>

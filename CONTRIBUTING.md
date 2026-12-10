@@ -32,6 +32,6 @@ npm run check
 
 ## Licence
 
-By contributing you agree that your work is licensed under Apache-2.0, like the rest of the repository.
+By contributing you agree that your work is licensed under MPL-2.0, like the rest of the repository. A new source file starts with the licence header: copy it from any `.tsx`, `.css` or `.html` file here.
 
 Security problems: please report them privately through GitHub's "Report a vulnerability" on the repository, not in a public issue.

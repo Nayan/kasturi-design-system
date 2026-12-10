@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Portfolio dashboard. Lending › portfolio: KPI strip, ageing by outstanding, portfolio at risk by product, watch list. No right panel — shown only when there is context. */
 import { Icon } from '@astryxdesign/core/Icon';
 import { AgeingIndicator, AppShell, Button, KpiTile, LedgerTable, Section } from '../../src/components/index.ts';

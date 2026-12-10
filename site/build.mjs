@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Builds the showcase site into _site/, the folder GitHub Pages serves.
  *   node site/build.mjs           after `npm run build:preview` (the cards and templates load dist/preview/)
  *   node site/build.mjs --check   renders every page in Node and fails if one breaks; needs no preview build

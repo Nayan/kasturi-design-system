@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Disbursal entry. Lending › disburse a loan tranche: amount with limit check and read-back, value date, payment method, confirm step that restates amount, payee and date, maker-checker submit. */
 import { Fragment, useState } from 'react';
 import { Icon } from '@astryxdesign/core/Icon';

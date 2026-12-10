@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Elements: the smallest parts. Kasturi's own first, then the Astryx parts it uses unchanged under the Kasturi theme. */
 import { Avatar, AvatarStatusDot } from '@astryxdesign/core/Avatar';
 import { AvatarGroup } from '@astryxdesign/core/AvatarGroup';

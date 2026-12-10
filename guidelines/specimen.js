@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Specimen data — one fictional institution, consistent across every preview. Figures foot across screens.
  * Tamarind Community Bank · a multi-country Mifos X deployment, one tenant per country.
  * Default proof tenant: Kenya (en-KE · KES · Africa/Nairobi), branch Kisumu Central (KSM-014).

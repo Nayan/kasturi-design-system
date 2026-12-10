@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* The Kasturi icon set, as the theme's `icons` map. Lucide (ISC), 2px stroke, round caps.
  *
  * Astryx's 30 built-in meanings (close, check, warning, search, …) come from the neutral theme's registry, which is Lucide too.

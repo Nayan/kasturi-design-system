@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Pattern: a checker's decision. Kasturi ships no approval component; this is composed from existing parts.
  * The checker sees who asked, what changes and why, approves with the amount in the button, or returns it with a reason. */
 import { useState } from 'react';
