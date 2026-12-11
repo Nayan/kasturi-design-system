@@ -8,14 +8,18 @@
 
 import type { ReactNode } from 'react';
 
-/* A figure shown as the sum of its parts: one row per part with its operator, the total last. Used wherever a balance must
- * visibly foot (AccountBalance, TillSummary). Not exported from the package: it is a layout, not a component of its own. */
+/* A figure shown as the sum of its parts: one row per part with its operator, the total last. Used wherever an amount must
+ * visibly foot: AccountBalance and TillSummary are built on it, and a screen uses it for a payoff quote, the total cost of a loan
+ * or what a transfer debits. The total is computed from the parts by the caller, never typed beside them. */
 
-export function Footing({ label, children }: { label: string; children: ReactNode }) {
+export interface FootingProps { /** What the sum is, for a screen reader: "How the amount to close is made up". */ label: string; children: ReactNode }
+export interface FootingRowProps { /** + − = ×, shown before the label. */ op?: string; label: ReactNode; /** A second, smaller line. */ sub?: ReactNode; value: ReactNode; isTotal?: boolean }
+
+export function Footing({ label, children }: FootingProps) {
   return <div role="list" aria-label={label} className="kasturi-footing">{children}</div>;
 }
 
-export function FootingRow({ op = '', label, sub, value, isTotal = false }: { op?: string; label: ReactNode; sub?: ReactNode; value: ReactNode; isTotal?: boolean }) {
+export function FootingRow({ op = '', label, sub, value, isTotal = false }: FootingRowProps) {
   return (
     <div role="listitem" className="kasturi-footing-row" data-total={isTotal ? '' : undefined}>
       <span className="kasturi-footing-label">

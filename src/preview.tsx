@@ -31,6 +31,7 @@ import { kasturiTheme } from '../dist/kasturi.js';
 import * as components from './components/index.ts';
 import * as format from './format/index.ts';
 import { BrowserFrame } from './preview/BrowserFrame.tsx';
+import { PhoneFrame } from './preview/PhoneFrame.tsx';
 import { KASTURI_ICON_NAMES } from './icons.ts';
 import { mountTemplate } from '../templates/index.tsx';
 
@@ -42,7 +43,7 @@ function mount(node: React.ReactNode, el: Element | null = document.getElementBy
 
 // One global for the cards: Kasturi's components and formatters, then the Astryx parts a card may show beside them.
 const Kasturi = {
-  React, mount, mountTemplate, Theme, kasturiTheme, KASTURI_ICON_NAMES, BrowserFrame,
+  React, mount, mountTemplate, Theme, kasturiTheme, KASTURI_ICON_NAMES, BrowserFrame, PhoneFrame,
   Icon, AstryxButton, IconButton, AstryxSection, AstryxAppShell, SideNav, SideNavHeading, SideNavItem, SideNavSection,
   Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutPanel, Breadcrumbs, BreadcrumbItem, TabList, Tab, Heading, Text, Badge, Kbd, Avatar, DropdownMenuItem,
   ...format, ...components,

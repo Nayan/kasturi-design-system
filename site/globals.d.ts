@@ -10,8 +10,8 @@
 
 /** The guideline and component cards of this repository, read from each card's `@dsCard` comment. */
 declare const __CARDS__: import('./kit.tsx').CardInfo[];
-/** The 11 templates, read from each page's `@template` comment. */
-declare const __TEMPLATES__: { path: string; name: string; description: string }[];
+/** The 18 templates, read from each page's `@template` comment. A staff screen is 1440×900; a phone screen names its own size, and a flow its steps. */
+declare const __TEMPLATES__: { path: string; name: string; description: string; width: number; height: number; steps: string[] }[];
 /** Version and commit shown in the footer. */
 declare const __BUILD__: { version: string; astryx: string };
 

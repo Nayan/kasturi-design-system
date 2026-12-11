@@ -15,7 +15,8 @@ import { Theme } from '@astryxdesign/core/theme';
 import { kasturiTheme } from '../../dist/kasturi.js';
 import * as K from './index.ts';
 import { TEMPLATES } from '../../templates/index.tsx';
-import { DEFAULTS } from '../../templates/shared.tsx';
+import { DEFAULTS, OPTIONS } from '../../templates/shared.tsx';
+import { loanToday } from '../../templates/self-service.tsx';
 
 const html = (node: ReactElement) =>
   renderToStaticMarkup(<Theme theme={kasturiTheme}><K.TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi">{node}</K.TenantProvider></Theme>);
@@ -47,6 +48,8 @@ const cases: Record<string, ReactElement> = {
   Button: <K.Button isDisabled disabledReason="Till is closed." label="Withdraw" />,
   Section: <K.Section title="Position" asOf={at} padding={0}>…</K.Section>,
   AppShell: <K.AppShell title="Loan" businessDate="2026-10-07" agent={{ agent: 'Collections agent', state: 'idle' }} panel="Context">Body</K.AppShell>,
+  PhoneShell: <K.PhoneShell title="Jamii Savings" subtitle="SA-0042-118736" back={{ href: '/' }} tabs={[{ id: 'home', label: 'Home', icon: 'kasturi:house' }, { id: 'loans', label: 'Loans', icon: 'kasturi:hand-coins', count: 1 }]} tab="loans" footer="Transfer">Body</K.PhoneShell>,
+  Footing: <K.Footing label="What leaves your account"><K.FootingRow label="Transfer" value={<K.Money amount={15000} />} /><K.FootingRow op="+" label="Fee" value={<K.Money amount={30} />} /><K.FootingRow op="=" label="Total" value={<K.Money amount={15030} />} isTotal /></K.Footing>,
   TenantProvider: <K.TenantProvider locale="ar-EG" currency="EGP"><K.Money amount={1250} /></K.TenantProvider>,
 };
 
@@ -56,7 +59,7 @@ for (const [name, node] of Object.entries(cases)) {
   catch (e) { out[name] = ''; fails.push(`${name} threw: ${(e as Error).message}`); }
 }
 // Every component in the index has a case (the hook, the constants and the two helpers aside).
-const skipped = ['useTenant', 'KasturiPortals', 'AGE_LABELS', 'AgeMark', 'ageStep'];
+const skipped = ['useTenant', 'KasturiPortals', 'AGE_LABELS', 'AgeMark', 'ageStep', 'FootingRow'];
 const missing = Object.keys(K).filter((k) => !skipped.includes(k) && !(k in cases));
 rule(missing.length === 0, `no case for: ${missing.join(', ')}`);
 
@@ -112,6 +115,11 @@ const CHECKS: [what: string, ok: () => unknown][] = [
   ['LedgerTable: space selects nothing when rows cannot be selected', () => { const got: string[][] = []; probe(() => K.LedgerTable({ columns: twoCols, rows: twoRows, isSelectable: false, selectedIds: [], onSelectionChange: (ids) => got.push(ids), initialActiveIndex: 0 }), (tree) => part(tree, (p) => p.onKeyDown).props.onKeyDown(key(' '))); return got.length === 0; }],
   ['LedgerTable: the j / k cursor scrolls its row into view', () => { const seen: number[] = []; const rows = [0, 1].map((i) => ({ scrollIntoView: () => seen.push(i) })); probe(() => K.LedgerTable({ columns: twoCols, rows: twoRows, initialActiveIndex: 0 }), (tree) => part(tree, (p) => p.onKeyDown).props.onKeyDown(key('j', rows))); return seen.join() === '1'; }],
   ['LedgerTable: "Copied" is not claimed when there is no clipboard to copy to (Node has none)', () => !part(probe(() => inner(part(K.LedgerTable({ columns: twoCols, rows: twoRows }), (p) => p.value === 'JE-1')), (tree) => part(tree, (p) => p.onClick).props.onClick({ stopPropagation() {} })), (p) => /^Copied/.test(p.label))],
+  ['LedgerTable list: no table; the text column leads, the amount ends the row, a hidden column stays out', () => { const h = html(<K.LedgerTable layout="list" columns={[{ key: 'ref', header: 'Entry', type: 'id', list: 'hidden' }, { key: 'narration', header: 'Narration' }, { key: 'amount', header: 'Amount', type: 'money' }]} rows={[{ id: 'a', ref: 'JE-1', narration: 'Cash deposit', amount: 100 }]} />); return !/<table/.test(h) && !/JE-1/.test(h) && /kasturi-ledger-item-main.*Cash deposit.*kasturi-ledger-item-end.*100\.00/.test(h); }],
+  ['LedgerTable list: a row state is said in words, and a column can claim the title', () => { const t = text(<K.LedgerTable layout="list" columns={[{ key: 'narration', header: 'Narration' }, { key: 'ref', header: 'Entry', type: 'id', list: 'title' }, { key: 'amount', header: 'Amount', type: 'money' }]} rows={[{ id: 'a', ref: 'JE-1', narration: 'Ledger fee', amount: 5, state: 'reversed' }]} />); return /Reversed/.test(t) && t.indexOf('JE-1') < t.indexOf('Ledger fee'); }],
+  ['PhoneShell: the density is touch, the title is the page heading, one tab is current and its count is in words', () => { const h = html(cases.PhoneShell); return /data-density="touch"/.test(h) && /<h1[^>]*>(<[^>]+>)*Jamii Savings/.test(h) && count(h, /aria-current="page"/g) === 1 && /1 waiting/.test(text(cases.PhoneShell)); }],
+  ['PhoneShell: a flow has no tab bar', () => !/kasturi-phone-tabs/.test(html(<K.PhoneShell title="Transfer">Body</K.PhoneShell>))],
+  ['Footing: the total row is marked, and the operators are not read out', () => { const h = html(cases.Footing); return count(h, /data-total=""/g) === 1 && count(h, /aria-hidden="true" class="kasturi-footing-op"/g) === 3; }],
   ['KpiTile: a change that rounds to zero has no sign and no warning', () => { const t = text(<K.KpiTile label="PAR" amount={4.2} unit="%" delta={-0.04} />); return /4\.2%0\.0 pp$/.test(t); }],
   ['KpiTile: a cited, scaled figure is one tab stop, and its exact figure is in the provenance', () => count(html(<K.KpiTile label="Book" amount={2445108400} provenance={{ source: 'Loan ledger' }} />), /tabindex="0"/g) === 1
     && /kasturi-cited-facts.*2,445,108,400\.00/.test(html(<K.KpiTile label="Book" amount={2445108400} provenance={{ source: 'Loan ledger', isInline: true }} />))],
@@ -123,15 +131,20 @@ const CHECKS: [what: string, ok: () => unknown][] = [
 ];
 for (const [what, ok] of CHECKS) { try { rule(!!ok(), what); } catch (e) { fails.push(`${what}\n    threw: ${(e as Error).message}`); } }
 
-// The 11 templates: each renders a titled screen, in every tenant locale, with nothing thrown.
+// The 18 templates: each renders a titled screen, in every tenant locale, with nothing thrown. A flow renders at each of its steps.
 const pages: Record<string, string> = {};
-for (const [name, { Page, defaults }] of Object.entries(TEMPLATES)) for (const locale of ['en-KE', 'ar-AE']) {
-  try { pages[`${name} ${locale}`] = renderToStaticMarkup(<Theme theme={kasturiTheme}><Page {...DEFAULTS} {...defaults} frame="none" locale={locale} /></Theme>); rule(/<h1/.test(pages[`${name} ${locale}`]), `template ${name} (${locale}) has no title`); }
-  catch (e) { fails.push(`template ${name} (${locale}) threw: ${(e as Error).message}`); }
+for (const [name, { Page, defaults, tweaks }] of Object.entries(TEMPLATES)) for (const locale of ['en-KE', 'ar-AE']) for (const step of tweaks?.includes('step') ? OPTIONS.step : [DEFAULTS.step]) {
+  const key = step === DEFAULTS.step ? `${name} ${locale}` : `${name} ${step} ${locale}`;
+  try { pages[key] = renderToStaticMarkup(<Theme theme={kasturiTheme}><Page {...DEFAULTS} {...defaults} frame="none" locale={locale} step={step} /></Theme>); rule(/<h1/.test(pages[key]), `template ${key} has no title`); }
+  catch (e) { fails.push(`template ${key} threw: ${(e as Error).message}`); }
 }
 // A screen written for the shilling must not show shillings to another tenant: every amount goes through Money.
 for (const [key, html] of Object.entries(pages)) if (key.endsWith(' ar-AE')) rule(!/Ksh/.test(html), `template ${key} prints a hard-coded Ksh amount`);
-rule(Object.keys(TEMPLATES).length === 11, `expected 11 templates, found ${Object.keys(TEMPLATES).length}`);
+rule(Object.keys(TEMPLATES).length === 18, `expected 18 templates, found ${Object.keys(TEMPLATES).length}`);
+// The phone screens: touch density everywhere, and the sums a client pays against foot.
+for (const [key, html] of Object.entries(pages)) if (key.startsWith('self-service-')) rule(/data-density="touch"/.test(html), `template ${key} is not on PhoneShell`);
+{ const q = loanToday('en-KE'); const quote = (pages['self-service-foreclosure en-KE'] ?? '').replace(/<[^>]+>/g, ''); const shown = (v: number) => quote.includes(v.toLocaleString('en-KE', { minimumFractionDigits: 2 }));
+  rule(Math.round((q.outstanding + q.next.interest + q.charge) * 100) === Math.round(q.payoff * 100) && [q.outstanding, q.next.interest, q.charge, q.payoff].every(shown), 'the foreclosure quote shows its three parts and they add up to the amount to close'); }
 rule(/Short by.{0,60}Ksh\s100\.00/.test((pages['teller-till en-KE'] ?? '').replace(/<[^>]+>/g, '')), 'the till template counts its denominations and states the shortfall');
 
 if (fails.length) { console.error(`smoke: ${fails.length} failed\n  ` + fails.join('\n  ')); process.exitCode = 1; }

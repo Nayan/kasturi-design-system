@@ -23,7 +23,7 @@ const fail = (message: string) => { failed += 1; console.error(`FAIL ${message}`
 const ids = PAGES.map((p) => p.id);
 ids.filter((id, i) => ids.indexOf(id) !== i).forEach((id) => fail(`page id used twice: ${id}`));
 if (__CARDS__.length < 40) fail(`only ${__CARDS__.length} cards were found`);
-if (__TEMPLATES__.length !== 11) fail(`${__TEMPLATES__.length} templates were found, not 11`);
+if (__TEMPLATES__.length !== 18) fail(`${__TEMPLATES__.length} templates were found, not 18`);
 
 // Code printed from elements: the shape a reader copies.
 const printed = toCode(<button type="button" disabled onClick={() => {}}>Post</button>);

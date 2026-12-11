@@ -4,6 +4,13 @@ What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry
 
 ## Unreleased
 
+- **Phone.** Kasturi screens now run at phone width, in a phone browser or an installed web app. Nothing changes for a desk screen.
+  - `PhoneShell`: a top bar, the page, one primary action in reach of the thumb, and a tab bar. Built on Astryx AppShell and TopNav.
+  - Touch density (`data-density="touch"`, set by `PhoneShell`): controls are 44px, rows 56px, body text 16px.
+  - `LedgerTable layout="list"` stacks each row. A column takes `list: 'title' | 'amount' | 'hidden'` when the defaults do not fit.
+  - `Footing` and `FootingRow` are exported: any sum shown with its parts (a payoff quote, the cost of a loan, what a transfer debits).
+  - Seven self-service templates on a phone: home, account, transfer, loan, loan application, repayment, foreclosure. The four flows have a `step` option (enter, review, done). There are now 18 templates.
+  - New icon `kasturi:house`.
 - **Licence: MPL-2.0.** Kasturi moves from Apache-2.0 to the Mozilla Public License 2.0, the licence of Mifos X and the other Mifos Initiative code. Every source file carries the licence header; the copyright line is "Copyright since 2026 Mifos Initiative". An app that uses Kasturi changes no code. An app that edits a Kasturi file and ships it publishes that file's source under MPL-2.0; the app's own files are not affected.
 - **Showcase site.** `site/` builds a GitHub Pages site (`npm run build:site`): 36 pages from foundations to the eleven screens, each example live with its code, following the theme, density and tenant in the top bar.
 - **Logo.** Kasturi has a mark: the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ. Files are in `brand/`; the site, its favicon, the readme and the Brand guideline cards use it.

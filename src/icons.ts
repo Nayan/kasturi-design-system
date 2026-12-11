@@ -25,7 +25,7 @@ import type { LucideIcon } from 'lucide-react';
 import { neutralIconRegistry } from '@astryxdesign/theme-neutral';
 import {
   ArrowLeft, ArrowLeftRight, ArrowRight, Banknote, Bell, BookOpen, CalendarClock, ChevronsUpDown, CircleUser, Coins, Download, Flag,
-  HandCoins, Inbox, Landmark, LayoutDashboard, Lock, LogOut, PanelRight, Percent, PiggyBank, Printer, Receipt, RefreshCw, Settings,
+  HandCoins, House, Inbox, Landmark, LayoutDashboard, Lock, LogOut, PanelRight, Percent, PiggyBank, Printer, Receipt, RefreshCw, Settings,
   Undo2, Users, Vault, Wallet,
 } from 'lucide-react';
 
@@ -52,6 +52,7 @@ const additions = {
   'kasturi:users': glyph(Users),
   'kasturi:circle-user': glyph(CircleUser),
   'kasturi:landmark': glyph(Landmark),
+  'kasturi:house': glyph(House),
   'kasturi:layout-dashboard': glyph(LayoutDashboard),
   'kasturi:book-open': glyph(BookOpen),
   // money

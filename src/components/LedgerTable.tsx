@@ -28,7 +28,9 @@ import { useTenant } from './TenantProvider.tsx';
 
 /* The ledger: Astryx Table (composed from its row and cell parts) with Astryx CheckboxInput, EmptyState, Skeleton and IconButton.
  * Kasturi's part, all from the canon: money, number and rate columns end-aligned in the tenant's grammar; totals in a band above
- * the table, never a footer row; a sticky opaque header; a row-state column; j / k / space / enter; Comfortable and Dense; print mode. */
+ * the table, never a footer row; a sticky opaque header; a row-state column; j / k / space / enter; Comfortable and Dense; print mode.
+ * layout="list" is the same ledger for a phone-width column: one stacked row per entry, nothing to scroll sideways, and a row's
+ * state said in words, because a finger cannot hover. */
 
 export interface LedgerColumn {
   key: string;
@@ -47,6 +49,9 @@ export interface LedgerColumn {
   /** text: a second, smaller line read from this key. */
   secondaryKey?: string;
   render?: (value: unknown, row: LedgerRow) => ReactNode;
+  /** layout="list": which part of the stacked row this column is. Left out: the first text column is the title, the first money
+   * column the amount, and the others are details under the title. */
+  list?: 'title' | 'amount' | 'hidden';
 }
 
 export interface LedgerRow {
@@ -74,6 +79,8 @@ export interface LedgerTableProps {
   timeZone?: string;
   /** Leave out to follow the page's density. */
   density?: 'comfortable' | 'dense';
+  /** table (default) · list: one stacked row per entry, for a phone-width column. */
+  layout?: 'table' | 'list';
   /** The band above the table. Totals must foot; if rounding breaks the sum, say so in roundingLine. */
   totals?: LedgerTotal[];
   totalsNote?: ReactNode;
@@ -111,6 +118,15 @@ const STATE = {
 } as const;
 const dash = <span className="kasturi-meta">—</span>;
 
+/** How the columns fall into a stacked row: the title, the lead amount, the status chips, and the rest as details. */
+function listRoles(columns: LedgerColumn[]) {
+  const shown = columns.filter((c) => c.list !== 'hidden');
+  const title = shown.find((c) => c.list === 'title') ?? shown.find((c) => (c.type ?? 'text') === 'text') ?? shown[0];
+  const amount = shown.find((c) => c.list === 'amount') ?? shown.find((c) => c.type === 'money' && c !== title);
+  const status = shown.filter((c) => c.type === 'status' && c !== title);
+  return { title, amount, status, details: shown.filter((c) => c !== title && c !== amount && !status.includes(c)) };
+}
+
 function Identifier({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   const copy = (e: MouseEvent) => {
@@ -128,7 +144,7 @@ function Identifier({ value }: { value: string }) {
 
 export function LedgerTable({
   columns, rows, currency, locale, timeZone, density, totals, totalsNote, roundingLine, asOf,
-  isSelectable = true, selectedIds, defaultSelectedIds = [], onSelectionChange, onOpenRow, isLoading = false, loadingRows = 5, error, empty,
+  layout = 'table', isSelectable = true, selectedIds, defaultSelectedIds = [], onSelectionChange, onOpenRow, isLoading = false, loadingRows = 5, error, empty,
   isPrint = false, isStriped, caption, maxHeight, initialActiveIndex = -1, className, style,
 }: LedgerTableProps) {
   const tenant = useTenant({ currency, locale, timeZone });
@@ -155,16 +171,18 @@ export function LedgerTable({
     else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); onOpenRow?.(rows[active]); }
   };
 
-  const renderCell = (c: LedgerColumn, r: LedgerRow) => {
+  // isDetail: the cell sits in a line of details under a list row's title, so it is inline and carries no control of its own.
+  const renderCell = (c: LedgerColumn, r: LedgerRow, isDetail = false) => {
     const v = r[c.key];
     const reversed = r.state === 'reversed';
-    if (c.type === 'money') return <Money variant="column" amount={(v ?? null) as number | null} currency={r.currency || tenant.currency} locale={tenant.locale} drcr={c.drcr} signDisplay={c.signDisplay} isStruck={reversed} isMuted={reversed} />;
-    if (c.type === 'id') return v ? <Identifier value={String(v)} /> : dash;
+    if (c.type === 'money') return <Money variant={isDetail ? 'inline' : 'column'} amount={(v ?? null) as number | null} currency={r.currency || tenant.currency} locale={tenant.locale} drcr={c.drcr} signDisplay={c.signDisplay} isStruck={reversed} isMuted={reversed} />;
+    if (c.type === 'id') return !v ? dash : isDetail ? <span data-kasturi-id="">{String(v)}</span> : <Identifier value={String(v)} />;
     if (c.type === 'number') return v == null ? '—' : formatNumber(v as number, { tenant, precision: c.precision ?? 0 });
     if (c.type === 'rate') return v == null ? '—' : formatRate(v as number, c.basis, { tenant, precision: c.precision ?? 1 });
     if (c.type === 'date') return v ? formatDate(v as string, { tenant }) : '—';
     if (c.type === 'status') return v ? <StatusChip {...(v as StatusChipProps)} /> : dash;
     if (c.render) return c.render(v, r);
+    if (isDetail) return (v as ReactNode) ?? '—';
     return (
       <span className="kasturi-ledger-text" data-muted={reversed ? '' : undefined}>
         <span>{(v as ReactNode) ?? '—'}</span>
@@ -175,10 +193,7 @@ export function LedgerTable({
   const cellProps = (c: LedgerColumn) => ({ 'data-type': c.type ?? 'text', 'data-numeric': numeric(c) ? '' : undefined });
   const message = (m: LedgerMessage | undefined, icon?: ReactNode) => (m?.actionLabel ? <Button label={m.actionLabel} variant="secondary" icon={icon} onClick={m.onAction} /> : undefined);
 
-  return (
-    <div className={className ? `kasturi-ledger ${className}` : 'kasturi-ledger'} data-density={density} data-print={isPrint ? '' : undefined}
-      style={{ ...(maxHeight && !isPrint ? { '--kasturi-ledger-max-height': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } as CSSProperties : null), ...style }}>
-      {totals?.length ? (
+  const totalsBand = totals?.length ? (
         <div className="kasturi-ledger-totals">
           {totals.map((t) => (
             <div key={t.label} className="kasturi-ledger-total">
@@ -192,7 +207,76 @@ export function LedgerTable({
             {roundingLine ? <span className="kasturi-meta">{roundingLine}</span> : null}
           </div>
         </div>
-      ) : null}
+      ) : null;
+  const errorBlock = error ? (
+    <div role="alert" className="kasturi-ledger-error">
+      <Icon icon="error" color="error" size="sm" />
+      <div><strong>{error.title}</strong><span className="kasturi-meta">{error.body}</span>{message(error, <Icon icon="kasturi:refresh-cw" />)}</div>
+    </div>
+  ) : null;
+  const emptyBlock = (
+    <EmptyState isCompact icon={<Icon icon="search" size="md" color="secondary" />} title={empty?.title ?? 'No entries match these filters'}
+      description={empty?.body ?? 'Widen the value-date range or clear the status filter.'} actions={message(empty)} />
+  );
+  const rootProps = {
+    className: className ? `kasturi-ledger ${className}` : 'kasturi-ledger', 'data-density': density, 'data-print': isPrint ? '' : undefined,
+    style: { ...(maxHeight && !isPrint ? { '--kasturi-ledger-max-height': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } as CSSProperties : null), ...style },
+  };
+
+  if (layout === 'list') {
+    const roles = listRoles(columns);
+    return (
+      <div {...rootProps} data-layout="list">
+        {totalsBand}
+        {error ? <div className="kasturi-ledger-message">{errorBlock}</div>
+          : !isLoading && rows.length === 0 ? <div className="kasturi-ledger-message">{emptyBlock}</div>
+          : (
+            <ul className="kasturi-ledger-list" aria-label={caption} aria-busy={isLoading || undefined}>
+              {isLoading ? Array.from({ length: loadingRows }, (_, i) => (
+                <li key={i} className="kasturi-ledger-item" aria-hidden="true">
+                  <div className="kasturi-ledger-item-main"><Skeleton width={`${[18, 14, 20, 12][i % 4]}ch`} height={14} radius={1} index={i} /><Skeleton width="12ch" height={12} radius={1} index={i} /></div>
+                  <div className="kasturi-ledger-item-end"><Skeleton width="10ch" height={14} radius={1} index={i} /></div>
+                </li>
+              )) : rows.map((r) => {
+                const isSel = sel.includes(r.id);
+                const state = r.state ? STATE[r.state] : null;
+                return (
+                  <li key={r.id} className="kasturi-ledger-item" data-selected={showSelect && isSel ? '' : undefined} data-open={onOpenRow ? '' : undefined}>
+                    {showSelect ? (
+                      <span className="kasturi-ledger-item-check">
+                        <CheckboxInput label={`Select ${r.ariaLabel || r.id}`} isLabelHidden value={isSel} isDisabled={!!r.selectionDisabledReason} disabledMessage={r.selectionDisabledReason} onChange={() => toggle(r)} />
+                      </span>
+                    ) : null}
+                    <div className="kasturi-ledger-item-main">
+                      {/* The title opens the row, and its hit area is the whole row. */}
+                      {onOpenRow ? <button type="button" className="kasturi-ledger-item-open" onClick={() => onOpenRow(r)}>{renderCell(roles.title, r)}</button> : renderCell(roles.title, r)}
+                      {state || roles.details.length ? (
+                        <div className="kasturi-ledger-item-details kasturi-meta">
+                          {state ? <span className="kasturi-ledger-item-state"><Icon icon={state.icon} color={state.color} size="xsm" />{r.stateReason ? `${state.label}: ${r.stateReason}` : state.label}</span> : null}
+                          {roles.details.map((c) => (r[c.key] == null || r[c.key] === '' ? null : (
+                            <span key={c.key}>{numeric(c) ? <>{c.header} </> : <VisuallyHidden>{c.header}: </VisuallyHidden>}{renderCell(c, r, true)}</span>
+                          )))}
+                        </div>
+                      ) : null}
+                    </div>
+                    {roles.amount || roles.status.length ? (
+                      <div className="kasturi-ledger-item-end">
+                        {roles.amount ? renderCell(roles.amount, r) : null}
+                        {roles.status.map((c) => (r[c.key] ? <StatusChip key={c.key} {...(r[c.key] as StatusChipProps)} /> : null))}
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+      </div>
+    );
+  }
+
+  return (
+    <div {...rootProps}>
+      {totalsBand}
       <Table aria-label={caption} density={density === 'dense' ? 'compact' : 'balanced'} isStriped={isStriped ?? isPrint} hasHover={!isPrint && !isLoading && !error && rows.length > 0}>
         <TableHeader>
           <TableRow>
@@ -209,12 +293,7 @@ export function LedgerTable({
         <TableBody tabIndex={rows.length ? 0 : -1} onKeyDown={onKeyDown} onFocus={() => { setFocused(true); if (active < 0) setActive(0); }} onBlur={() => setFocused(false)}
           aria-label={caption ? `${caption}. Use j and k to move, space to select, enter to open.` : undefined}>
           {error ? (
-            <TableRow><TableCell colSpan={colCount} data-type="message">
-              <div role="alert" className="kasturi-ledger-error">
-                <Icon icon="error" color="error" size="sm" />
-                <div><strong>{error.title}</strong><span className="kasturi-meta">{error.body}</span>{message(error, <Icon icon="kasturi:refresh-cw" />)}</div>
-              </div>
-            </TableCell></TableRow>
+            <TableRow><TableCell colSpan={colCount} data-type="message">{errorBlock}</TableCell></TableRow>
           ) : isLoading ? (
             Array.from({ length: loadingRows }, (_, i) => (
               <TableRow key={i} aria-hidden="true">
@@ -224,10 +303,7 @@ export function LedgerTable({
               </TableRow>
             ))
           ) : rows.length === 0 ? (
-            <TableRow><TableCell colSpan={colCount} data-type="message">
-              <EmptyState isCompact icon={<Icon icon="search" size="md" color="secondary" />} title={empty?.title ?? 'No entries match these filters'}
-                description={empty?.body ?? 'Widen the value-date range or clear the status filter.'} actions={message(empty)} />
-            </TableCell></TableRow>
+            <TableRow><TableCell colSpan={colCount} data-type="message">{emptyBlock}</TableCell></TableRow>
           ) : rows.map((r, i) => {
             const isSel = sel.includes(r.id);
             const state = r.state ? STATE[r.state] : null;

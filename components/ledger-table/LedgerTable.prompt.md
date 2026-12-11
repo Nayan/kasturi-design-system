@@ -25,5 +25,6 @@ import { LedgerTable } from 'kasturi-design-system';
 - Totals sit in a band above, never in a footer row, and must foot; they count posted rows only, never pending, failed or reversed. Show `roundingLine` if display rounding breaks the sum.
 - Row `state`: overdue (clock), flagged (flag), reversed (undo + struck, muted amount). Selected rows take the accent-muted fill.
 - Keyboard: focus the body, j/k or arrows move, space selects, enter opens.
+- On a phone: `layout="list"` stacks each row. The first text column leads, the money column ends the row with status chips under it, the rest is one line of details, and a row state is said in words. Override per column with `list: 'title' | 'amount' | 'hidden'`. Never let a ledger scroll sideways on a phone.
 - `isPrint` forces stripes and removes the selection column, the sticky header and the height limit. `isSelectable={false}` hides selection; `isLoading`, `error` and `empty` are the three other states.
 - Built from Astryx Table parts, CheckboxInput, EmptyState, Skeleton and IconButton.
