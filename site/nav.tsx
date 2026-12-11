@@ -16,6 +16,7 @@ import { Foundation, FOUNDATION_PAGES } from './pages/foundations.tsx';
 import * as navigation from './pages/navigation.tsx';
 import * as overlays from './pages/overlays.tsx';
 import * as patterns from './pages/patterns.tsx';
+import { Phone } from './pages/phone.tsx';
 import { Screens } from './pages/screens.tsx';
 import * as start from './pages/start.tsx';
 
@@ -31,8 +32,8 @@ export const NAV: NavGroup[] = [
   { title: 'Navigation', pages: [page('menus', 'Menus', navigation.Menus), page('bars', 'Bars, tabs and steps', navigation.Bars)] },
   { title: 'Overlays', pages: [page('dialogs', 'Dialogs and drawers', overlays.Dialogs), page('popovers', 'Popovers and tips', overlays.Popovers), page('messages', 'Messages', overlays.Messages)] },
   { title: 'Data', pages: [page('tables', 'Tables', data.Tables), page('lists', 'Lists and details', data.Lists), page('surfaces', 'Sections and cards', data.Surfaces)] },
-  { title: 'Banking modules', pages: [page('portfolio', 'KPIs and ageing', banking.Portfolio), page('deposits', 'Deposits', banking.Deposits), page('operations', 'Teller, posting and agents', banking.Operations), page('shell', 'App shell', banking.Shell)] },
+  { title: 'Banking modules', pages: [page('portfolio', 'KPIs and ageing', banking.Portfolio), page('deposits', 'Deposits', banking.Deposits), page('operations', 'Teller, posting and agents', banking.Operations), page('shell', 'App shell', banking.Shell), page('phone', 'Phone', Phone)] },
   { title: 'Patterns', pages: [page('table-view', 'Table view', patterns.TableView), page('entry-form', 'Entry form', patterns.EntryForm), page('confirm', 'Confirm before posting', patterns.Confirm), page('approval', 'Approval step', patterns.Approval), page('record-drawer', 'Record drawer', patterns.RecordDrawer), page('kpi-strip', 'KPI strip', patterns.KpiStrip)] },
-  { title: 'Screens', pages: [page('screens', 'All 11 screens', Screens)] },
+  { title: 'Screens', pages: [page('screens', 'All 22 screens', Screens)] },
 ];
 export const PAGES = NAV.flatMap((group) => group.pages);

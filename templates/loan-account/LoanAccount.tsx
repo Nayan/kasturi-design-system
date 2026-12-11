@@ -35,7 +35,7 @@ export function LoanAccount(props: TemplateProps) {
     { variant: 'flush', style: s, label: 'Interest rate', amount: 18, unit: '% p.a.', footnote: 'Declining balance, fixed' },
   ];
   const schedActions: SectionAction[] = [{ label: 'Full schedule', icon: <Icon icon="kasturi:arrow-right" /> }];
-  const schedCols: LedgerColumn[] = [{ key: 'n', header: '#' }, { key: 'due', header: 'Due', type: 'date' }, { key: 'principal', header: 'Principal', type: 'money' }, { key: 'interest', header: 'Interest', type: 'money' }, { key: 'fees', header: 'Fees', type: 'money' }, { key: 'total', header: 'Instalment', type: 'money' }, { key: 'balance', header: 'Balance after', type: 'money' }, { key: 'status', header: 'Status', type: 'status' }];
+  const schedCols: LedgerColumn[] = [{ key: 'n', header: '#', list: 'hidden' }, { key: 'due', header: 'Due', type: 'date', list: 'title' }, { key: 'principal', header: 'Principal', type: 'money' }, { key: 'interest', header: 'Interest', type: 'money' }, { key: 'fees', header: 'Fees', type: 'money' }, { key: 'total', header: 'Instalment', type: 'money', list: 'amount' }, { key: 'balance', header: 'Balance after', type: 'money' }, { key: 'status', header: 'Status', type: 'status' }];
   const schedRows: LedgerRow[] = ([
     [1, '2026-11-07', 12223.4, 5250, 0, 337776.6], [2, '2026-12-07', 12406.75, 5066.65, 0, 325369.85], [3, '2027-01-07', 12592.85, 4880.55, 0, 312777], [4, '2027-02-07', 12781.74, 4691.66, 0, 299995.26], [5, '2027-03-07', 12973.47, 4499.93, 0, 287021.79],
   ] as const).map(([n, due, principal, interest, fees, balance]) => ({ id: 'i' + n, n: String(n), due, principal, interest, fees, total: Math.round((principal + interest + fees) * 100) / 100, balance, status: st('neutral', 'Due') }));

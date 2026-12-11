@@ -62,7 +62,7 @@ export function PortalWorkspace(props: TemplateProps) {
   return (
     <TemplatePage {...props} url="tamarind.mifos.cloud/home/overview">
       <AppShell {...shell} actions={(
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <Button label="End of day" icon={<Icon icon="kasturi:calendar-clock" />} />
             <Button label="New client" variant="primary" icon={<Icon icon="kasturi:users" />} />
           </div>

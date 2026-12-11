@@ -23,15 +23,17 @@ export function StatementOfAccount(props: TemplateProps) {
     ['2026-10-05', 'TXN-2610050118', 'Cheque deposit, Equity Bank (in clearing)', 2500, 62600.4],
     ['2026-10-06', 'TXN-2610060233', 'Mobile money deposit', 3200, 65800.4],
     ['2026-10-07', 'TXN-2610070418', 'Cash deposit, till 1', 18450, 84250.4],
-  ] as const).map(([valueDate, ref, narration, amt, balance], i) => ({ id: 's' + i, valueDate, ref, narration, debit: amt < 0 ? -amt : null, credit: amt > 0 ? amt : null, balance }));
+  ] as const).map(([valueDate, ref, narration, amt, balance], i) => ({ id: 's' + i, valueDate, ref, narration, debit: amt < 0 ? -amt : null, credit: amt > 0 ? amt : null, amount: amt, balance }));
   const shell = shellBase(props, {
     user: { name: 'Grace Wambui', role: 'Branch operations manager' }, notifications: 3, panelState: 'closed', density: 'dense', portal: 'accounting', nav: 'statements', crumbs: ['Accounting', 'Statements', 'Wanjiru Kamau'], title: 'Statement of account', titleId: 'SA-0042-118736', meta: ['Wanjiru Kamau', 'Jamii Savings', '8 transactions'] });
   const summary = [{ k: 'Opening balance', v: 76896.76, sign: 'auto' }, { k: 'Credits', v: 24448.4, sign: 'always' }, { k: 'Debits', v: -17094.76, sign: 'auto' }, { k: 'Closing balance', v: 84250.4, sign: 'auto' }] as const;
-  const cols: LedgerColumn[] = [{ key: 'valueDate', header: 'Date', type: 'date' }, { key: 'ref', header: 'Reference', type: 'id' }, { key: 'narration', header: 'Description' }, { key: 'debit', header: 'Debit', type: 'money' }, { key: 'credit', header: 'Credit', type: 'money' }, { key: 'balance', header: 'Balance', type: 'money' }];
+  const cols: LedgerColumn[] = [{ key: 'valueDate', header: 'Date', type: 'date' }, { key: 'ref', header: 'Reference', type: 'id' }, { key: 'narration', header: 'Description', list: 'title' }, { key: 'debit', header: 'Debit', type: 'money', list: 'hidden' }, { key: 'credit', header: 'Credit', type: 'money', list: 'hidden' },
+    // On a phone the row leads with one signed amount in place of the two columns.
+    { key: 'amount', header: 'Amount', type: 'money', signDisplay: 'always', list: 'amount', table: 'hidden' }, { key: 'balance', header: 'Balance', type: 'money' }];
   return (
     <TemplatePage {...props} url="tamarind.mifos.cloud/accounting/statements/SA-0042-118736">
       <AppShell {...shell} actions={(
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <Button label="27 Sept – 07 Oct 2026" icon={<Icon icon="calendar" />} />
             <Button label="PDF" icon={<Icon icon="kasturi:download" />} />
             <Button label="Print" variant="primary" icon={<Icon icon="kasturi:printer" />} />

@@ -47,7 +47,7 @@ export function PortfolioDashboard(props: TemplateProps) {
   return (
     <TemplatePage {...props} url="tamarind.mifos.cloud/lending/portfolio">
       <AppShell {...shell} actions={(
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <Button label="As of 07 Oct 2026" icon={<Icon icon="calendar" />} />
             <Button label="Export" icon={<Icon icon="kasturi:download" />} />
           </div>

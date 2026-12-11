@@ -33,7 +33,7 @@ export function TellerTill(props: TemplateProps) {
   const setCount = (i: number, n: number | null) => { const next = counts.slice(); next[i] = n; setEdited({ preset, counts: next }); };
   const cannotClose = counted !== 374650;
   const txActions: SectionAction[] = [{ label: 'Export', icon: <Icon icon="kasturi:download" /> }];
-  const txCols: LedgerColumn[] = [{ key: 'time', header: 'Time' }, { key: 'ref', header: 'Reference', type: 'id' }, { key: 'party', header: 'Client', secondaryKey: 'account' }, { key: 'kind', header: 'Type' }, { key: 'status', header: 'Status', type: 'status' }, { key: 'amount', header: 'Cash', type: 'money' }];
+  const txCols: LedgerColumn[] = [{ key: 'time', header: 'Time' }, { key: 'ref', header: 'Reference', type: 'id' }, { key: 'party', header: 'Client', secondaryKey: 'account', list: 'title' }, { key: 'kind', header: 'Type' }, { key: 'status', header: 'Status', type: 'status' }, { key: 'amount', header: 'Cash', type: 'money' }];
   const tx: [time: string, ref: string, party: string, account: string, kind: string, status: StatusChipProps, amount: number, state?: LedgerRow['state'], stateReason?: string][] = [
     ['15:38', 'TXN-2610071533', 'Joseph Kariuki', 'SA-0042-140221', 'Cash deposit', st('success', 'Posted'), 7500],
     ['15:21', 'TXN-2610071519', 'Otieno Hardware Ltd', 'CA-0042-120914', 'Cash withdrawal', st('success', 'Posted'), -45000],

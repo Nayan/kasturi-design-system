@@ -7,7 +7,7 @@
 
 **A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer that Mifos X screens are built from. It is not the app itself, and other Mifos apps can use it. Open source under MPL-2.0.
 
-**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 11 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
+**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
 
 [![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://nayan.github.io/kasturi-design-system/)
 
@@ -30,7 +30,7 @@ A team that builds on a general design system has to settle each of these itself
 | **Does the table foot?** | `LedgerTable` puts totals in a band above the rows, never in a footer that scrolls out of sight. Reversed rows are struck through and read out as reversed. A row that cannot be selected says why. It works from the keyboard and has a print mode. |
 | **What stops a wrong amount?** | `MoneyInput` reads the amount back in words, so a slipped zero is seen before posting. Over a limit, the error states the limit and by how much. Buttons name the outcome and the amount. The confirm step restates amount, payee and date. A disabled action says why. |
 | **Who did this, and was it a person?** | `AuditTrailRow` records actor, role, branch, each value before and after, the reason and the event. An agent is marked as an agent. `AgentStatus` shows what an agent is doing as a word and a shape, and when it needs a person. |
-| **What does a banking screen look like?** | The modules are built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Eleven complete screens put them together, from a loan account to a statement. |
+| **What does a banking screen look like?** | The modules are built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Twenty-two complete screens put them together: eleven for staff, from a loan account to a statement, seven for a client on a phone and four for a field officer. |
 
 ### Who it is for
 
@@ -40,7 +40,7 @@ A team that builds on a general design system has to settle each of these itself
 - **Products deployed in more than one country.** A new currency, script or direction is a tenant setting, not a redesign.
 - **Teams that build with coding agents.** Every component ships a short usage note written for an agent to read, and `SKILL.md` is the entry point.
 
-Kasturi is for the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. It is not a consumer mobile-banking kit, and it is not a marketing-site theme.
+Kasturi began on the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. The same parts now reach the phone: `PhoneShell`, a touch density, seven self-service screens and four for a field officer's round, for a phone browser or an installed web app. The staff screens adapt too: on a phone `AppShell` puts its navigation behind a menu button and every `LedgerTable` stacks its rows. It is not a native app kit (the Mifos mobile apps are Kotlin), and it is not a marketing-site theme.
 
 ### Built on Astryx, not beside it
 
@@ -56,9 +56,9 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 
 | | |
 |---|---|
-| **18 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `AppShell` · `Section` · `Button` · `TenantProvider` |
+| **20 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `Footing` · `AppShell` · `PhoneShell` · `Section` · `Button` · `TenantProvider` |
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
-| **11 screens** | Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account |
+| **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
 | **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
 | **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
 | **Formatters** | `kasturi-design-system/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
@@ -103,11 +103,11 @@ import { formatMoney } from 'kasturi-design-system/format';   // no React; safe 
 - Keep the six stylesheets in that order. Put `data-astryx-theme="kasturi"` on `<html>` so the page background takes the theme too.
 - Astryx parts (Dialog, Selector, Table …) come straight from `@astryxdesign/core`, which arrives with Kasturi at the version Kasturi was checked against. Do not install another version beside it: `npm ls @astryxdesign/core` must show one.
 - Your bundler has to follow CSS `@import`s into `node_modules` and copy font files. Vite, webpack and esbuild all do.
-- Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root.
+- Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root. Touch, for a phone: `PhoneShell` sets `data-density="touch"` itself, and so does `AppShell` when it is narrower than 640px.
 
 **Entry points:** `kasturi-design-system` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
 
-To start from a finished screen, copy one of the eleven in `templates/`: each is one `.tsx` file on `AppShell`.
+To start from a finished screen, copy one of the twenty-two in `templates/`: each is one `.tsx` file, on `AppShell` for staff or on `PhoneShell` for a phone.
 
 ## Run this repository
 
@@ -143,7 +143,7 @@ The canon. Agents and contributors read this before building a screen.
 - **Right panel (320px), only when there is something to say.** Agent first, then context (the `panel` prop). An idle agent is never a panel; it shows only as the status-bar chip. Docked at ≥1240px, an overlay below. Omit `agent` and panel children and it does not exist. `]` toggles; the status bar carries the agent state.
 - **Status bar (28px).** Institution · branch, business date and day state, shortcuts, environment (non-production tinted), core version, last sync, agent toggle.
 - **Square outer layout.** Shell regions and page sections (`Section`) have radius 0 and hairline borders. Only controls, chips and the browser window are rounded. KPI strips are one `Section` with tiles divided by 1px gaps, not floating cards.
-- **Templates link to each other** through `links` (nav id → href), so the eleven templates click through as one prototype. A bar above each page sets theme, density and tenant locale (en-KE, fr-SN, ar-AE, es-MX, en-IN), plus that template's own states. The choices sit in the address, so they follow you from page to page. `?frame=none` drops the browser chrome and `?panel=closed` shuts the right panel.
+- **Templates link to each other** through `links` (nav id → href), so the eleven staff templates click through as one prototype. The eleven phone templates do the same through their tab bars and buttons (seven for a client, four for a field officer), and a flow (transfer, apply, repay, close early, collection sheet, field repayment) has a `step` option: enter, review, done. A bar above each page sets theme, density and tenant locale (en-KE, fr-SN, ar-AE, es-MX, en-IN), plus that template's own states. The choices sit in the address, so they follow you from page to page. `?frame=none` drops the browser chrome and `?panel=closed` shuts the right panel.
 
 ## Global by construction
 
@@ -189,7 +189,7 @@ If Astryx already has it, Kasturi uses it. If Astryx leaves it open, Kasturi dec
 - `--kasturi-color-agent-muted`: the single agent surface. Astryx names agent states but leaves their visuals open.
 - `--kasturi-color-cite-underline`: dotted provenance underline.
 - `--kasturi-text-figure|kpi|id|overline-*`: figure type roles.
-- `--kasturi-row-height`, `--kasturi-control-size`, `--kasturi-cell-padding-*`, `--kasturi-chip-height`, `--kasturi-band-padding`: two density sets (Comfortable, Dense under `[data-density="dense"]`), mapped to Astryx density `balanced` / `compact`.
+- `--kasturi-row-height`, `--kasturi-control-size`, `--kasturi-cell-padding-*`, `--kasturi-chip-height`, `--kasturi-band-padding`: three density sets (Comfortable, Dense under `[data-density="dense"]`, Touch under `[data-density="touch"]`). Comfortable and Dense map to Astryx density `balanced` / `compact`. Touch also re-values Astryx's control sizes (44px) and type scale (16px body) inside its scope.
 - `--kasturi-z-*`: the Astryx elevation order as numbers.
 - `--text-heading-6-size` pinned to 12px, because body text is never under 12px. Display roles set to 500 (no light weights).
 
@@ -251,7 +251,7 @@ All of this is implemented once in `src/format/` (`formatMoney`, `formatDate`, `
 
 - **Colour.** Cool neutrals tinted toward indigo; nothing is pure black or white. One accent (deep indigo), only for the primary action, active nav/tab/selection, links and focus. Status, direction and ageing are separate families (above). High contrast, measured.
 - **Type.** IBM Plex Sans for all UI and figures; IBM Plex Mono only for identifiers and code, never for words and never under 12px. Weights: 400 body · 500 labels, data and money · 600 headings · 700 strong. No display face, no italics, no light weights. Money is set one weight heavier than the text around it.
-- **Spacing.** Astryx 4px grid; tiers grow with grouping (label → input 4, field → field 12, group → group 24, section → section 40). Two densities: Comfortable (rows 44, controls 32) and Dense (rows 36, controls 28). One density per screen.
+- **Spacing.** Astryx 4px grid; tiers grow with grouping (label → input 4, field → field 12, group → group 24, section → section 40). Three densities: Comfortable (rows 44, controls 32), Dense (rows 36, controls 28) and Touch for phones (rows 56, controls 44, body text 16px). One density per screen.
 - **Backgrounds.** Flat. Body sits one step darker than surfaces (≥ 1.15:1), so layers read without shadows. No images, gradients, textures, patterns or illustrations on working surfaces.
 - **Cards.** Surface fill, 1px hairline, `--radius-container` (12px), no shadow at rest. Card is for widgets and settings groups only; tables and lists run edge-to-edge with dividers.
 - **Borders.** Hairline `--color-border` for dividers (≥ 1.4:1); emphasized `--color-border-emphasized` for inputs, checkboxes and anything interactive (≥ 3:1).
@@ -267,7 +267,7 @@ All of this is implemented once in `src/format/` (`formatMoney`, `formatDate`, `
 ## Iconography
 
 - **Set:** Lucide (ISC), the library Astryx's themes register through their icon registry. 24px grid, 2px stroke, round caps and joins, outline only. Rendered at 12–16px in the UI.
-- **Files:** `src/icons.ts`, the Kasturi theme's icon map: 59 Lucide glyphs under Astryx's 30 built-in names and 29 `kasturi:` additions. Astryx's `Icon` renders them.
+- **Files:** `src/icons.ts`, the Kasturi theme's icon map: 60 Lucide glyphs under Astryx's 30 built-in names and 30 `kasturi:` additions. Astryx's `Icon` renders them.
 - **Use:** icons sit beside a text label. They never carry status alone: status pairs a token with an icon or a word. Row states use one glyph each: flag (flagged), undo-2 (reversed), clock (overdue).
 - **No** emoji, no icon fonts, no PNG icons, no illustrations. Unicode is used for typographic signs only: U+2212 minus, U+2014 em dash for null, the middle dot `·` as a separator, and currency symbols.
 - To add a glyph, import it from `lucide-react` in `src/icons.ts` under a `kasturi:` name. Do not draw icons.
@@ -289,7 +289,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 **Status and tables**
 - `StatusChip` — status, money-direction and ageing families. Kasturi markup: the recipe and the ageing shapes are fixed above. → `components/status-chip/`
 - `AgeingIndicator` — DPD distribution bar + legend, or inline DPD; shape carries the bucket. Kasturi markup. → `components/ageing-indicator/`
-- `LedgerTable` — Table with money, number and rate columns (all end-aligned, tenant-formatted), totals band above, sticky opaque header, selection column, row states, keyboard j/k/space/enter, Comfortable and Dense, print mode. Astryx Table parts, CheckboxInput, EmptyState, Skeleton, IconButton. → `components/ledger-table/`
+- `LedgerTable` — Table with money, number and rate columns (all end-aligned, tenant-formatted), totals band above, sticky opaque header, selection column, row states, keyboard j/k/space/enter, Comfortable and Dense, print mode. On a phone it stacks each row by itself (narrower than 640px; `layout="list"` or `"table"` forces one): the text column leads, the amount ends the row, and under them run the status chips and the details. A column takes `list: 'title' | 'amount' | 'hidden'`, or `table: 'hidden'` to appear in the stacked row only. Astryx Table parts, CheckboxInput, EmptyState, Skeleton, IconButton. → `components/ledger-table/`
 - `AuditTrailRow` — immutable event: when, who (person / system / agent), what, before → after, reason. Kasturi markup. → `components/audit-trail-row/`
 - `AgentStatus` — agent-state guideline as a component: idle · working · needs input · done · paused, with progress, confidence (a word plus its basis) and source IDs. Third person, on the one agent surface. Astryx Spinner, Link, ProgressBar. → `components/agent-status/`
 
@@ -300,7 +300,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 - `PostingRun` — interest / charge posting run: counts, amounts, stages, exceptions. Astryx Stepper, ProgressBar. → `components/posting-run/`
 
 **Shell and building blocks**
-- `AppShell` — rail, portal sidebar, in-page header, optional agent/context panel, status bar; props `actions` and `panel`; `tenant` scopes locale for everything inside. Astryx AppShell, SideNav, Layout, Breadcrumbs, TabList. → `components/app-shell/`
+- `AppShell` — rail, portal sidebar, in-page header, optional agent/context panel, status bar; props `actions` and `panel`; `tenant` scopes locale for everything inside. On a phone (the shell narrower than 640px) the rail and sidebar move into a drawer behind a menu button, the panel covers the page and the density is touch. Astryx AppShell, SideNav, Layout, Breadcrumbs, TabList. → `components/app-shell/`
 - `Section` — square content region with header (title, count, as-of, actions); `padding={0}` for edge-to-edge tables and KPI strips. Astryx Section. → `components/section/`
 - `Button` — outcome-verb button: primary, secondary, ghost, destructive (outlined); busy keeps its words; disabled is a neutral recipe and the reason is printed beside it. Astryx Button. → `components/button/`
 - `TenantProvider` — scopes currency, locale, time zone, digits and direction; with `KasturiTenant` (page-level setter), `KasturiFormat` (formatters) and `KasturiWords` (component words). → `components/tenant/`
@@ -317,7 +317,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 **Known gaps**
 - **Identifier display.** The grammar requires mono, no wrap and one-click copy, but neither Astryx nor Kasturi has an identifier primitive. LedgerTable renders identifiers through an internal helper. It needs a ruling: a Kasturi `Identifier` component, or a pattern on Astryx Text + IconButton.
 - **Component labels are English only.** `KasturiWords` translates the words inside a figure. The longer labels in AccountBalance, DepositTerm, TillSummary, PostingRun, LedgerTable, AgentStatus and AppShell are not yet in it, so a non-English deployment cannot translate them without a change here.
-- **Template prose is written for Kenya.** Amounts on the 11 screens go through `Money`, so they follow the tenant. Dates and times inside specimen sentences ("08:04 EAT", "paid 07 Oct 2026") are plain text and stay as written. A real screen passes them through `formatDate` and `formatDateTime`.
+- **Template prose is written for Kenya.** Amounts on the 22 screens go through `Money`, so they follow the tenant. Dates and times inside specimen sentences ("08:04 EAT", "paid 07 Oct 2026") are plain text and stay as written. A real screen passes them through `formatDate` and `formatDateTime`.
 - **Rail controls without handlers.** AppShell draws search, notifications, the branch switcher and sign-out, but takes no handler for them yet. They are placeholders until it does.
 - **Out of scope by ruling:** approval workflow and agent-proposal components (staged actions, approval lanes, journal diffs, reversibility-classed buttons). Templates show maker-checker steps built from existing parts; no approval primitive ships.
 
@@ -358,10 +358,10 @@ The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್�
 ## Repository map
 
 - `src/theme.ts` — the Kasturi theme (Astryx `defineTheme`). `src/icons.ts` — the icon map. `src/kasturi.css` — what a theme file cannot hold: density, per-script leading, right-to-left flips, print.
-- `src/components/` — the 18 components, TypeScript on Astryx, and `src/components.css`. `src/format/` — formatters and tenant settings, no React. `src/fonts.css` — IBM Plex from the Fontsource packages.
+- `src/components/` — the 20 components, TypeScript on Astryx, and `src/components.css`. `src/format/` — formatters and tenant settings, no React. `src/fonts.css` — IBM Plex from the Fontsource packages.
 - `dist/` — built output. `theme.css` and `kasturi.js` (the theme) are committed; `lib/` (components) and `preview/` are built on install or on demand.
 - `components/` — one folder per component (`money/`, `ledger-table/` …) with its `.prompt.md` usage note and its preview card.
-- `templates/` — eleven page templates on AppShell, one folder each (`<Name>.tsx` + `index.html`); `shared.tsx` holds the specimen institution, the links between pages and the options bar. Portal workspace is the base to copy. Start at `templates/index.html`.
+- `templates/` — twenty-two page templates, one folder each (`<Name>.tsx` + `index.html`): eleven on AppShell for staff, eleven on PhoneShell: seven for a client's phone (`self-service-*`) and four for a field officer's (`field-*`). `shared.tsx` holds the specimen institution, the links between pages and the options bar; `self-service.tsx` holds the specimen client, her accounts and her loan; `field.tsx` holds the officer's day, one meeting's collection sheet and one client in arrears. Portal workspace is the base to copy. Start at `templates/index.html`.
 - `guidelines/` — foundation and grammar cards (Colors, Type, Spacing, Figure grammar, Brand), `specimen.js`, `card.css`.
 - `brand/` — the Kasturi mark, icon and favicon.
 - `site/` — the showcase site (`npm run build:site` writes `_site/`, which GitHub Pages serves). `preview.css` — the one stylesheet every card and template loads. `SKILL.md` — agent-skill entry.

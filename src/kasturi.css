@@ -47,3 +47,35 @@ body{margin:0;background:var(--color-background-body);color:var(--color-text-pri
   --kasturi-chip-height:calc(var(--size-element-sm) - 8px);
   --kasturi-band-padding:var(--spacing-3);
 }
+
+/* Touch — phone surfaces. PhoneShell sets it. Every control is at least 44px, the size a finger needs, and body text is 16px:
+ * iOS zooms the page when a focused field is smaller. Astryx's own size and type tokens are re-valued inside this scope only. */
+[data-density="touch"]{
+  --size-element-sm:36px;
+  --size-element-md:44px;
+  --size-element-lg:48px;
+  --font-size-sm:0.875rem;
+  --font-size-base:1rem;
+  --font-size-lg:1.125rem;
+  /* Astryx resolves its text roles on :root, so each role is pointed at the re-valued scale again here. */
+  --text-body-size:var(--font-size-base);
+  --text-label-size:var(--font-size-base);
+  --text-code-size:var(--font-size-base);
+  --text-heading-4-size:var(--font-size-base);
+  --text-supporting-size:var(--font-size-sm);
+  --text-heading-5-size:var(--font-size-sm);
+  --text-heading-6-size:var(--font-size-sm);
+  --text-large-size:var(--font-size-lg);
+  --text-heading-3-size:var(--font-size-lg);
+  --kasturi-row-height:56px;
+  --kasturi-control-size:var(--size-element-md);
+  --kasturi-cell-padding-inline:var(--spacing-4);
+  --kasturi-cell-padding-block:var(--spacing-3);
+  --kasturi-chip-height:24px;
+  --kasturi-band-padding:var(--spacing-4);
+  --kasturi-text-figure-size:1rem;
+  --kasturi-text-id-size:0.875rem;
+  --kasturi-text-overline-size:0.75rem;
+  font-size:var(--text-body-size);
+  line-height:var(--text-body-leading);
+}

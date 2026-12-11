@@ -34,12 +34,16 @@ const cards = cardPaths.map((path) => {
   const [width, height] = attr(head, 'viewport').split('x').map(Number);
   return { path, group: attr(head, 'group'), name: attr(head, 'name'), subtitle: attr(head, 'subtitle'), width, height };
 });
-// Shown in this order: the shell, then a client, deposits, lending, the till, accounting.
-const TEMPLATE_ORDER = ['portal-workspace', 'customer-360', 'savings-account', 'term-deposit', 'interest-posting', 'loan-account', 'disbursal-entry', 'collections-worklist', 'portfolio-dashboard', 'teller-till', 'statement-of-account'];
+// Shown in this order: the shell, then a client, deposits, lending, the till, accounting. Then the phone: self-service, and a field officer's round.
+const TEMPLATE_ORDER = ['portal-workspace', 'customer-360', 'savings-account', 'term-deposit', 'interest-posting', 'loan-account', 'disbursal-entry', 'collections-worklist', 'portfolio-dashboard', 'teller-till', 'statement-of-account',
+  'self-service-home', 'self-service-account', 'self-service-transfer', 'self-service-loan', 'self-service-loan-apply', 'self-service-loan-repay', 'self-service-foreclosure',
+  'field-today', 'field-collection-sheet', 'field-client-visit', 'field-repayment'];
 const templateDirs = readdirSync(at('templates'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const templates = [...TEMPLATE_ORDER.filter((d) => templateDirs.includes(d)), ...templateDirs.filter((d) => !TEMPLATE_ORDER.includes(d))].map((dir) => {
   const path = `templates/${dir}/index.html`, head = firstLine(path);
-  return { path, name: attr(head, 'name'), description: attr(head, 'description') };
+  // A phone screen names its viewport; a flow names its steps. A staff screen has neither and is laid out at 1440×900.
+  const [width, height] = (attr(head, 'viewport') || '1440x900').split('x').map(Number);
+  return { path, name: attr(head, 'name'), description: attr(head, 'description'), width, height, steps: (attr(head, 'steps') || '').split(' ').filter(Boolean) };
 });
 
 /** `import source from './X.tsx?raw'` gives the file's text, so a pattern's shown code is the code that runs. */

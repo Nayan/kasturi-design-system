@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="460x920" name="PhoneShell" subtitle="The shell for a phone: top bar, page, one primary action in reach of the thumb, tab bar. Sets the touch density (controls 44px, text 16px). Astryx AppShell and TopNav, with Kasturi's footer and tab bar" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PhoneShell · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<style>html,body,#root{height:100%}body{margin:0;padding:0}</style>
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, PhoneFrame, PhoneShell, Section, AccountBalance, Button, Icon, IconButton, Money } = Kasturi;
+const TABS = [
+  { id: 'home', label: 'Home', icon: 'kasturi:house' }, { id: 'accounts', label: 'Accounts', icon: 'kasturi:wallet' },
+  { id: 'transfer', label: 'Transfer', icon: 'kasturi:arrow-left-right' }, { id: 'loans', label: 'Loans', icon: 'kasturi:hand-coins', count: 1 },
+];
+function App() {
+  const [tab, setTab] = React.useState('accounts');
+  return (<PhoneFrame>
+    <PhoneShell tenant={{ locale: 'en-KE', currency: 'KES', timeZone: 'Africa/Nairobi' }} institution={{ name: 'Tamarind Community Bank', mark: 'TC' }}
+      title="Jamii Savings" subtitle="SA-0042-118736" back={{ label: 'Back to home', onClick: () => {} }}
+      actions={<IconButton variant="ghost" label="Statement" icon={<Icon icon="kasturi:receipt" />} />}
+      tabs={TABS} tab={tab} onTabChange={setTab}
+      footer={<Button label="Transfer from this account" variant="primary" icon={<Icon icon="kasturi:arrow-left-right" />} />}>
+      <Section title="Balance" description="What you can spend now, and why">
+        <AccountBalance ledger={84250.4} uncleared={2500} holds={[{ label: 'Loan guarantee', amount: 5000, ref: 'LN-0042-131002' }]} minimumBalance={500} asOf="2026-10-07T15:42:00Z" />
+      </Section>
+      <Section title="Due today"><span>School fees loan, instalment 9 of 24 · <Money amount={4896.31} /></span></Section>
+    </PhoneShell>
+  </PhoneFrame>);
+}
+mount(<App />);
+</script></body></html>

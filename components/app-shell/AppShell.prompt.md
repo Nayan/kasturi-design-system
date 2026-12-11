@@ -16,4 +16,5 @@ import { AppShell } from 'kasturi-design-system';
 - Tabs only when each tab shows content the first view does not; pass `tab` and `onTabChange`, or omit `tabs`.
 - The panel exists only when there is something to say: an agent that is working, needs input or has changes, or the `panel` prop. `panelState` is auto / open / closed. An idle agent shows only in the status bar.
 - `tenant` scopes currency, locale and zone for every figure inside. Shortcuts: Alt+1–7 portals, `[` sidebar, `]` panel.
-- Built on Astryx AppShell, SideNav, Layout, Breadcrumbs and TabList. The rail and the status bar are Kasturi's.
+- On a phone the same screen needs no second build. When the shell is narrower than 640px the rail and the sidebar move into a drawer behind a menu button in a slim top bar, the title sits above its actions, the panel covers the page, the density is touch, and the status bar keeps the business date (and the environment, when it is not production). Check every staff screen at 390px wide, and let a row of action buttons wrap. `defaultIsPhone` is a hint for a server that knows the request came from a phone.
+- Built on Astryx AppShell, SideNav, Layout, Breadcrumbs, TabList and Drawer. The rail and the status bar are Kasturi's.
