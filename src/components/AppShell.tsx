@@ -14,6 +14,7 @@ import { Layout, LayoutContent, LayoutPanel } from '@astryxdesign/core/Layout';
 import { Breadcrumbs, BreadcrumbItem } from '@astryxdesign/core/Breadcrumbs';
 import { TabList, Tab } from '@astryxdesign/core/TabList';
 import { DropdownMenuItem } from '@astryxdesign/core/DropdownMenu';
+import { Drawer } from '@astryxdesign/core/Drawer';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
 import { Icon } from '@astryxdesign/core/Icon';
@@ -30,6 +31,7 @@ import type { AgentStatusProps } from './AgentStatus.tsx';
 import { StatusChip } from './StatusChip.tsx';
 import type { StatusChipProps } from './StatusChip.tsx';
 import { TenantProvider, useTenant } from './TenantProvider.tsx';
+import { PHONE_WIDTH, useWidth } from './useWidth.ts';
 
 /* The one application shell every Kasturi screen sits in.
  *   rail (portals) · sidebar (the portal's navigation) · main (page header + content) · optional right panel (agent + context) · status bar
@@ -38,7 +40,11 @@ import { TenantProvider, useTenant } from './TenantProvider.tsx';
  * Built from Astryx parts: AppShell (page frame, skip link, main landmark), SideNav (sidebar and portal menu),
  * Layout (content and right panel), Breadcrumbs, TabList, IconButton, Avatar, Kbd.
  * Kasturi's own markup, with Astryx tokens: the portal rail, the identifier chip and the status bar. Astryx has no part for those.
- * Astryx's phone drawer is off (mobileNav breakpoint 'none'): the canon's shell keeps its regions at every width. */
+ *
+ * On a phone (the shell itself narrower than 640px) the regions are the same but two of them move: the rail and the sidebar sit in a
+ * drawer behind a menu button in a slim top bar, and the right panel covers the page. The density is touch, and the status bar
+ * keeps only the business date and the environment. The shell measures itself, so it also adapts inside a narrow frame on a desk.
+ * Astryx's own phone drawer is off (mobileNav breakpoint 'none'): it follows the window, and it would drop the portal rail. */
 
 export interface Portal {
   id: string;
@@ -98,6 +104,9 @@ export interface AppShellProps {
   panelState?: 'auto' | 'open' | 'closed';
   panelTitle?: string;
   sidebar?: 'auto' | 'expanded' | 'collapsed';
+  /** A hint for the server: render the phone layout first, when the request is known to come from a phone. In the browser the
+   * shell measures itself and this is not needed. */
+  defaultIsPhone?: boolean;
   theme?: 'light' | 'dark';
   density?: string;
   children?: ReactNode;
@@ -114,13 +123,13 @@ function Shell({
   institution = {}, user = {}, notifications = 0,
   crumbs = [], title, titleId, status, meta = [], tabs = [], tab, defaultTab = 0, onTabChange, actions,
   businessDate, dayState = 'Day open', environment = 'Production', version, syncedAt,
-  agent, panel, panelState = 'auto', panelTitle = 'Context', sidebar = 'auto', theme, density, children,
+  agent, panel, panelState = 'auto', panelTitle = 'Context', sidebar = 'auto', defaultIsPhone = false, theme, density, children,
 }: Omit<AppShellProps, 'tenant'>) {
   const tenant = useTenant({});
   const rootRef = useRef<HTMLDivElement>(null);
-  // The first render never reads the window: the server has none, and a different first render in the browser is a hydration mismatch.
-  // The ResizeObserver below sets the real width once mounted.
-  const [width, setWidth] = useState(1440);
+  const width = useWidth(rootRef, defaultIsPhone ? 390 : 1440);
+  const phone = width < PHONE_WIDTH;
+  const [menuOpen, setMenuOpen] = useState(false);
   const [portalId, setPortalId] = useState(portal);
   const [navId, setNavId] = useState(nav);
   // What the operator last chose with [ or the collapse button. It holds until the sidebar prop changes; then the prop decides again.
@@ -131,15 +140,12 @@ function Shell({
   const [tabInner, setTabInner] = useState(defaultTab);
   useEffect(() => setPortalId(portal), [portal]);
   useEffect(() => setNavId(nav), [nav]);
-  useEffect(() => {
-    const el = rootRef.current; if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width)); ro.observe(el); return () => ro.disconnect();
-  }, []);
 
   const agentState: AgentState = agent?.state || 'idle';
   const showAgent = Boolean(agent) && agentState !== 'idle';
   const hasPanel = showAgent || Boolean(panel);
-  const sideOpen = sideUser ?? (sidebar === 'auto' ? width >= 1024 : sidebar === 'expanded');
+  // On a phone the sidebar is always there, inside the menu drawer.
+  const sideOpen = phone || (sideUser ?? (sidebar === 'auto' ? width >= 1024 : sidebar === 'expanded'));
   const panelOpen = hasPanel && (panelUser ?? (panelState === 'open' ? true : panelState === 'closed' ? false : width >= 1240));
   const tabIndex = tab ?? tabInner;
   const setTab = (i: number) => { setTabInner(i); onTabChange?.(i); };
@@ -154,10 +160,10 @@ function Shell({
       if (typing(e.target) || e.metaKey || e.ctrlKey) return;
       if (e.altKey && /^Digit[1-9]$/.test(e.code) && portals[Number(e.code.slice(5)) - 1]) { e.preventDefault(); setPortalId(portals[Number(e.code.slice(5)) - 1].id); }
       else if (e.key === ']' && hasPanel) setPanelUser(!panelOpen);
-      else if (e.key === '[') setSideUser(!sideOpen);
+      else if (e.key === '[') { if (phone) setMenuOpen(!menuOpen); else setSideUser(!sideOpen); }
     };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
-  }, [portals, hasPanel, panelOpen, sideOpen]);
+  }, [portals, hasPanel, panelOpen, sideOpen, phone, menuOpen]);
 
   const bd = businessDate ? formatDate(businessDate, { tenant }) : null;
   const synced = syncedAt ? formatDateTime(syncedAt, { tenant }).replace(formatDate(syncedAt, { tenant }), '').trim() : null;
@@ -184,7 +190,7 @@ function Shell({
 
   const sideNav = sideOpen ? (
     <SideNav aria-label={`${P.label} navigation`}
-      header={<SideNavHeading heading={P.label} subheading={`Switch portal · Alt+${pIndex + 1}`} icon={<Icon icon={P.icon} />}
+      header={<SideNavHeading heading={P.label} subheading={phone ? 'Switch portal' : `Switch portal · Alt+${pIndex + 1}`} icon={<Icon icon={P.icon} />}
         menu={portals.map((p, i) => <DropdownMenuItem key={p.id} icon={p.icon} label={p.label} description={p.desc} endContent={<Kbd keys={`Alt+${i + 1}`} />} onClick={() => setPortalId(p.id)} />)} />}
       footer={
         <div className="kasturi-shell-who">
@@ -193,7 +199,9 @@ function Shell({
             <Avatar name={user.name || 'Account'} size={24} tooltip={false} />
             <span className="kasturi-shell-user-text"><Text weight="semibold" maxLines={1}>{user.name || 'Signed in'}</Text>{user.role ? <Text type="supporting" color="secondary" maxLines={2}>{user.role}</Text> : null}</span>
             <IconButton variant="ghost" size="sm" label="Sign out" tooltip="Sign out" icon={<Icon icon="kasturi:log-out" />} />
-            <IconButton variant="ghost" size="sm" label="Collapse sidebar ([)" tooltip="Collapse sidebar · [" icon={<Icon icon="chevronLeft" data-kasturi-flip="" />} onClick={() => setSideUser(false)} />
+            {phone
+              ? <IconButton variant="ghost" size="sm" label="Close menu" tooltip="Close menu" icon={<Icon icon="close" />} onClick={() => setMenuOpen(false)} />
+              : <IconButton variant="ghost" size="sm" label="Collapse sidebar ([)" tooltip="Collapse sidebar · [" icon={<Icon icon="chevronLeft" data-kasturi-flip="" />} onClick={() => setSideUser(false)} />}
           </div>
         </div>
       }>
@@ -201,7 +209,7 @@ function Shell({
         <SideNavSection key={group} title={group}>
           {items.map(([id, label]) => (
             <SideNavItem key={id} size="sm" label={label} href={links[id]} isSelected={P.id === portal && id === navId}
-              onClick={() => { setNavId(id); onNavigate?.(P.id, id); }}
+              onClick={() => { setNavId(id); setMenuOpen(false); onNavigate?.(P.id, id); }}
               endContent={counts[id] != null ? <Text type="supporting" color="secondary" weight="medium">{counts[id]}</Text> : undefined} />
           ))}
         </SideNavSection>
@@ -239,7 +247,7 @@ function Shell({
   );
 
   const panelEl = panelOpen ? (
-    <LayoutPanel label={panelTitle} role="complementary" width={320} hasDivider padding={0} data-kasturi-overlay={width < 1240 ? '' : undefined}>
+    <LayoutPanel label={panelTitle} role="complementary" width={320} hasDivider padding={0} data-kasturi-overlay={phone ? 'page' : width < 1240 ? '' : undefined}>
       <div className="kasturi-panel-header">
         <Text weight="semibold">{panelTitle}</Text>
         <IconButton variant="ghost" label="Close panel (])" tooltip="Close panel · ]" icon={<Icon icon="close" />} onClick={() => setPanelUser(false)} />
@@ -254,15 +262,15 @@ function Shell({
   const statusBar = (
     <footer className="kasturi-status-bar">
       <span className="kasturi-status-start">
-        <strong>{institution.name}{institution.branch ? ' · ' + institution.branch : ''}</strong>
-        {bd ? <span>Business date <b>{bd}</b> · {dayState}</span> : null}
-        <span className="kasturi-status-keys"><Kbd keys="Alt+1" /> to <Kbd keys={`Alt+${portals.length}`} /> portal · <Kbd keys="[" /> sidebar{hasPanel ? <> · <Kbd keys="]" /> panel</> : null}</span>
+        {phone ? null : <strong>{institution.name}{institution.branch ? ' · ' + institution.branch : ''}</strong>}
+        {bd ? <span>Business date <b>{bd}</b>{phone ? null : <> · {dayState}</>}</span> : null}
+        {phone ? null : <span className="kasturi-status-keys"><Kbd keys="Alt+1" /> to <Kbd keys={`Alt+${portals.length}`} /> portal · <Kbd keys="[" /> sidebar{hasPanel ? <> · <Kbd keys="]" /> panel</> : null}</span>}
       </span>
       <span className="kasturi-status-end">
-        <span className="kasturi-status-env" data-warn={envWarn ? '' : undefined}><i aria-hidden="true"></i>{environment}</span>
-        {version ? <span>{version}</span> : null}
-        {synced ? <span>Synced <b>{synced}</b></span> : null}
-        {agent && !showAgent ? <span className="kasturi-status-agent" data-state="idle"><i aria-hidden="true"></i>Agent · Idle</span> : null}
+        {phone && !envWarn ? null : <span className="kasturi-status-env" data-warn={envWarn ? '' : undefined}><i aria-hidden="true"></i>{environment}</span>}
+        {version && !phone ? <span>{version}</span> : null}
+        {synced && !phone ? <span>Synced <b>{synced}</b></span> : null}
+        {agent && !showAgent && !phone ? <span className="kasturi-status-agent" data-state="idle"><i aria-hidden="true"></i>Agent · Idle</span> : null}
         {hasPanel ? (
           <Button size="sm" variant="ghost" aria-pressed={panelOpen} tooltip={panelOpen ? 'Hide panel · ]' : 'Show panel · ]'} onClick={() => setPanelUser(!panelOpen)}
             label={showAgent ? `Agent · ${AGENT_WORD[agentState]}` : panelTitle}
@@ -272,10 +280,26 @@ function Shell({
     </footer>
   );
 
+  const navEl = <div className="kasturi-shell-nav">{rail}{sideNav}</div>;
+  // The slim top bar of a phone: the way into the menu, where you are, and what is waiting.
+  const topBar = (
+    <div className="kasturi-shell-bar">
+      <IconButton variant="ghost" label="Menu" aria-expanded={menuOpen} icon={<Icon icon="menu" />} onClick={() => setMenuOpen(true)} />
+      <span className="kasturi-rail-mark" role="img" aria-label={institution.name}>{institution.mark || initials(institution.name || 'K')}</span>
+      <span className="kasturi-shell-bar-where"><Text weight="semibold" maxLines={1}>{P.label}</Text>{institution.branch ? <Text type="supporting" color="secondary" maxLines={1}>{institution.branch}</Text> : null}</span>
+      <span className="kasturi-rail-item">
+        <IconButton variant="ghost" label={`Notifications, ${notifications} unread`} icon={<Icon icon="kasturi:bell" />} />
+        {notifications ? <span aria-hidden="true" className="kasturi-rail-count">{notifications}</span> : null}
+      </span>
+    </div>
+  );
+
   return (
-    <div ref={rootRef} className="kasturi-shell" data-theme={theme} data-density={density} data-kasturi-shell="">
-      <AstryxAppShell variant="section" mobileNav={{ breakpoint: 'none' }} sideNav={<div className="kasturi-shell-nav">{rail}{sideNav}</div>}>
-        <Layout content={<LayoutContent padding={6} className="kasturi-page">{pageHeader}<div className="kasturi-page-body">{children}</div></LayoutContent>} end={panelEl} />
+    <div ref={rootRef} className="kasturi-shell" data-theme={theme} data-density={phone ? 'touch' : density} data-phone={phone ? '' : undefined} data-kasturi-shell="">
+      {phone ? topBar : null}
+      {phone ? <Drawer isOpen={menuOpen} onOpenChange={setMenuOpen} side="start" width={312} padding={0} label="Menu" className="kasturi-shell-menu" data-theme={theme}>{navEl}</Drawer> : null}
+      <AstryxAppShell variant="section" mobileNav={{ breakpoint: 'none' }} sideNav={phone ? undefined : navEl}>
+        <Layout content={<LayoutContent padding={phone ? 4 : 6} className="kasturi-page">{pageHeader}<div className="kasturi-page-body">{children}</div></LayoutContent>} end={panelEl} />
       </AstryxAppShell>
       {statusBar}
     </div>

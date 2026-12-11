@@ -40,7 +40,7 @@ A team that builds on a general design system has to settle each of these itself
 - **Products deployed in more than one country.** A new currency, script or direction is a tenant setting, not a redesign.
 - **Teams that build with coding agents.** Every component ships a short usage note written for an agent to read, and `SKILL.md` is the entry point.
 
-Kasturi began on the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. The same parts now reach the phone: `PhoneShell`, a touch density, seven self-service screens and four for a field officer's round, for a phone browser or an installed web app. It is not a native app kit (the Mifos mobile apps are Kotlin), and it is not a marketing-site theme.
+Kasturi began on the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. The same parts now reach the phone: `PhoneShell`, a touch density, seven self-service screens and four for a field officer's round, for a phone browser or an installed web app. The staff screens adapt too: on a phone `AppShell` puts its navigation behind a menu button and every `LedgerTable` stacks its rows. It is not a native app kit (the Mifos mobile apps are Kotlin), and it is not a marketing-site theme.
 
 ### Built on Astryx, not beside it
 
@@ -103,7 +103,7 @@ import { formatMoney } from 'kasturi-design-system/format';   // no React; safe 
 - Keep the six stylesheets in that order. Put `data-astryx-theme="kasturi"` on `<html>` so the page background takes the theme too.
 - Astryx parts (Dialog, Selector, Table …) come straight from `@astryxdesign/core`, which arrives with Kasturi at the version Kasturi was checked against. Do not install another version beside it: `npm ls @astryxdesign/core` must show one.
 - Your bundler has to follow CSS `@import`s into `node_modules` and copy font files. Vite, webpack and esbuild all do.
-- Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root. Touch, for a phone: `PhoneShell` sets `data-density="touch"` itself.
+- Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root. Touch, for a phone: `PhoneShell` sets `data-density="touch"` itself, and so does `AppShell` when it is narrower than 640px.
 
 **Entry points:** `kasturi-design-system` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
 
@@ -289,7 +289,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 **Status and tables**
 - `StatusChip` — status, money-direction and ageing families. Kasturi markup: the recipe and the ageing shapes are fixed above. → `components/status-chip/`
 - `AgeingIndicator` — DPD distribution bar + legend, or inline DPD; shape carries the bucket. Kasturi markup. → `components/ageing-indicator/`
-- `LedgerTable` — Table with money, number and rate columns (all end-aligned, tenant-formatted), totals band above, sticky opaque header, selection column, row states, keyboard j/k/space/enter, Comfortable and Dense, print mode. `layout="list"` stacks each row for a phone: the text column leads, the amount ends the row, the rest is one line of details. Astryx Table parts, CheckboxInput, EmptyState, Skeleton, IconButton. → `components/ledger-table/`
+- `LedgerTable` — Table with money, number and rate columns (all end-aligned, tenant-formatted), totals band above, sticky opaque header, selection column, row states, keyboard j/k/space/enter, Comfortable and Dense, print mode. On a phone it stacks each row by itself (narrower than 640px; `layout="list"` or `"table"` forces one): the text column leads, the amount ends the row, and under them run the status chips and the details. A column takes `list: 'title' | 'amount' | 'hidden'`, or `table: 'hidden'` to appear in the stacked row only. Astryx Table parts, CheckboxInput, EmptyState, Skeleton, IconButton. → `components/ledger-table/`
 - `AuditTrailRow` — immutable event: when, who (person / system / agent), what, before → after, reason. Kasturi markup. → `components/audit-trail-row/`
 - `AgentStatus` — agent-state guideline as a component: idle · working · needs input · done · paused, with progress, confidence (a word plus its basis) and source IDs. Third person, on the one agent surface. Astryx Spinner, Link, ProgressBar. → `components/agent-status/`
 
@@ -300,7 +300,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 - `PostingRun` — interest / charge posting run: counts, amounts, stages, exceptions. Astryx Stepper, ProgressBar. → `components/posting-run/`
 
 **Shell and building blocks**
-- `AppShell` — rail, portal sidebar, in-page header, optional agent/context panel, status bar; props `actions` and `panel`; `tenant` scopes locale for everything inside. Astryx AppShell, SideNav, Layout, Breadcrumbs, TabList. → `components/app-shell/`
+- `AppShell` — rail, portal sidebar, in-page header, optional agent/context panel, status bar; props `actions` and `panel`; `tenant` scopes locale for everything inside. On a phone (the shell narrower than 640px) the rail and sidebar move into a drawer behind a menu button, the panel covers the page and the density is touch. Astryx AppShell, SideNav, Layout, Breadcrumbs, TabList. → `components/app-shell/`
 - `Section` — square content region with header (title, count, as-of, actions); `padding={0}` for edge-to-edge tables and KPI strips. Astryx Section. → `components/section/`
 - `Button` — outcome-verb button: primary, secondary, ghost, destructive (outlined); busy keeps its words; disabled is a neutral recipe and the reason is printed beside it. Astryx Button. → `components/button/`
 - `TenantProvider` — scopes currency, locale, time zone, digits and direction; with `KasturiTenant` (page-level setter), `KasturiFormat` (formatters) and `KasturiWords` (component words). → `components/tenant/`

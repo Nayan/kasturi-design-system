@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { CheckboxInput } from '@astryxdesign/core/CheckboxInput';
 import { EmptyState } from '@astryxdesign/core/EmptyState';
@@ -25,12 +25,13 @@ import { Money } from './Money.tsx';
 import { StatusChip } from './StatusChip.tsx';
 import type { StatusChipProps } from './StatusChip.tsx';
 import { useTenant } from './TenantProvider.tsx';
+import { PHONE_WIDTH, useWidth } from './useWidth.ts';
 
 /* The ledger: Astryx Table (composed from its row and cell parts) with Astryx CheckboxInput, EmptyState, Skeleton and IconButton.
  * Kasturi's part, all from the canon: money, number and rate columns end-aligned in the tenant's grammar; totals in a band above
  * the table, never a footer row; a sticky opaque header; a row-state column; j / k / space / enter; Comfortable and Dense; print mode.
- * layout="list" is the same ledger for a phone-width column: one stacked row per entry, nothing to scroll sideways, and a row's
- * state said in words, because a finger cannot hover. */
+ * The list layout is the same ledger for a phone-width column: one stacked row per entry, nothing to scroll sideways, and a row's
+ * state said in words, because a finger cannot hover. The ledger measures itself and stacks by itself when it is narrower than 640px. */
 
 export interface LedgerColumn {
   key: string;
@@ -52,6 +53,8 @@ export interface LedgerColumn {
   /** layout="list": which part of the stacked row this column is. Left out: the first text column is the title, the first money
    * column the amount, and the others are details under the title. */
   list?: 'title' | 'amount' | 'hidden';
+  /** hidden: the column exists only in the stacked row. A statement has Debit and Credit columns on a desk and one signed amount on a phone. */
+  table?: 'hidden';
 }
 
 export interface LedgerRow {
@@ -79,8 +82,9 @@ export interface LedgerTableProps {
   timeZone?: string;
   /** Leave out to follow the page's density. */
   density?: 'comfortable' | 'dense';
-  /** table (default) · list: one stacked row per entry, for a phone-width column. */
-  layout?: 'table' | 'list';
+  /** auto (default): a table, and a list when the ledger itself is narrower than 640px · table · list: one stacked row per entry.
+   * Print mode is always a table. */
+  layout?: 'auto' | 'table' | 'list';
   /** The band above the table. Totals must foot; if rounding breaks the sum, say so in roundingLine. */
   totals?: LedgerTotal[];
   totalsNote?: ReactNode;
@@ -118,7 +122,8 @@ const STATE = {
 } as const;
 const dash = <span className="kasturi-meta">—</span>;
 
-/** How the columns fall into a stacked row: the title, the lead amount, the status chips, and the rest as details. */
+/** How the columns fall into a stacked row: the title and the lead amount on the first line; under them, the full width of the row,
+ * the status chips and then the rest as details. */
 function listRoles(columns: LedgerColumn[]) {
   const shown = columns.filter((c) => c.list !== 'hidden');
   const title = shown.find((c) => c.list === 'title') ?? shown.find((c) => (c.type ?? 'text') === 'text') ?? shown[0];
@@ -144,10 +149,13 @@ function Identifier({ value }: { value: string }) {
 
 export function LedgerTable({
   columns, rows, currency, locale, timeZone, density, totals, totalsNote, roundingLine, asOf,
-  layout = 'table', isSelectable = true, selectedIds, defaultSelectedIds = [], onSelectionChange, onOpenRow, isLoading = false, loadingRows = 5, error, empty,
+  layout = 'auto', isSelectable = true, selectedIds, defaultSelectedIds = [], onSelectionChange, onOpenRow, isLoading = false, loadingRows = 5, error, empty,
   isPrint = false, isStriped, caption, maxHeight, initialActiveIndex = -1, className, style,
 }: LedgerTableProps) {
   const tenant = useTenant({ currency, locale, timeZone });
+  const rootRef = useRef<HTMLDivElement>(null);
+  const width = useWidth(rootRef, 1024);
+  const isList = !isPrint && (layout === 'list' || (layout === 'auto' && width < PHONE_WIDTH));
   const [innerSel, setInnerSel] = useState(defaultSelectedIds);
   const sel = selectedIds ?? innerSel;
   const setSel = (next: string[]) => { if (!selectedIds) setInnerSel(next); onSelectionChange?.(next); };
@@ -157,7 +165,8 @@ export function LedgerTable({
   const allOn = selectableRows.length > 0 && selectableRows.every((r) => sel.includes(r.id));
   const someOn = !allOn && selectableRows.some((r) => sel.includes(r.id));
   const showSelect = isSelectable && !isPrint;
-  const colCount = columns.length + (showSelect ? 1 : 0) + 1;
+  const tableCols = columns.filter((c) => c.table !== 'hidden');
+  const colCount = tableCols.length + (showSelect ? 1 : 0) + 1;
   const toggle = (r: LedgerRow) => { if (!r.selectionDisabledReason) setSel(sel.includes(r.id) ? sel.filter((x) => x !== r.id) : [...sel, r.id]); };
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
@@ -219,11 +228,11 @@ export function LedgerTable({
       description={empty?.body ?? 'Widen the value-date range or clear the status filter.'} actions={message(empty)} />
   );
   const rootProps = {
-    className: className ? `kasturi-ledger ${className}` : 'kasturi-ledger', 'data-density': density, 'data-print': isPrint ? '' : undefined,
+    ref: rootRef, className: className ? `kasturi-ledger ${className}` : 'kasturi-ledger', 'data-density': density, 'data-print': isPrint ? '' : undefined,
     style: { ...(maxHeight && !isPrint ? { '--kasturi-ledger-max-height': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } as CSSProperties : null), ...style },
   };
 
-  if (layout === 'list') {
+  if (isList) {
     const roles = listRoles(columns);
     return (
       <div {...rootProps} data-layout="list">
@@ -250,8 +259,9 @@ export function LedgerTable({
                     <div className="kasturi-ledger-item-main">
                       {/* The title opens the row, and its hit area is the whole row. */}
                       {onOpenRow ? <button type="button" className="kasturi-ledger-item-open" onClick={() => onOpenRow(r)}>{renderCell(roles.title, r)}</button> : renderCell(roles.title, r)}
-                      {state || roles.details.length ? (
+                      {state || roles.details.length || roles.status.some((c) => r[c.key]) ? (
                         <div className="kasturi-ledger-item-details kasturi-meta">
+                          {roles.status.some((c) => r[c.key]) ? <span className="kasturi-ledger-item-chips">{roles.status.map((c) => (r[c.key] ? <StatusChip key={c.key} {...(r[c.key] as StatusChipProps)} /> : null))}</span> : null}
                           {state ? <span className="kasturi-ledger-item-state"><Icon icon={state.icon} color={state.color} size="xsm" />{r.stateReason ? `${state.label}: ${r.stateReason}` : state.label}</span> : null}
                           {roles.details.map((c) => (r[c.key] == null || r[c.key] === '' ? null : (
                             <span key={c.key}>{numeric(c) ? <>{c.header} </> : <VisuallyHidden>{c.header}: </VisuallyHidden>}{renderCell(c, r, true)}</span>
@@ -259,12 +269,7 @@ export function LedgerTable({
                         </div>
                       ) : null}
                     </div>
-                    {roles.amount || roles.status.length ? (
-                      <div className="kasturi-ledger-item-end">
-                        {roles.amount ? renderCell(roles.amount, r) : null}
-                        {roles.status.map((c) => (r[c.key] ? <StatusChip key={c.key} {...(r[c.key] as StatusChipProps)} /> : null))}
-                      </div>
-                    ) : null}
+                    {roles.amount ? <div className="kasturi-ledger-item-end">{renderCell(roles.amount, r)}</div> : null}
                   </li>
                 );
               })}
@@ -287,7 +292,7 @@ export function LedgerTable({
               </TableHeaderCell>
             ) : null}
             <TableHeaderCell data-type="state"><VisuallyHidden>Row state</VisuallyHidden></TableHeaderCell>
-            {columns.map((c) => <TableHeaderCell key={c.key} scope="col" {...cellProps(c)} style={{ width: c.width }}>{c.header}</TableHeaderCell>)}
+            {tableCols.map((c) => <TableHeaderCell key={c.key} scope="col" {...cellProps(c)} style={{ width: c.width }}>{c.header}</TableHeaderCell>)}
           </TableRow>
         </TableHeader>
         <TableBody tabIndex={rows.length ? 0 : -1} onKeyDown={onKeyDown} onFocus={() => { setFocused(true); if (active < 0) setActive(0); }} onBlur={() => setFocused(false)}
@@ -299,7 +304,7 @@ export function LedgerTable({
               <TableRow key={i} aria-hidden="true">
                 {showSelect ? <TableCell data-type="check"><Skeleton width={16} height={16} radius={1} /></TableCell> : null}
                 <TableCell data-type="state" />
-                {columns.map((c, j) => <TableCell key={c.key} {...cellProps(c)}><Skeleton width={c.type === 'money' ? '10ch' : c.type === 'status' ? 64 : `${[11, 18, 14, 9][(i + j) % 4]}ch`} height={12} radius={1} index={i} /></TableCell>)}
+                {tableCols.map((c, j) => <TableCell key={c.key} {...cellProps(c)}><Skeleton width={c.type === 'money' ? '10ch' : c.type === 'status' ? 64 : `${[11, 18, 14, 9][(i + j) % 4]}ch`} height={12} radius={1} index={i} /></TableCell>)}
               </TableRow>
             ))
           ) : rows.length === 0 ? (
@@ -319,7 +324,7 @@ export function LedgerTable({
                 <TableCell data-type="state">
                   {state ? <Tooltip content={stateText} hasHoverIndication={false}><span tabIndex={0} className="kasturi-ledger-state"><Icon icon={state.icon} color={state.color} size="sm" label={stateText} /></span></Tooltip> : null}
                 </TableCell>
-                {columns.map((c) => <TableCell key={c.key} {...cellProps(c)} style={c.maxWidth ? { maxWidth: c.maxWidth, overflow: 'hidden', textOverflow: 'ellipsis' } : undefined}>{renderCell(c, r)}</TableCell>)}
+                {tableCols.map((c) => <TableCell key={c.key} {...cellProps(c)} style={c.maxWidth ? { maxWidth: c.maxWidth, overflow: 'hidden', textOverflow: 'ellipsis' } : undefined}>{renderCell(c, r)}</TableCell>)}
               </TableRow>
             );
           })}

@@ -32,7 +32,7 @@ const phone = { maxWidth: 390, width: '100%' };
 export function Phone() {
   const { theme, locale } = useContext(SettingsContext);
   return (
-    <Page title="Phone" summary="The same parts in the hand: a shell with a tab bar, a touch density where every control is at least 44px, tables that stack into lists, and sums that still foot. For a client's self-service or a field officer's round, in a phone browser or an installed web app.">
+    <Page title="Phone" summary="The same parts in the hand: a shell with a tab bar, a touch density where every control is at least 44px, tables that stack into lists, and sums that still foot. For a client's self-service or a field officer's round, in a phone browser or an installed web app. Staff screens adapt by themselves.">
       <Block title="PhoneShell" from="kasturi" card="components/phone-shell/phone-shell.card.html"
         note={<>A top bar, the page, the screen's one primary action in reach of the thumb, and a tab bar of three to five destinations. Inside a flow the tab bar goes: a payment under way has one way forward and one way back. The frame is the Self-service home template, live; its tabs and buttons lead to the other six <PageLink to="screens">phone screens</PageLink>.</>}>
         <Frame src={`templates/self-service-home/index.html?theme=${theme}&locale=${locale}&frame=none`} title="Self-service home" width={390} height={844} />
@@ -45,12 +45,16 @@ export function Phone() {
         </Demo>
       </Block>
       <Block title="LedgerTable as a list" from="kasturi" names="LedgerTable" card="components/ledger-table/ledger-table.card.html"
-        note={<>A table with six columns does not fit a phone, and scrolling it sideways hides the amount. <code>layout="list"</code> stacks each row instead: the first text column leads, the money column ends the row, status chips sit under the amount and the rest is one line of details. A column says <code>list: 'title'</code>, <code>'amount'</code> or <code>'hidden'</code> when those defaults do not fit. Totals, row states, loading, empty and error are the table's own.</>}>
+        note={<>A table with six columns does not fit a phone, and scrolling it sideways hides the amount. The ledger stacks each row instead, by itself, when it is narrower than 640px (<code>layout="list"</code> or <code>"table"</code> forces one): the first text column leads and the money column ends the row; under them, the full width of the row, come the status chips and the other columns as details. A column says <code>list: 'title'</code>, <code>'amount'</code> or <code>'hidden'</code> when those defaults do not fit, and <code>table: 'hidden'</code> to appear in the stacked row only. Totals, row states, loading, empty and error are the table's own.</>}>
         <Demo layout="fill" isFlush>
           <div data-density="touch" style={phone}>
             <LedgerTable layout="list" caption="Transactions" columns={COLUMNS} rows={ROWS} isSelectable={false} totals={[{ label: 'Money in', amount: 20950 }, { label: 'Money out', amount: 0 }]} totalsNote="Posted only · excludes 1 reversed" />
           </div>
         </Demo>
+      </Block>
+      <Block title="Staff screens on a phone" from="kasturi" names="AppShell" card="components/app-shell/app-shell.card.html"
+        note={<>A staff screen is built once. <code>AppShell</code> measures itself, and narrower than 640px it lays itself out for a phone: the rail and the sidebar move into a drawer behind a menu button, the title sits above its actions, the right panel covers the page, the density is touch and the status bar keeps the business date. The frame is the Loan account template, the same file the desk uses; all eleven <PageLink to="screens">staff screens</PageLink> do this.</>}>
+        <Frame src={`templates/loan-account/index.html?theme=${theme}&locale=${locale}&frame=none`} title="Loan account on a phone" width={390} height={844} />
       </Block>
       <Block title="Footing" from="kasturi" names="Footing, FootingRow" card="components/footing/footing.card.html"
         note="A figure shown as the sum of its parts, each with its operator, the total last. A client who is about to pay sees what the amount is made of: a transfer and its fee, a loan and its interest, a payoff quote. AccountBalance and TillSummary are built on it. The app adds nothing up: core banking returns the parts and the total.">
