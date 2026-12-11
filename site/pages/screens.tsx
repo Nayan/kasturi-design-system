@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-/* Screens: the 18 templates, each a full page built from the parts on the other pages. Eleven for a desk, seven for a phone. */
+/* Screens: the 22 templates, each a full page built from the parts on the other pages. Eleven for a desk, eleven for a phone. */
 import { Heading } from '@astryxdesign/core/Heading';
 import { Link } from '@astryxdesign/core/Link';
 import { Text } from '@astryxdesign/core/Text';
@@ -19,7 +19,7 @@ export function Screens() {
   const { theme, density, locale } = useContext(SettingsContext);
   const query = `theme=${theme}&density=${density}&locale=${locale}`;
   return (
-    <Page title="Screens" summary="Eighteen complete banking screens, built only from the parts in this system: eleven for staff at a desk, then seven for a client on a phone. Each is one file to copy and change. They follow the theme and tenant picked in the top bar; the desk screens follow the density too.">
+    <Page title="Screens" summary="Twenty-two complete banking screens, built only from the parts in this system: eleven for staff at a desk, then eleven on a phone, seven for a client and four for a field officer. Each is one file to copy and change. They follow the theme and tenant picked in the top bar; the desk screens follow the density too.">
       {__TEMPLATES__.map((t) => {
         const [area, rest] = t.description.includes(' › ') ? t.description.split(' › ') : ['', t.description];
         const src = t.path.replace(/index\.html$/, `index.html?${query}`);

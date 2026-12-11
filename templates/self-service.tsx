@@ -6,7 +6,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-/* What the seven self-service screens share: the specimen client, her accounts and her loan, the tab bar, the links between the
+/* What the seven self-service screens share (the field officer's screens borrow the small parts): the specimen client, her accounts and her loan, the tab bar, the links between the
  * screens, and two small parts every flow ends with (Facts, Receipt). Preview only, not part of the package.
  * A real app reads every figure here from core banking. The phone computes nothing but what the client types. */
 import type { ReactNode } from 'react';
@@ -67,11 +67,12 @@ export function loanToday(locale: string) {
 }
 
 const PAGES = { home: 'self-service-home', account: 'self-service-account', transfer: 'self-service-transfer', loan: 'self-service-loan', apply: 'self-service-loan-apply', repay: 'self-service-loan-repay', close: 'self-service-foreclosure' };
-/** The address of another self-service screen. It carries the preview options along, except the step of the flow being left. */
-export function go(page: keyof typeof PAGES): string {
+/** The address of another phone screen, by its folder. It carries the preview options along, except the step of the flow being left. */
+export function linkTo(folder: string): string {
   const query = new URLSearchParams(typeof location === 'undefined' ? '' : location.search); query.delete('step');
-  return `../${PAGES[page]}/index.html${query.size ? `?${query}` : ''}`;
+  return `../${folder}/index.html${query.size ? `?${query}` : ''}`;
 }
+export const go = (page: keyof typeof PAGES) => linkTo(PAGES[page]);
 
 /** The shell's standing data for the specimen client. `tab` names the current tab; leave it out inside a flow, which has no tab bar. */
 export function phoneBase(props: TemplateProps, screen: Partial<PhoneShellProps> & { title: string }, tab?: 'home' | 'accounts' | 'transfer' | 'loans'): PhoneShellProps {
@@ -114,13 +115,18 @@ export function PayFrom({ value, onChange, after }: { value: string; onChange: (
 /** An identifier: monospaced, left to right in every script. */
 export const Id = ({ children }: { children: ReactNode }) => <span data-kasturi-id="" style={{ fontFamily: 'var(--kasturi-text-id-family)', fontSize: 'var(--kasturi-text-id-size)' }}>{children}</span>;
 
+/** An amount with the word for what it is, at the end of a row. */
+export const Figure = ({ amount, label }: { amount: number; label: string }) => (
+  <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}><Money amount={amount} /><span className="kasturi-meta">{label}</span></span>
+);
+
 /** Facts about one payment or request, label beside value: what a review step restates and what a receipt records. */
 export function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
   return <MetadataList label={{ position: 'start', width: '42%' }}>{rows.map(([label, value]) => <MetadataListItem key={label} label={label}>{value}</MetadataListItem>)}</MetadataList>;
 }
 
 /** The last step of a flow: what happened, the amount, and the reference to quote if something is wrong. */
-export function Receipt({ title, amount, note, rows }: { title: string; amount: number; note?: ReactNode; rows: [label: string, value: ReactNode][] }) {
+export function Receipt({ title, amount, note, rows, asOf = AS_OF }: { title: string; amount: number; note?: ReactNode; rows: [label: string, value: ReactNode][]; /** When it was recorded. */ asOf?: string }) {
   return (
     <Section>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--spacing-2)', paddingBlock: 'var(--spacing-3)', textAlign: 'center' }}>
@@ -128,7 +134,7 @@ export function Receipt({ title, amount, note, rows }: { title: string; amount: 
         <strong>{title}</strong>
         <Money amount={amount} variant="kpi" scale="none" />
         {note ? <span className="kasturi-meta">{note}</span> : null}
-        <AsOfChip asOf={AS_OF} />
+        <AsOfChip asOf={asOf} />
       </div>
       <Facts rows={rows} />
     </Section>

@@ -34,9 +34,10 @@ const cards = cardPaths.map((path) => {
   const [width, height] = attr(head, 'viewport').split('x').map(Number);
   return { path, group: attr(head, 'group'), name: attr(head, 'name'), subtitle: attr(head, 'subtitle'), width, height };
 });
-// Shown in this order: the shell, then a client, deposits, lending, the till, accounting. Then the phone: self-service.
+// Shown in this order: the shell, then a client, deposits, lending, the till, accounting. Then the phone: self-service, and a field officer's round.
 const TEMPLATE_ORDER = ['portal-workspace', 'customer-360', 'savings-account', 'term-deposit', 'interest-posting', 'loan-account', 'disbursal-entry', 'collections-worklist', 'portfolio-dashboard', 'teller-till', 'statement-of-account',
-  'self-service-home', 'self-service-account', 'self-service-transfer', 'self-service-loan', 'self-service-loan-apply', 'self-service-loan-repay', 'self-service-foreclosure'];
+  'self-service-home', 'self-service-account', 'self-service-transfer', 'self-service-loan', 'self-service-loan-apply', 'self-service-loan-repay', 'self-service-foreclosure',
+  'field-today', 'field-collection-sheet', 'field-client-visit', 'field-repayment'];
 const templateDirs = readdirSync(at('templates'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 const templates = [...TEMPLATE_ORDER.filter((d) => templateDirs.includes(d)), ...templateDirs.filter((d) => !TEMPLATE_ORDER.includes(d))].map((dir) => {
   const path = `templates/${dir}/index.html`, head = firstLine(path);

@@ -6,12 +6,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-/* The 18 template screens as two click-through prototypes: 11 for staff at a desk, 7 for a client on a phone. Each has its own page (templates/<name>/index.html) that calls
+/* The 22 template screens as three click-through prototypes: 11 for staff at a desk, 7 for a client on a phone, 4 for a field officer on a phone. Each has its own page (templates/<name>/index.html) that calls
  * Kasturi.mountTemplate('<name>'); the sidebar links, and on a phone the tab bar and buttons, lead from one to the next. Preview only, not part of the package. */
 import { createRoot } from 'react-dom/client';
 import { CollectionsWorklist, defaults as collectionsDefaults } from './collections-worklist/CollectionsWorklist.tsx';
 import { Customer360 } from './customer-360/Customer360.tsx';
 import { DisbursalEntry } from './disbursal-entry/DisbursalEntry.tsx';
+import { FieldClientVisit } from './field-client-visit/FieldClientVisit.tsx';
+import { FieldCollectionSheet } from './field-collection-sheet/FieldCollectionSheet.tsx';
+import { FieldRepayment } from './field-repayment/FieldRepayment.tsx';
+import { FieldToday } from './field-today/FieldToday.tsx';
 import { InterestPosting } from './interest-posting/InterestPosting.tsx';
 import { LoanAccount } from './loan-account/LoanAccount.tsx';
 import { PortalWorkspace } from './portal-workspace/PortalWorkspace.tsx';
@@ -34,6 +38,10 @@ export const TEMPLATES: Record<string, Template> = {
   'collections-worklist': { Page: CollectionsWorklist, defaults: collectionsDefaults },
   'customer-360': { Page: Customer360 },
   'disbursal-entry': { Page: DisbursalEntry },
+  'field-client-visit': { Page: FieldClientVisit, device: 'phone' },
+  'field-collection-sheet': { Page: FieldCollectionSheet, device: 'phone', tweaks: ['step'] },
+  'field-repayment': { Page: FieldRepayment, device: 'phone', tweaks: ['step'] },
+  'field-today': { Page: FieldToday, device: 'phone' },
   'interest-posting': { Page: InterestPosting, tweaks: ['state'] },
   'loan-account': { Page: LoanAccount },
   'portal-workspace': { Page: PortalWorkspace, tweaks: ['sidebar'] },

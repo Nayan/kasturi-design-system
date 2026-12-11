@@ -7,7 +7,7 @@
 
 **A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer that Mifos X screens are built from. It is not the app itself, and other Mifos apps can use it. Open source under MPL-2.0.
 
-**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 18 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
+**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
 
 [![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://nayan.github.io/kasturi-design-system/)
 
@@ -30,7 +30,7 @@ A team that builds on a general design system has to settle each of these itself
 | **Does the table foot?** | `LedgerTable` puts totals in a band above the rows, never in a footer that scrolls out of sight. Reversed rows are struck through and read out as reversed. A row that cannot be selected says why. It works from the keyboard and has a print mode. |
 | **What stops a wrong amount?** | `MoneyInput` reads the amount back in words, so a slipped zero is seen before posting. Over a limit, the error states the limit and by how much. Buttons name the outcome and the amount. The confirm step restates amount, payee and date. A disabled action says why. |
 | **Who did this, and was it a person?** | `AuditTrailRow` records actor, role, branch, each value before and after, the reason and the event. An agent is marked as an agent. `AgentStatus` shows what an agent is doing as a word and a shape, and when it needs a person. |
-| **What does a banking screen look like?** | The modules are built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Eighteen complete screens put them together: eleven for staff, from a loan account to a statement, and seven for a client on a phone. |
+| **What does a banking screen look like?** | The modules are built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Twenty-two complete screens put them together: eleven for staff, from a loan account to a statement, seven for a client on a phone and four for a field officer. |
 
 ### Who it is for
 
@@ -40,7 +40,7 @@ A team that builds on a general design system has to settle each of these itself
 - **Products deployed in more than one country.** A new currency, script or direction is a tenant setting, not a redesign.
 - **Teams that build with coding agents.** Every component ships a short usage note written for an agent to read, and `SKILL.md` is the entry point.
 
-Kasturi began on the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. The same parts now reach the phone: `PhoneShell`, a touch density and seven self-service screens, for a phone browser or an installed web app. It is not a native app kit (the Mifos mobile apps are Kotlin), and it is not a marketing-site theme.
+Kasturi began on the staff side: the consoles that tellers, loan officers, accountants and operations teams use all day. The same parts now reach the phone: `PhoneShell`, a touch density, seven self-service screens and four for a field officer's round, for a phone browser or an installed web app. It is not a native app kit (the Mifos mobile apps are Kotlin), and it is not a marketing-site theme.
 
 ### Built on Astryx, not beside it
 
@@ -58,7 +58,7 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 |---|---|
 | **20 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `Footing` · `AppShell` · `PhoneShell` · `Section` · `Button` · `TenantProvider` |
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
-| **18 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure |
+| **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
 | **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
 | **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
 | **Formatters** | `kasturi-design-system/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
@@ -107,7 +107,7 @@ import { formatMoney } from 'kasturi-design-system/format';   // no React; safe 
 
 **Entry points:** `kasturi-design-system` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
 
-To start from a finished screen, copy one of the eighteen in `templates/`: each is one `.tsx` file, on `AppShell` for staff or on `PhoneShell` for a phone.
+To start from a finished screen, copy one of the twenty-two in `templates/`: each is one `.tsx` file, on `AppShell` for staff or on `PhoneShell` for a phone.
 
 ## Run this repository
 
@@ -143,7 +143,7 @@ The canon. Agents and contributors read this before building a screen.
 - **Right panel (320px), only when there is something to say.** Agent first, then context (the `panel` prop). An idle agent is never a panel; it shows only as the status-bar chip. Docked at ≥1240px, an overlay below. Omit `agent` and panel children and it does not exist. `]` toggles; the status bar carries the agent state.
 - **Status bar (28px).** Institution · branch, business date and day state, shortcuts, environment (non-production tinted), core version, last sync, agent toggle.
 - **Square outer layout.** Shell regions and page sections (`Section`) have radius 0 and hairline borders. Only controls, chips and the browser window are rounded. KPI strips are one `Section` with tiles divided by 1px gaps, not floating cards.
-- **Templates link to each other** through `links` (nav id → href), so the eleven staff templates click through as one prototype. The seven phone templates do the same through their tab bar and buttons, and a flow (transfer, apply, repay, close early) has a `step` option: enter, review, done. A bar above each page sets theme, density and tenant locale (en-KE, fr-SN, ar-AE, es-MX, en-IN), plus that template's own states. The choices sit in the address, so they follow you from page to page. `?frame=none` drops the browser chrome and `?panel=closed` shuts the right panel.
+- **Templates link to each other** through `links` (nav id → href), so the eleven staff templates click through as one prototype. The eleven phone templates do the same through their tab bars and buttons (seven for a client, four for a field officer), and a flow (transfer, apply, repay, close early, collection sheet, field repayment) has a `step` option: enter, review, done. A bar above each page sets theme, density and tenant locale (en-KE, fr-SN, ar-AE, es-MX, en-IN), plus that template's own states. The choices sit in the address, so they follow you from page to page. `?frame=none` drops the browser chrome and `?panel=closed` shuts the right panel.
 
 ## Global by construction
 
@@ -317,7 +317,7 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 **Known gaps**
 - **Identifier display.** The grammar requires mono, no wrap and one-click copy, but neither Astryx nor Kasturi has an identifier primitive. LedgerTable renders identifiers through an internal helper. It needs a ruling: a Kasturi `Identifier` component, or a pattern on Astryx Text + IconButton.
 - **Component labels are English only.** `KasturiWords` translates the words inside a figure. The longer labels in AccountBalance, DepositTerm, TillSummary, PostingRun, LedgerTable, AgentStatus and AppShell are not yet in it, so a non-English deployment cannot translate them without a change here.
-- **Template prose is written for Kenya.** Amounts on the 18 screens go through `Money`, so they follow the tenant. Dates and times inside specimen sentences ("08:04 EAT", "paid 07 Oct 2026") are plain text and stay as written. A real screen passes them through `formatDate` and `formatDateTime`.
+- **Template prose is written for Kenya.** Amounts on the 22 screens go through `Money`, so they follow the tenant. Dates and times inside specimen sentences ("08:04 EAT", "paid 07 Oct 2026") are plain text and stay as written. A real screen passes them through `formatDate` and `formatDateTime`.
 - **Rail controls without handlers.** AppShell draws search, notifications, the branch switcher and sign-out, but takes no handler for them yet. They are placeholders until it does.
 - **Out of scope by ruling:** approval workflow and agent-proposal components (staged actions, approval lanes, journal diffs, reversibility-classed buttons). Templates show maker-checker steps built from existing parts; no approval primitive ships.
 
@@ -361,7 +361,7 @@ The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್�
 - `src/components/` — the 20 components, TypeScript on Astryx, and `src/components.css`. `src/format/` — formatters and tenant settings, no React. `src/fonts.css` — IBM Plex from the Fontsource packages.
 - `dist/` — built output. `theme.css` and `kasturi.js` (the theme) are committed; `lib/` (components) and `preview/` are built on install or on demand.
 - `components/` — one folder per component (`money/`, `ledger-table/` …) with its `.prompt.md` usage note and its preview card.
-- `templates/` — eighteen page templates, one folder each (`<Name>.tsx` + `index.html`): eleven on AppShell for staff, seven on PhoneShell for a client's phone (`self-service-*`). `shared.tsx` holds the specimen institution, the links between pages and the options bar; `self-service.tsx` holds the specimen client, her accounts and her loan. Portal workspace is the base to copy. Start at `templates/index.html`.
+- `templates/` — twenty-two page templates, one folder each (`<Name>.tsx` + `index.html`): eleven on AppShell for staff, eleven on PhoneShell: seven for a client's phone (`self-service-*`) and four for a field officer's (`field-*`). `shared.tsx` holds the specimen institution, the links between pages and the options bar; `self-service.tsx` holds the specimen client, her accounts and her loan; `field.tsx` holds the officer's day, one meeting's collection sheet and one client in arrears. Portal workspace is the base to copy. Start at `templates/index.html`.
 - `guidelines/` — foundation and grammar cards (Colors, Type, Spacing, Figure grammar, Brand), `specimen.js`, `card.css`.
 - `brand/` — the Kasturi mark, icon and favicon.
 - `site/` — the showcase site (`npm run build:site` writes `_site/`, which GitHub Pages serves). `preview.css` — the one stylesheet every card and template loads. `SKILL.md` — agent-skill entry.

@@ -10,6 +10,7 @@ What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry
   - `LedgerTable layout="list"` stacks each row. A column takes `list: 'title' | 'amount' | 'hidden'` when the defaults do not fit.
   - `Footing` and `FootingRow` are exported: any sum shown with its parts (a payoff quote, the cost of a loan, what a transfer debits).
   - Seven self-service templates on a phone: home, account, transfer, loan, loan application, repayment, foreclosure. The four flows have a `step` option (enter, review, done). There are now 18 templates.
+  - Four field officer templates on a phone: today (cash in hand, meetings, visits), a group meeting's collection sheet, a client visit, a repayment taken at the door. The two flows have the `step` option. There are now 22 templates.
   - New icon `kasturi:house`.
 - **Licence: MPL-2.0.** Kasturi moves from Apache-2.0 to the Mozilla Public License 2.0, the licence of Mifos X and the other Mifos Initiative code. Every source file carries the licence header; the copyright line is "Copyright since 2026 Mifos Initiative". An app that uses Kasturi changes no code. An app that edits a Kasturi file and ships it publishes that file's source under MPL-2.0; the app's own files are not affected.
 - **Showcase site.** `site/` builds a GitHub Pages site (`npm run build:site`): 36 pages from foundations to the eleven screens, each example live with its code, following the theme, density and tenant in the top bar.

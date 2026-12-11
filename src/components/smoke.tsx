@@ -17,6 +17,7 @@ import * as K from './index.ts';
 import { TEMPLATES } from '../../templates/index.tsx';
 import { DEFAULTS, OPTIONS } from '../../templates/shared.tsx';
 import { loanToday } from '../../templates/self-service.tsx';
+import { applyRepayment, arrearsToday } from '../../templates/field.tsx';
 
 const html = (node: ReactElement) =>
   renderToStaticMarkup(<Theme theme={kasturiTheme}><K.TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi">{node}</K.TenantProvider></Theme>);
@@ -131,7 +132,7 @@ const CHECKS: [what: string, ok: () => unknown][] = [
 ];
 for (const [what, ok] of CHECKS) { try { rule(!!ok(), what); } catch (e) { fails.push(`${what}\n    threw: ${(e as Error).message}`); } }
 
-// The 18 templates: each renders a titled screen, in every tenant locale, with nothing thrown. A flow renders at each of its steps.
+// The 22 templates: each renders a titled screen, in every tenant locale, with nothing thrown. A flow renders at each of its steps.
 const pages: Record<string, string> = {};
 for (const [name, { Page, defaults, tweaks }] of Object.entries(TEMPLATES)) for (const locale of ['en-KE', 'ar-AE']) for (const step of tweaks?.includes('step') ? OPTIONS.step : [DEFAULTS.step]) {
   const key = step === DEFAULTS.step ? `${name} ${locale}` : `${name} ${step} ${locale}`;
@@ -140,11 +141,16 @@ for (const [name, { Page, defaults, tweaks }] of Object.entries(TEMPLATES)) for 
 }
 // A screen written for the shilling must not show shillings to another tenant: every amount goes through Money.
 for (const [key, html] of Object.entries(pages)) if (key.endsWith(' ar-AE')) rule(!/Ksh/.test(html), `template ${key} prints a hard-coded Ksh amount`);
-rule(Object.keys(TEMPLATES).length === 18, `expected 18 templates, found ${Object.keys(TEMPLATES).length}`);
+rule(Object.keys(TEMPLATES).length === 22, `expected 22 templates, found ${Object.keys(TEMPLATES).length}`);
 // The phone screens: touch density everywhere, and the sums a client pays against foot.
-for (const [key, html] of Object.entries(pages)) if (key.startsWith('self-service-')) rule(/data-density="touch"/.test(html), `template ${key} is not on PhoneShell`);
+for (const [key, html] of Object.entries(pages)) if (/^(self-service|field)-/.test(key)) rule(/data-density="touch"/.test(html), `template ${key} is not on PhoneShell`);
 { const q = loanToday('en-KE'); const quote = (pages['self-service-foreclosure en-KE'] ?? '').replace(/<[^>]+>/g, ''); const shown = (v: number) => quote.includes(v.toLocaleString('en-KE', { minimumFractionDigits: 2 }));
   rule(Math.round((q.outstanding + q.next.interest + q.charge) * 100) === Math.round(q.payoff * 100) && [q.outstanding, q.next.interest, q.charge, q.payoff].every(shown), 'the foreclosure quote shows its three parts and they add up to the amount to close'); }
+// The field officer's screens: a repayment goes to the oldest instalment first, and a collection sheet foots both ways.
+{ const shown = (page: string, values: number[]) => { const flat = (pages[page] ?? '').replace(/<[^>]+>/g, ''); return values.every((v) => flat.includes(v.toLocaleString('en-KE', { minimumFractionDigits: 2 }))); };
+  const part = applyRepayment(15600); const all = applyRepayment(arrearsToday().overdue);
+  rule(part.interest + part.principal === 15600 && part.overdue === 15600 && part.dpd === 7 && all.overdue === 0 && all.dpd === 0 && shown('field-repayment review en-KE', [part.interest, part.principal, 15600]), 'a field repayment clears the oldest instalment first, and its interest and principal add up to what was received');
+  rule(shown('field-collection-sheet en-KE', [16100, 2300, 13800]) && shown('field-collection-sheet review en-KE', [12600, 1200, 13800]), 'the collection sheet foots: due less not collected is collected, and loan repayments plus savings deposits are the cash to count'); }
 rule(/Short by.{0,60}Ksh\s100\.00/.test((pages['teller-till en-KE'] ?? '').replace(/<[^>]+>/g, '')), 'the till template counts its denominations and states the shortfall');
 
 if (fails.length) { console.error(`smoke: ${fails.length} failed\n  ` + fails.join('\n  ')); process.exitCode = 1; }

@@ -1,6 +1,6 @@
 ---
 name: kasturi-design
-description: Use this skill to build banking, lending, deposits, teller or accounting screens with Kasturi, for production or for a prototype. Points to the canon (readme.md), the guideline cards, the component usage notes and the eighteen templates (eleven for staff at a desk, seven for a client on a phone).
+description: Use this skill to build banking, lending, deposits, teller or accounting screens with Kasturi, for production or for a prototype. Points to the canon (readme.md), the guideline cards, the component usage notes and the twenty-two templates (eleven for staff at a desk, seven for a client on a phone, four for a field officer on a phone).
 user-invocable: true
 ---
 

@@ -32,7 +32,7 @@ export interface TemplateProps {
   count: 'short' | 'balanced' | 'empty';
   /** Term deposit: which product. */
   kind: 'fixed' | 'recurring';
-  /** Phone flows (transfer, apply, repay, close early): where the flow stands. */
+  /** Phone flows (transfer, apply, repay, close early, collection sheet, field repayment): where the flow stands. */
   step: 'enter' | 'review' | 'done';
 }
 

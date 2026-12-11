@@ -14,12 +14,7 @@ import { AccountBalance, Button, LedgerTable, Money, PhoneShell, Section, Status
 import type { LedgerColumn, LedgerRow } from '../../src/components/index.ts';
 import { PhonePage } from '../shared.tsx';
 import type { TemplateProps } from '../shared.tsx';
-import { ACCOUNTS, AS_OF, CLIENT, Id, LOAN, SAVINGS, go, loanToday, phoneBase } from '../self-service.tsx';
-
-/** An amount with the word for what it is, at the end of a row. */
-const Figure = ({ amount, label }: { amount: number; label: string }) => (
-  <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}><Money amount={amount} /><span className="kasturi-meta">{label}</span></span>
-);
+import { ACCOUNTS, AS_OF, CLIENT, Figure, Id, LOAN, SAVINGS, go, loanToday, phoneBase } from '../self-service.tsx';
 
 export function SelfServiceHome(props: TemplateProps) {
   const loan = loanToday(props.locale);

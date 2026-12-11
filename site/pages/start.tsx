@@ -67,8 +67,8 @@ const WORK: Answer[] = [
     answer: 'AuditTrailRow records actor, role, branch, each value before and after, the reason and the event. An agent is marked as an agent. AgentStatus shows what an agent is doing as a word and a shape, and when it needs a person.',
     to: 'lists#audittrailrow', link: 'Audit trail' },
   { question: 'What does a banking screen look like?',
-    answer: 'The modules are already built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Eighteen complete screens put them together: eleven for staff, from a loan account to a statement, and seven for a client on a phone.',
-    to: 'screens', link: 'The 18 screens' },
+    answer: 'The modules are already built: an available balance that foots, a term deposit, a teller till with its count, a posting run, portfolio ageing, KPI tiles. Twenty-two complete screens put them together: eleven for staff, from a loan account to a statement, seven for a client on a phone and four for a field officer.',
+    to: 'screens', link: 'The 22 screens' },
 ];
 const Answers = ({ items }: { items: Answer[] }) => (
   <div className="site-why">
@@ -88,7 +88,7 @@ export function Overview() {
       <ul className="site-stats">
         <li><strong>20</strong> banking components</li>
         <li><strong>170+</strong> Astryx components, themed</li>
-        <li><strong>18</strong> complete screens, desk and phone</li>
+        <li><strong>22</strong> complete screens, desk and phone</li>
         <li><strong>10</strong> tenants, <strong>158</strong> format rules checked</li>
         <li><strong>6</strong> scripts, light and dark, three densities</li>
       </ul>
@@ -155,7 +155,7 @@ export function Overview() {
           <li><PageLink to="buttons">Elements</PageLink> and <PageLink to="text-inputs">Forms</PageLink>: buttons, chips, figures, inputs.</li>
           <li><PageLink to="menus">Navigation</PageLink>, <PageLink to="dialogs">Overlays</PageLink> and <PageLink to="tables">Data</PageLink>: menus, dialogs, tables, lists.</li>
           <li><PageLink to="portfolio">Banking modules</PageLink>: balances, deposits, the till, posting runs, the app shell.</li>
-          <li><PageLink to="table-view">Patterns</PageLink> and <PageLink to="screens">Screens</PageLink>: parts composed into working flows, then eighteen full pages.</li>
+          <li><PageLink to="table-view">Patterns</PageLink> and <PageLink to="screens">Screens</PageLink>: parts composed into working flows, then twenty-two full pages.</li>
         </ol>
       </Prose>
     </Page>
@@ -208,7 +208,7 @@ export function Install() {
       </Prose>
       <Source code={FIRST_SCREEN} />
       <Prose>
-        <p>Or start from a finished one: each of the <PageLink to="screens">eighteen screens</PageLink> is a single file in <code>templates/</code> to copy and change.</p>
+        <p>Or start from a finished one: each of the <PageLink to="screens">twenty-two screens</PageLink> is a single file in <code>templates/</code> to copy and change.</p>
         <h2 id="entry-points">Entry points</h2>
         <table>
           <thead><tr><th scope="col">Import</th><th scope="col">What it holds</th></tr></thead>
