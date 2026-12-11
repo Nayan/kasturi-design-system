@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 'use client';
 /* Kasturi's components: Astryx parts with Kasturi's financial rules on top. The formatters they use are in ../format.
  * 'use client': every component here uses hooks or context, as Astryx's own do. A React Server Component imports them through this boundary. */

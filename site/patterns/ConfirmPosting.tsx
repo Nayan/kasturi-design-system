@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Pattern: confirm before money moves. The button states the amount; the dialog restates amount, payee and date;
  * the confirm button repeats the outcome verb and the amount, and stays busy with its words while it posts. */
 import { useState } from 'react';

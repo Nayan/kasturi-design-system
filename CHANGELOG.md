@@ -4,6 +4,7 @@ What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry
 
 ## Unreleased
 
+- **Licence: MPL-2.0.** Kasturi moves from Apache-2.0 to the Mozilla Public License 2.0, the licence of Mifos X and the other Mifos Initiative code. Every source file carries the licence header; the copyright line is "Copyright since 2026 Mifos Initiative". An app that uses Kasturi changes no code. An app that edits a Kasturi file and ships it publishes that file's source under MPL-2.0; the app's own files are not affected.
 - **Showcase site.** `site/` builds a GitHub Pages site (`npm run build:site`): 36 pages from foundations to the eleven screens, each example live with its code, following the theme, density and tenant in the top bar.
 - **Logo.** Kasturi has a mark: the Kannada letter ಕ (ka), the first letter of ಕಸ್ತೂರಿ. Files are in `brand/`; the site, its favicon, the readme and the Brand guideline cards use it.
 - **Readme** leads with what Kasturi is for and why; the reference follows.

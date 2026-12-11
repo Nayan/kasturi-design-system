@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Patterns: small parts composed into the pieces every banking screen repeats. Each one runs here, and its code is the file itself. */
 import type { ReactNode } from 'react';
 import { Demo, Page, Prose } from '../kit.tsx';

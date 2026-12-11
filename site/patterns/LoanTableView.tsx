@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Pattern: a worklist. Search and a filter narrow the rows, headers sort them, checkboxes select them,
  * a toolbar acts on the selection and states its total, and the list pages six rows at a time. */
 import { useMemo, useState } from 'react';

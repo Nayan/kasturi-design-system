@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Data display: tables, lists and the surfaces that hold them. Dense data is rows, edge to edge, with hairlines; cards are for widgets. */
 import { useState } from 'react';
 import { Card } from '@astryxdesign/core/Card';

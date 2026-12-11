@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Render check: every Kasturi component and every template renders on the server under the Kasturi theme, and the canon's rules show in the markup.
  * Run: npm run smoke (esbuild bundles it for Node, since Node cannot read JSX). */
 import { useState } from 'react';

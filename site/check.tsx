@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* The site's one check. Run: npm run check:site. Renders every page to a string, as a server would,
  * and fails if a page throws, renders nothing, or the navigation names a page twice. It does not look at layout. */
 import { renderToStaticMarkup } from 'react-dom/server';

@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Pattern: an entry form. Labels of at most three words, help under the label, errors that say what to do next,
  * and a submit button that names the outcome. Nothing is validated until the first submit; after that, as you type. */
 import { useState } from 'react';

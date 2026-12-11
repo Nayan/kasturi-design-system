@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Layout for the guideline and component cards. Each card links it after preview.css. */
 body{padding:20px 24px;background:var(--color-background-body);box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}

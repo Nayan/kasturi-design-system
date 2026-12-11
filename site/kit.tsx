@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* What every showcase page is built from: Page, Block (one component), Demo (one live example with its code),
  * CardFrame (a guideline card in a frame) and State (a value for a controlled example).
  * The code under a demo is printed from the live elements, so it cannot drift from what is shown. */

@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Statement of account. Accounting › statement for a savings account: issuer and client block, opening + credits − debits = closing, dated transactions with running balance, print-ready. */
 import { Icon } from '@astryxdesign/core/Icon';
 import { AppShell, Button, LedgerTable, Money } from '../../src/components/index.ts';

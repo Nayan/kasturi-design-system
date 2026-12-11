@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Collections worklist. Lending › collections queue: today's loans in arrears by days past due, promises to pay, bulk assign, contact log and collections agent in the panel. */
 import { Fragment, useState } from 'react';
 import { Icon } from '@astryxdesign/core/Icon';

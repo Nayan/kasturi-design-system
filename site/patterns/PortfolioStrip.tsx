@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Pattern: headline figures. One square section, tiles divided by hairlines (not floating cards), every tile with its
  * basis and as-of; the ageing bar underneath shows where the book stands. */
 import { AgeingIndicator, KpiTile, Section } from 'kasturi-design-system';

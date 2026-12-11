@@ -1,3 +1,11 @@
+/**
+ * Copyright since 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
 /* Self-check for src/format. Run: npm run selfcheck (Node 22.18 or later runs .ts files directly).
  * Formats money and dates for the ten proof tenants (the same ten as guidelines/specimen.js) and fails if the grammar breaks.
  *   1. Rules that hold on any runtime: U+2212 minus, digits parse back to the amount, Dr/Cr in the tenant's words,
